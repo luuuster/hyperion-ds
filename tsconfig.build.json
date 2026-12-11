@@ -1,0 +1,20 @@
+{
+  // Compila o pacote para quem instala: JavaScript pronto e os tipos (.d.ts),
+  // em dist/, um arquivo por módulo (o "use client" de cada um fica no topo).
+  // Quem usa não confere mais o código-fonte com as regras do projeto dele
+  // (auditoria de 2026-12-01). Rodar: pnpm --filter hyperion-ds build
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    // as importações escritas com .ts/.tsx saem com .js no JavaScript
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    // o pacote roda no navegador e no servidor do app: sem os tipos do Node
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/__tests__"]
+}

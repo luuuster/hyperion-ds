@@ -1,0 +1,82 @@
+/*
+ * TEMA: VIAGENS: magenta intenso, apoio coral, cantos amplos.
+ * ARQUIVO GERADO por `pnpm --filter hyperion-ds tokens:build` a partir de
+ * src/tokens/. Não edite à mão: a mudança se perde na próxima geração.
+ */
+
+/* ---------- MODO CLARO ---------- */
+[data-theme="viagens"] {
+  /* paletas dos 6 papéis */
+  --ds-neutral-50: var(--ds-magenta-gray-50);
+  --ds-neutral-100: var(--ds-magenta-gray-100);
+  --ds-neutral-200: var(--ds-magenta-gray-200);
+  --ds-neutral-300: var(--ds-magenta-gray-300);
+  --ds-neutral-400: var(--ds-magenta-gray-400);
+  --ds-neutral-500: var(--ds-magenta-gray-500);
+  --ds-neutral-600: var(--ds-magenta-gray-600);
+  --ds-neutral-700: var(--ds-magenta-gray-700);
+  --ds-neutral-800: var(--ds-magenta-gray-800);
+  --ds-neutral-900: var(--ds-magenta-gray-900);
+  --ds-neutral-950: var(--ds-magenta-gray-950);
+  --ds-accent-50: var(--ds-magenta-50);
+  --ds-accent-100: var(--ds-magenta-100);
+  --ds-accent-200: var(--ds-magenta-200);
+  --ds-accent-300: var(--ds-magenta-300);
+  --ds-accent-400: var(--ds-magenta-400);
+  --ds-accent-500: var(--ds-magenta-500);
+  --ds-accent-600: var(--ds-magenta-600);
+  --ds-accent-700: var(--ds-magenta-700);
+  --ds-accent-800: var(--ds-magenta-800);
+  --ds-accent-900: var(--ds-magenta-900);
+  --ds-accent-950: var(--ds-magenta-950);
+  --ds-accent2-50: var(--ds-coral-50);
+  --ds-accent2-100: var(--ds-coral-100);
+  --ds-accent2-200: var(--ds-coral-200);
+  --ds-accent2-300: var(--ds-coral-300);
+  --ds-accent2-400: var(--ds-coral-400);
+  --ds-accent2-500: var(--ds-coral-500);
+  --ds-accent2-600: var(--ds-coral-600);
+  --ds-accent2-700: var(--ds-coral-700);
+  --ds-accent2-800: var(--ds-coral-800);
+  --ds-accent2-900: var(--ds-coral-900);
+  --ds-accent2-950: var(--ds-coral-950);
+  --ds-success-50: var(--ds-green-50);
+  --ds-success-100: var(--ds-green-100);
+  --ds-success-200: var(--ds-green-200);
+  --ds-success-300: var(--ds-green-300);
+  --ds-success-400: var(--ds-green-400);
+  --ds-success-500: var(--ds-green-500);
+  --ds-success-600: var(--ds-green-600);
+  --ds-success-700: var(--ds-green-700);
+  --ds-success-800: var(--ds-green-800);
+  --ds-success-900: var(--ds-green-900);
+  --ds-success-950: var(--ds-green-950);
+  --ds-warning-50: var(--ds-amber-50);
+  --ds-warning-100: var(--ds-amber-100);
+  --ds-warning-200: var(--ds-amber-200);
+  --ds-warning-300: var(--ds-amber-300);
+  --ds-warning-400: var(--ds-amber-400);
+  --ds-warning-500: var(--ds-amber-500);
+  --ds-warning-600: var(--ds-amber-600);
+  --ds-warning-700: var(--ds-amber-700);
+  --ds-warning-800: var(--ds-amber-800);
+  --ds-warning-900: var(--ds-amber-900);
+  --ds-warning-950: var(--ds-amber-950);
+  --ds-danger-50: var(--ds-red-50);
+  --ds-danger-100: var(--ds-red-100);
+  --ds-danger-200: var(--ds-red-200);
+  --ds-danger-300: var(--ds-red-300);
+  --ds-danger-400: var(--ds-red-400);
+  --ds-danger-500: var(--ds-red-500);
+  --ds-danger-600: var(--ds-red-600);
+  --ds-danger-700: var(--ds-red-700);
+  --ds-danger-800: var(--ds-red-800);
+  --ds-danger-900: var(--ds-red-900);
+  --ds-danger-950: var(--ds-red-950);
+
+  /* o que não é cor: cantos da marca */
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.75rem;
+  --ds-radius-lg: 1.25rem;
+  --ds-radius-xl: 1.75rem;
+}

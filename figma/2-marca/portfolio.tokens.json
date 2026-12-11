@@ -1,0 +1,1426 @@
+{
+  "neutral": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.979225, 0.979485, 0.988388],
+        "alpha": 1,
+        "hex": "#FAFAFC"
+      },
+      "$description": "tom 50 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/50"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.952005, 0.952499, 0.970201],
+        "alpha": 1,
+        "hex": "#F3F3F7"
+      },
+      "$description": "tom 100 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/100"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.898691, 0.899453, 0.928612],
+        "alpha": 1,
+        "hex": "#E5E5ED"
+      },
+      "$description": "tom 200 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/200"
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.814156, 0.815116, 0.855152],
+        "alpha": 1,
+        "hex": "#D0D0DA"
+      },
+      "$description": "tom 300 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/300"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.712657, 0.713723, 0.763887],
+        "alpha": 1,
+        "hex": "#B6B6C3"
+      },
+      "$description": "tom 400 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/400"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.450365, 0.451189, 0.502382],
+        "alpha": 1,
+        "hex": "#737380"
+      },
+      "$description": "tom 500 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/500"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.275458, 0.275932, 0.322904],
+        "alpha": 1,
+        "hex": "#464652"
+      },
+      "$description": "tom 600 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/600"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.224087, 0.224406, 0.269802],
+        "alpha": 1,
+        "hex": "#393945"
+      },
+      "$description": "tom 700 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/700"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.127128, 0.127002, 0.16867],
+        "alpha": 1,
+        "hex": "#20202B"
+      },
+      "$description": "tom 800 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/800"
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.082444, 0.082176, 0.117632],
+        "alpha": 1,
+        "hex": "#15151E"
+      },
+      "$description": "tom 900 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/900"
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.037145, 0.037055, 0.058842],
+        "alpha": 1,
+        "hex": "#09090F"
+      },
+      "$description": "tom 950 do papel neutral (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/950"
+        }
+      }
+    }
+  },
+  "accent": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.961769, 0.956133, 1],
+        "alpha": 1,
+        "hex": "#F5F4FF"
+      },
+      "$description": "tom 50 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/50"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.922927, 0.912608, 1],
+        "alpha": 1,
+        "hex": "#EBE9FF"
+      },
+      "$description": "tom 100 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/100"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.856348, 0.840914, 1],
+        "alpha": 1,
+        "hex": "#DAD6FF"
+      },
+      "$description": "tom 200 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/200"
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.763052, 0.740911, 1],
+        "alpha": 1,
+        "hex": "#C3BDFF"
+      },
+      "$description": "tom 300 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/300"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.646172, 0.61087, 1],
+        "alpha": 1,
+        "hex": "#A59CFF"
+      },
+      "$description": "tom 400 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/400"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.515038, 0.442189, 1],
+        "alpha": 1,
+        "hex": "#8371FF"
+      },
+      "$description": "tom 500 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/500"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.424553, 0.314125, 0.916993],
+        "alpha": 1,
+        "hex": "#6C50EA"
+      },
+      "$description": "tom 600 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/600"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 1,
+        "hex": "#552FCA"
+      },
+      "$description": "tom 700 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/700"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.275413, 0.13824, 0.672575],
+        "alpha": 1,
+        "hex": "#4623AC"
+      },
+      "$description": "tom 800 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/800"
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.194446, 0.07358, 0.504358],
+        "alpha": 1,
+        "hex": "#321381"
+      },
+      "$description": "tom 900 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/900"
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.106942, 0.019977, 0.313624],
+        "alpha": 1,
+        "hex": "#1B0550"
+      },
+      "$description": "tom 950 do papel accent (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/950"
+        }
+      }
+    }
+  },
+  "accent2": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9358, 0.963735, 1],
+        "alpha": 1,
+        "hex": "#EFF6FF"
+      },
+      "$description": "tom 50 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/50"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.871493, 0.927404, 1],
+        "alpha": 1,
+        "hex": "#DEECFF"
+      },
+      "$description": "tom 100 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/100"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.763638, 0.866653, 1],
+        "alpha": 1,
+        "hex": "#C3DDFF"
+      },
+      "$description": "tom 200 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/200"
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.61026, 0.780734, 1],
+        "alpha": 1,
+        "hex": "#9CC7FF"
+      },
+      "$description": "tom 300 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/300"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.403077, 0.667302, 1],
+        "alpha": 1,
+        "hex": "#67AAFF"
+      },
+      "$description": "tom 400 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/400"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.161028, 0.525629, 0.941759],
+        "alpha": 1,
+        "hex": "#2986F0"
+      },
+      "$description": "tom 500 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/500"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.416747, 0.813269],
+        "alpha": 1,
+        "hex": "#006ACF"
+      },
+      "$description": "tom 600 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/600"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.329297, 0.653455],
+        "alpha": 1,
+        "hex": "#0054A7"
+      },
+      "$description": "tom 700 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/700"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.255824, 0.519591],
+        "alpha": 1,
+        "hex": "#004184"
+      },
+      "$description": "tom 800 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/800"
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.175791, 0.374739],
+        "alpha": 1,
+        "hex": "#002D60"
+      },
+      "$description": "tom 900 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/900"
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.091453, 0.225519],
+        "alpha": 1,
+        "hex": "#00173A"
+      },
+      "$description": "tom 950 do papel accent2 (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/950"
+        }
+      }
+    }
+  },
+  "success": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.931849, 0.970653, 0.942918],
+        "alpha": 1,
+        "hex": "#EEF8F0"
+      },
+      "$description": "tom 50 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/50"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.863588, 0.941162, 0.886295],
+        "alpha": 1,
+        "hex": "#DCF0E2"
+      },
+      "$description": "tom 100 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/100"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.732175, 0.896413, 0.783457],
+        "alpha": 1,
+        "hex": "#BBE5C8"
+      },
+      "$description": "tom 200 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/200"
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.563359, 0.826449, 0.653493],
+        "alpha": 1,
+        "hex": "#90D3A7"
+      },
+      "$description": "tom 300 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/300"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.374644, 0.726647, 0.510819],
+        "alpha": 1,
+        "hex": "#60B982"
+      },
+      "$description": "tom 400 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/400"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.164739, 0.597181, 0.365205],
+        "alpha": 1,
+        "hex": "#2A985D"
+      },
+      "$description": "tom 500 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/500"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.486886, 0.271791],
+        "alpha": 1,
+        "hex": "#007C45"
+      },
+      "$description": "tom 600 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/600"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.386672, 0.210964],
+        "alpha": 1,
+        "hex": "#006336"
+      },
+      "$description": "tom 700 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/700"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.302559, 0.159771],
+        "alpha": 1,
+        "hex": "#004D29"
+      },
+      "$description": "tom 800 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/800"
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.211137, 0.103805],
+        "alpha": 1,
+        "hex": "#00361A"
+      },
+      "$description": "tom 900 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/900"
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.115525, 0.044164],
+        "alpha": 1,
+        "hex": "#001D0B"
+      },
+      "$description": "tom 950 do papel success (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/950"
+        }
+      }
+    }
+  },
+  "warning": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.978587, 0.958787, 0.923804],
+        "alpha": 1,
+        "hex": "#FAF4EC"
+      },
+      "$description": "tom 50 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/50"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.958567, 0.91716, 0.848167],
+        "alpha": 1,
+        "hex": "#F4EAD8"
+      },
+      "$description": "tom 100 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/100"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.938937, 0.844717, 0.702971],
+        "alpha": 1,
+        "hex": "#EFD7B3"
+      },
+      "$description": "tom 200 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/200"
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.900938, 0.743466, 0.523916],
+        "alpha": 1,
+        "hex": "#E6BE86"
+      },
+      "$description": "tom 300 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/300"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.829751, 0.61793, 0.333865],
+        "alpha": 1,
+        "hex": "#D49E55"
+      },
+      "$description": "tom 400 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/400"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.717132, 0.474384, 0.132747],
+        "alpha": 1,
+        "hex": "#B77922"
+      },
+      "$description": "tom 500 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/500"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.595124, 0.373665, 0],
+        "alpha": 1,
+        "hex": "#985F00"
+      },
+      "$description": "tom 600 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/600"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.47523, 0.294179, 0],
+        "alpha": 1,
+        "hex": "#794B00"
+      },
+      "$description": "tom 700 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/700"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.37472, 0.22739, 0],
+        "alpha": 1,
+        "hex": "#603A00"
+      },
+      "$description": "tom 800 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/800"
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.26576, 0.154622, 0],
+        "alpha": 1,
+        "hex": "#442700"
+      },
+      "$description": "tom 900 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/900"
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.152792, 0.077896, 0],
+        "alpha": 1,
+        "hex": "#271400"
+      },
+      "$description": "tom 950 do papel warning (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/950"
+        }
+      }
+    }
+  },
+  "danger": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.950007, 0.94451],
+        "alpha": 1,
+        "hex": "#FFF2F1"
+      },
+      "$description": "tom 50 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/50"
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.899586, 0.888798],
+        "alpha": 1,
+        "hex": "#FFE5E3"
+      },
+      "$description": "tom 100 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/100"
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.814088, 0.795112],
+        "alpha": 1,
+        "hex": "#FFD0CB"
+      },
+      "$description": "tom 200 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/200"
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.689549, 0.661536],
+        "alpha": 1,
+        "hex": "#FFB0A9"
+      },
+      "$description": "tom 300 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/300"
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.512768, 0.482893],
+        "alpha": 1,
+        "hex": "#FF837B"
+      },
+      "$description": "tom 400 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/400"
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.917201, 0.315623, 0.306184],
+        "alpha": 1,
+        "hex": "#EA504E"
+      },
+      "$description": "tom 500 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/500"
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.807915, 0.158938, 0.186499],
+        "alpha": 1,
+        "hex": "#CE2930"
+      },
+      "$description": "tom 600 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/600"
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.683802, 0, 0.100565],
+        "alpha": 1,
+        "hex": "#AE001A"
+      },
+      "$description": "tom 700 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/700"
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.543049, 0, 0.069882],
+        "alpha": 1,
+        "hex": "#8A0012"
+      },
+      "$description": "tom 800 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/800"
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.390199, 0, 0.03599],
+        "alpha": 1,
+        "hex": "#640009"
+      },
+      "$description": "tom 900 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/900"
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.230527, 0, 0.00988],
+        "alpha": 1,
+        "hex": "#3B0003"
+      },
+      "$description": "tom 950 do papel danger (a paleta muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/950"
+        }
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "detalhes pequenos, como foco e marcações (muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "radius/sm"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "campos e dicas (muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "radius/md"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "cartões e listas (muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "radius/lg"
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "janelas e painéis (muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "radius/xl"
+        }
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 38.4,
+        "unit": "px"
+      },
+      "$description": "molduras grandes (palcos de tela) (muda com a marca)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "radius/2xl"
+        }
+      }
+    }
+  },
+  "papel": {
+    "bg-page": {
+      "light": {
+        "$type": "color",
+        "$value": "{neutral.50}",
+        "$description": "fundo da página, modo claro: o valor de cada marca (use color/bg-page das Semânticas)"
+      }
+    },
+    "bg-soft": {
+      "light": {
+        "$type": "color",
+        "$value": "{neutral.100}",
+        "$description": "fundo suave, de seção, modo claro: o valor de cada marca (use color/bg-soft das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "fundo suave, de seção, modo escuro: o valor de cada marca (use color/bg-soft das Semânticas)"
+      }
+    },
+    "bg-surface-soft": {
+      "light": {
+        "$type": "color",
+        "$value": "{neutral.100}",
+        "$description": "superfície suave, item em foco, modo claro: o valor de cada marca (use color/bg-surface-soft das Semânticas)"
+      }
+    },
+    "border-soft": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.082444, 0.082176, 0.117632],
+          "alpha": 0.12,
+          "hex": "#15151E"
+        },
+        "$description": "divisórias, modo claro: o valor de cada marca (use color/border-soft das Semânticas)"
+      }
+    },
+    "border-mid": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.082444, 0.082176, 0.117632],
+          "alpha": 0.28,
+          "hex": "#15151E"
+        },
+        "$description": "contornos visíveis, modo claro: o valor de cada marca (use color/border-mid das Semânticas)"
+      }
+    },
+    "bg-brand-soft": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.333716, 0.185215, 0.791949],
+          "alpha": 0.1,
+          "hex": "#552FCA"
+        },
+        "$description": "fundo suave da marca, modo claro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.646172, 0.61087, 1],
+          "alpha": 0.12,
+          "hex": "#A59CFF"
+        },
+        "$description": "fundo suave da marca, modo escuro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+      }
+    },
+    "bg-brand": {
+      "light": {
+        "$type": "color",
+        "$value": "{accent.700}",
+        "$description": "cor da marca (botão principal), modo claro: o valor de cada marca (use color/bg-brand das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{accent.400}",
+        "$description": "cor da marca (botão principal), modo escuro: o valor de cada marca (use color/bg-brand das Semânticas)"
+      }
+    },
+    "bg-brand-hover": {
+      "light": {
+        "$type": "color",
+        "$value": "{accent.800}",
+        "$description": "cor da marca ao passar o mouse, modo claro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{accent.300}",
+        "$description": "cor da marca ao passar o mouse, modo escuro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+      }
+    },
+    "fg-on-brand": {
+      "light": {
+        "$type": "color",
+        "$value": "{neutral.50}",
+        "$description": "texto sobre a cor da marca, modo claro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre a cor da marca, modo escuro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+      }
+    },
+    "bg-brand-tertiary": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.333716, 0.185215, 0.791949],
+          "alpha": 0.1,
+          "hex": "#552FCA"
+        },
+        "$description": "terceira cor: realce de selos e marcações, modo claro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.646172, 0.61087, 1],
+          "alpha": 0.12,
+          "hex": "#A59CFF"
+        },
+        "$description": "terceira cor: realce de selos e marcações, modo escuro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+      }
+    },
+    "brand-secondary": {
+      "light": {
+        "$type": "color",
+        "$value": "{accent2.600}",
+        "$description": "segunda cor, para formas (nunca texto), modo claro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{accent2.400}",
+        "$description": "segunda cor, para formas (nunca texto), modo escuro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+      }
+    },
+    "bg-glow": {
+      "light": {
+        "$type": "color",
+        "$value": "{accent.300}",
+        "$description": "brilho decorativo (nunca texto), modo claro: o valor de cada marca (use color/bg-glow das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{accent.500}",
+        "$description": "brilho decorativo (nunca texto), modo escuro: o valor de cada marca (use color/bg-glow das Semânticas)"
+      }
+    },
+    "border-focus": {
+      "light": {
+        "$type": "color",
+        "$value": "{accent.700}",
+        "$description": "contorno de foco, modo claro: o valor de cada marca (use color/border-focus das Semânticas)"
+      }
+    },
+    "gradient-via": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.758815, 0.174061, 0.516003],
+          "alpha": 1,
+          "hex": "#C12C84"
+        },
+        "$description": "meio do gradiente, modo claro: o valor de cada marca (use color/gradient-via das Semânticas)",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitivas",
+            "targetVariableName": "pink/600"
+          }
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.987062, 0.48853, 0.743706],
+          "alpha": 1,
+          "hex": "#FC7DBE"
+        },
+        "$description": "meio do gradiente, modo escuro: o valor de cada marca (use color/gradient-via das Semânticas)",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitivas",
+            "targetVariableName": "pink/400"
+          }
+        }
+      }
+    },
+    "gradient-to": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.329297, 0.653455],
+          "alpha": 1,
+          "hex": "#0054A7"
+        },
+        "$description": "fim do gradiente, modo claro: o valor de cada marca (use color/gradient-to das Semânticas)",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitivas",
+            "targetVariableName": "blue/700"
+          }
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.403077, 0.667302, 1],
+          "alpha": 1,
+          "hex": "#67AAFF"
+        },
+        "$description": "fim do gradiente, modo escuro: o valor de cada marca (use color/gradient-to das Semânticas)",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitivas",
+            "targetVariableName": "blue/400"
+          }
+        }
+      }
+    },
+    "bg-band": {
+      "light": {
+        "$type": "color",
+        "$value": "{neutral.100}",
+        "$description": "faixa de destaque com texto por cima, modo claro: o valor de cada marca (use color/bg-band das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "faixa de destaque com texto por cima, modo escuro: o valor de cada marca (use color/bg-band das Semânticas)"
+      }
+    },
+    "bg-brand-mid": {
+      "light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.333716, 0.185215, 0.791949],
+          "alpha": 0.1,
+          "hex": "#552FCA"
+        },
+        "$description": "fundo de etiqueta na cor da marca, modo claro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.646172, 0.61087, 1],
+          "alpha": 0.12,
+          "hex": "#A59CFF"
+        },
+        "$description": "fundo de etiqueta na cor da marca, modo escuro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+      }
+    },
+    "brand-secondary-strong": {
+      "light": {
+        "$type": "color",
+        "$value": "{accent2.600}",
+        "$description": "segunda cor num controle (3:1), modo claro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{accent2.400}",
+        "$description": "segunda cor num controle (3:1), modo escuro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+      }
+    },
+    "bg-track": {
+      "dark": {
+        "$type": "color",
+        "$value": "{neutral.500}",
+        "$description": "trilha vazia de um controle (3:1), modo escuro: o valor de cada marca (use color/bg-track das Semânticas)"
+      }
+    }
+  }
+}

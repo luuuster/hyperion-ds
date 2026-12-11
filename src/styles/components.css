@@ -1,0 +1,180 @@
+/*
+ * CAMADA DE COMPONENTE: tokens de um componente só. Por padrão apontam para os
+ * papéis e os tokens base; uma marca pode trocar um sem mexer no resto.
+ * ARQUIVO GERADO por `pnpm --filter hyperion-ds tokens:build` a partir de
+ * src/tokens/. Não edite à mão: a mudança se perde na próxima geração.
+ */
+
+/* Em :root e em [data-theme], para acompanhar a troca de marca e de modo */
+:root,
+[data-theme] {
+  /* button: Button, ToggleButton */
+  /* fundo do botão principal */
+  --ds-button-primary-bg: var(--ds-color-bg-brand);
+  /* fundo do botão principal ao passar o mouse */
+  --ds-button-primary-bg-hover: var(--ds-color-bg-brand-hover);
+  /* texto do botão principal */
+  --ds-button-primary-fg: var(--ds-color-fg-on-brand);
+  /* borda do botão de contorno (secondary) */
+  --ds-button-secondary-border: var(--ds-color-border-mid);
+  /* borda do botão de contorno ao passar o mouse */
+  --ds-button-secondary-border-hover: var(--ds-color-fg-soft);
+  /* fundo dos botões de contorno e sem fundo (ghost) ao passar o mouse */
+  --ds-button-quiet-bg-hover: var(--ds-color-bg-surface-soft);
+  /* fundo dos botões de contorno e sem fundo ao passar o mouse, numa área on-image */
+  --ds-button-on-image-bg-hover: color-mix(in oklch, var(--ds-color-bg-brand) 50%, transparent);
+  /* fundo do botão de perigo */
+  --ds-button-danger-bg: var(--ds-color-bg-danger);
+  /* fundo do botão de perigo ao passar o mouse */
+  --ds-button-danger-bg-hover: var(--ds-color-bg-danger-hover);
+  /* texto do botão de perigo */
+  --ds-button-danger-fg: var(--ds-color-fg-on-danger);
+  /* altura mínima do botão extra pequeno (36 px); a área de toque continua com 44 px */
+  --ds-button-height-xs: 2.25rem;
+  /* altura mínima do botão pequeno (44 px) */
+  --ds-button-height-sm: 2.75rem;
+  /* altura mínima do botão médio (48 px) */
+  --ds-button-height-md: 3rem;
+  /* altura mínima do botão grande (56 px) */
+  --ds-button-height-lg: 3.5rem;
+  /* folga dos lados do botão extra pequeno; não cresce com a letra do navegador */
+  --ds-button-padding-x-xs: 12px;
+  /* folga dos lados do botão pequeno; não cresce com a letra do navegador */
+  --ds-button-padding-x-sm: 16px;
+  /* folga dos lados do botão médio; não cresce com a letra do navegador */
+  --ds-button-padding-x-md: 24px;
+  /* folga dos lados do botão grande; não cresce com a letra do navegador */
+  --ds-button-padding-x-lg: 32px;
+
+  /* field: Input, Textarea, TextField, Select, Autocomplete, ColorField, NumberField, CodeField, PasswordField */
+  /* fundo da caixa do campo */
+  --ds-field-bg: var(--ds-color-bg-surface);
+  /* contorno do campo (3:1 com o fundo) */
+  --ds-field-border: var(--ds-color-border-strong);
+  /* contorno ao passar o mouse e com a lista aberta */
+  --ds-field-border-hover: var(--ds-color-fg-strong);
+  /* contorno do campo com erro */
+  --ds-field-border-invalid: var(--ds-color-fg-danger);
+  /* canto da caixa do campo */
+  --ds-field-radius: var(--ds-radius-md);
+  /* altura mínima do campo (48 px), o tamanho md de todos os campos */
+  --ds-field-height: 3rem;
+  /* altura do campo grande (72 px), o tamanho lg do NumberField e do CodeField */
+  --ds-field-height-lg: 4.5rem;
+  /* largura da caixa do número grande (208 px), o tamanho lg do NumberField */
+  --ds-field-width-lg: 13rem;
+
+  /* control: ToggleChip, ToggleButton, Checkbox, Switch, RadioGroup, Pagination, Stepper, Carousel, Slider, Tabs, Select */
+  /* o escolhido: chip ligado, caixa marcada, página atual, passo feito, bolinha atual */
+  --ds-control-selected-bg: var(--ds-color-bg-selected);
+  /* o escolhido ao passar o mouse */
+  --ds-control-selected-bg-hover: var(--ds-color-bg-selected-hover);
+  /* texto e sinal sobre o escolhido (o visto da caixa e do chip, o número da página) */
+  --ds-control-selected-fg: var(--ds-color-fg-on-selected);
+
+  /* card: Card */
+  /* fundo do cartão */
+  --ds-card-bg: var(--ds-color-bg-surface);
+  /* contorno do cartão */
+  --ds-card-border: var(--ds-color-border-soft);
+  /* contorno do cartão clicável ao passar o mouse */
+  --ds-card-border-hover: var(--ds-color-border-mid);
+  /* canto padrão do cartão */
+  --ds-card-radius: var(--ds-radius-lg);
+  /* canto do cartão grande (radius=xl) */
+  --ds-card-radius-xl: var(--ds-radius-xl);
+  /* canto do cartão muito grande (radius=2xl) */
+  --ds-card-radius-2xl: var(--ds-radius-2xl);
+
+  /* badge: Badge */
+  /* canto do selo */
+  --ds-badge-radius: var(--ds-radius-pill);
+
+  /* overlay: Dialog, Drawer, Menu, Select, Autocomplete, ColorField, Toast, Tooltip, InfoTip */
+  /* fundo do que abre por cima da página */
+  --ds-overlay-bg: var(--ds-color-bg-surface);
+  /* contorno do que abre por cima */
+  --ds-overlay-border: var(--ds-color-border-soft);
+  /* fundo do item em destaque nas listas (menu, select, autocomplete): a cor do contorno bem clarinha */
+  --ds-list-item-highlight: color-mix(
+    in oklab,
+    var(--ds-color-border-focus) 10%,
+    var(--ds-overlay-bg)
+  );
+  /* fundo do item da lista ao ser apertado */
+  --ds-list-item-pressed: color-mix(
+    in oklab,
+    var(--ds-color-border-focus) 20%,
+    var(--ds-overlay-bg)
+  );
+  /* sombra do que abre por cima */
+  --ds-overlay-shadow: var(--ds-shadow-lg);
+  /* canto da janela e do painel lateral */
+  --ds-dialog-radius: var(--ds-radius-xl);
+  /* canto das listas e dos avisos (menu, select, toast) */
+  --ds-popover-radius: var(--ds-radius-lg);
+  /* largura da janela pequena (size=sm): uma pergunta curta */
+  --ds-dialog-width-sm: 24rem;
+  /* largura da janela média, o padrão (size=md) */
+  --ds-dialog-width-md: 32rem;
+  /* largura da janela grande (size=lg): um formulário ou uma lista */
+  --ds-dialog-width-lg: 42rem;
+  /* largura do painel lateral pequeno */
+  --ds-drawer-width-sm: 24rem;
+  /* largura do painel lateral médio */
+  --ds-drawer-width-md: 28rem;
+  /* largura do painel lateral grande */
+  --ds-drawer-width-lg: 42rem;
+  /* espaço entre o que abre por cima e a borda da tela (ou da área, com container), de cada lado (na janela e no aviso; no menu, na lista e na dica o componente lê o número da fonte, e trocar no CSS não muda) */
+  --ds-overlay-inset: 1rem;
+  /* distância do menu, da lista e da dica até quem os abriu (o componente lê o número da fonte; trocar no CSS não muda) */
+  --ds-overlay-offset: 0.5rem;
+  /* faixa da página que fica à vista ao lado do painel lateral (e em cima do painel de baixo, quando ele abre numa área), para tocar fora e fechar */
+  --ds-drawer-gap: 3rem;
+  /* largura mínima do menu */
+  --ds-menu-min-width: 12rem;
+  /* altura máxima de uma lista aberta (Menu, Select, Autocomplete); rola por dentro */
+  --ds-list-max-height: 22rem;
+  /* largura do seletor do campo de cor */
+  --ds-color-picker-width: 18rem;
+
+  /* toast: Toast */
+  /* fundo do aviso de sucesso: o verde de sucesso bem clarinho */
+  --ds-toast-success-bg: color-mix(in oklab, var(--ds-color-fg-success) 12%, var(--ds-overlay-bg));
+  /* contorno do aviso de sucesso */
+  --ds-toast-success-border: color-mix(
+    in oklab,
+    var(--ds-color-fg-success) 40%,
+    var(--ds-overlay-bg)
+  );
+  /* largura dos avisos rápidos */
+  --ds-toast-width: 24rem;
+
+  /* tooltip: Tooltip, InfoTip */
+  /* largura máxima da dica */
+  --ds-tooltip-width: 20rem;
+  /* largura máxima do balão da dica que abre com o toque */
+  --ds-info-tip-width: 15rem;
+  /* fundo da dica (o inverso da página) */
+  --ds-tooltip-bg: var(--ds-color-fg-strong);
+  /* texto da dica */
+  --ds-tooltip-fg: var(--ds-color-bg-page);
+  /* canto da dica */
+  --ds-tooltip-radius: var(--ds-radius-md);
+
+  /* device-frame: DeviceFrame */
+  /* altura da barra de status no alto da tela do celular; o conteúdo começa logo abaixo */
+  --ds-device-status-height: 2rem;
+  /* figuras claras da barra de status (statusBar="light"), para um alto de tela escuro: brancas, em toda marca e modo */
+  --ds-device-status-light: var(--ds-neutral-0);
+  /* figuras escuras da barra de status (statusBar="dark"), para um alto de tela claro: a cor do corpo do aparelho */
+  --ds-device-status-dark: var(--ds-color-device);
+
+  /* rating: Rating */
+  /* miolo da estrela cheia: dourado vivo, igual nos dois modos */
+  --ds-rating-star: var(--ds-gold-300);
+  /* contorno da estrela cheia: dourado fundo, 3:1 ou mais em fundo claro e escuro */
+  --ds-rating-star-edge: var(--ds-gold-600);
+  /* contorno da estrela vazia (o mesmo dos campos, 3:1 ou mais) */
+  --ds-rating-star-empty: var(--ds-color-border-strong);
+}

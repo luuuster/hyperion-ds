@@ -1,0 +1,2572 @@
+{
+  "color": {
+    "bg-page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.979225, 0.979485, 0.988388],
+        "alpha": 1,
+        "hex": "#FAFAFC"
+      },
+      "$description": "fundo da página",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-page/light"
+        }
+      }
+    },
+    "bg-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.952005, 0.952499, 0.970201],
+        "alpha": 1,
+        "hex": "#F3F3F7"
+      },
+      "$description": "fundo suave, de seção",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-soft/light"
+        }
+      }
+    },
+    "bg-surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$description": "cartões e campos",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "neutral/0"
+        }
+      }
+    },
+    "bg-surface-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.952005, 0.952499, 0.970201],
+        "alpha": 1,
+        "hex": "#F3F3F7"
+      },
+      "$description": "superfície suave, item em foco",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-surface-soft/light"
+        }
+      }
+    },
+    "fg-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.082444, 0.082176, 0.117632],
+        "alpha": 1,
+        "hex": "#15151E"
+      },
+      "$description": "texto principal",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/900"
+        }
+      }
+    },
+    "fg-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.224087, 0.224406, 0.269802],
+        "alpha": 1,
+        "hex": "#393945"
+      },
+      "$description": "texto secundário",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/700"
+        }
+      }
+    },
+    "fg-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.275458, 0.275932, 0.322904],
+        "alpha": 1,
+        "hex": "#464652"
+      },
+      "$description": "legendas e dicas",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/600"
+        }
+      }
+    },
+    "border-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.082444, 0.082176, 0.117632],
+        "alpha": 0.12,
+        "hex": "#15151E"
+      },
+      "$description": "divisórias",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/border-soft/light"
+        }
+      }
+    },
+    "border-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.082444, 0.082176, 0.117632],
+        "alpha": 0.28,
+        "hex": "#15151E"
+      },
+      "$description": "contornos visíveis",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/border-mid/light"
+        }
+      }
+    },
+    "fg-brand-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 1,
+        "hex": "#552FCA"
+      },
+      "$description": "cor da marca no tom forte: links e texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "accent/700"
+        }
+      }
+    },
+    "fg-brand-strong-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.275413, 0.13824, 0.672575],
+        "alpha": 1,
+        "hex": "#4623AC"
+      },
+      "$description": "tom forte da marca ao passar o mouse",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "accent/800"
+        }
+      }
+    },
+    "fg-on-brand-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.979225, 0.979485, 0.988388],
+        "alpha": 1,
+        "hex": "#FAFAFC"
+      },
+      "$description": "texto sobre o tom forte da marca",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/50"
+        }
+      }
+    },
+    "bg-brand-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 0.1,
+        "hex": "#552FCA"
+      },
+      "$description": "fundo suave da marca",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-brand-soft/light"
+        }
+      }
+    },
+    "bg-brand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 1,
+        "hex": "#552FCA"
+      },
+      "$description": "cor da marca (botão principal)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-brand/light"
+        }
+      }
+    },
+    "bg-brand-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.275413, 0.13824, 0.672575],
+        "alpha": 1,
+        "hex": "#4623AC"
+      },
+      "$description": "cor da marca ao passar o mouse",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-brand-hover/light"
+        }
+      }
+    },
+    "fg-on-brand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.979225, 0.979485, 0.988388],
+        "alpha": 1,
+        "hex": "#FAFAFC"
+      },
+      "$description": "texto sobre a cor da marca",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/fg-on-brand/light"
+        }
+      }
+    },
+    "bg-brand-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 0.1,
+        "hex": "#552FCA"
+      },
+      "$description": "terceira cor: realce de selos e marcações",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-brand-tertiary/light"
+        }
+      }
+    },
+    "brand-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.416747, 0.813269],
+        "alpha": 1,
+        "hex": "#006ACF"
+      },
+      "$description": "segunda cor, para formas (nunca texto)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/brand-secondary/light"
+        }
+      }
+    },
+    "bg-glow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.763052, 0.740911, 1],
+        "alpha": 1,
+        "hex": "#C3BDFF"
+      },
+      "$description": "brilho decorativo (nunca texto)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-glow/light"
+        }
+      }
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 1,
+        "hex": "#552FCA"
+      },
+      "$description": "contorno de foco",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/border-focus/light"
+        }
+      }
+    },
+    "fg-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.486886, 0.271791],
+        "alpha": 1,
+        "hex": "#007C45"
+      },
+      "$description": "sucesso: ícone e barra",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "success/600"
+        }
+      }
+    },
+    "fg-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.595124, 0.373665, 0],
+        "alpha": 1,
+        "hex": "#985F00"
+      },
+      "$description": "aviso: ícone e barra",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "warning/600"
+        }
+      }
+    },
+    "fg-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.807915, 0.158938, 0.186499],
+        "alpha": 1,
+        "hex": "#CE2930"
+      },
+      "$description": "erro: ícone e barra",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "danger/600"
+        }
+      }
+    },
+    "bg-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.683802, 0, 0.100565],
+        "alpha": 1,
+        "hex": "#AE001A"
+      },
+      "$description": "erro: fundo cheio (botão de perigo), com fg-on-danger",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "danger/700"
+        }
+      }
+    },
+    "bg-danger-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.543049, 0, 0.069882],
+        "alpha": 1,
+        "hex": "#8A0012"
+      },
+      "$description": "botão de perigo ao passar o mouse",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "danger/800"
+        }
+      }
+    },
+    "fg-on-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$description": "texto sobre o fundo cheio de erro",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "neutral/0"
+        }
+      }
+    },
+    "border-strong": {
+      "$type": "color",
+      "$value": "{color.fg-soft}",
+      "$description": "contorno de campo"
+    },
+    "bg-skeleton": {
+      "$type": "color",
+      "$value": "{color.border-mid}",
+      "$description": "bloco do esqueleto de carregamento"
+    },
+    "dots": {
+      "$type": "color",
+      "$value": "{color.border-mid}",
+      "$description": "pontinhos do fundo"
+    },
+    "device": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.037145, 0.037055, 0.058842],
+        "alpha": 1,
+        "hex": "#09090F"
+      },
+      "$description": "corpo do celular da moldura",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet-gray/950"
+        }
+      }
+    },
+    "device-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.22,
+        "hex": "#FFFFFF"
+      },
+      "$description": "contorno do celular da moldura"
+    },
+    "gradient-via": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.758815, 0.174061, 0.516003],
+        "alpha": 1,
+        "hex": "#C12C84"
+      },
+      "$description": "meio do gradiente",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/gradient-via/light"
+        }
+      }
+    },
+    "gradient-to": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.329297, 0.653455],
+        "alpha": 1,
+        "hex": "#0054A7"
+      },
+      "$description": "fim do gradiente",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/gradient-to/light"
+        }
+      }
+    },
+    "fg-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.416747, 0.813269],
+        "alpha": 1,
+        "hex": "#006ACF"
+      },
+      "$description": "informação (azul): ícone e barra",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/600"
+        }
+      }
+    },
+    "bg-band": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.952005, 0.952499, 0.970201],
+        "alpha": 1,
+        "hex": "#F3F3F7"
+      },
+      "$description": "faixa de destaque com texto por cima",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-band/light"
+        }
+      }
+    },
+    "bg-brand-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 0.1,
+        "hex": "#552FCA"
+      },
+      "$description": "fundo de etiqueta na cor da marca",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/bg-brand-mid/light"
+        }
+      }
+    },
+    "fg-brand": {
+      "$type": "color",
+      "$value": "{color.bg-brand}",
+      "$description": "cor da marca como texto: título grande e ícone (3:1)"
+    },
+    "brand-secondary-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.416747, 0.813269],
+        "alpha": 1,
+        "hex": "#006ACF"
+      },
+      "$description": "segunda cor num controle (3:1)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "papel/brand-secondary-strong/light"
+        }
+      }
+    },
+    "bg-track": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.450365, 0.451189, 0.502382],
+        "alpha": 1,
+        "hex": "#737380"
+      },
+      "$description": "trilha vazia de um controle (3:1)",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/500"
+        }
+      }
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{color.bg-brand}",
+      "$description": "controle escolhido, como o chip ligado (3:1)"
+    },
+    "bg-selected-hover": {
+      "$type": "color",
+      "$value": "{color.bg-brand-hover}",
+      "$description": "controle escolhido ao passar o mouse"
+    },
+    "fg-on-selected": {
+      "$type": "color",
+      "$value": "{color.fg-on-brand}",
+      "$description": "texto e sinal sobre o controle escolhido"
+    },
+    "bg-brand-strong": {
+      "$type": "color",
+      "$value": "{color.fg-brand-strong}",
+      "$description": "tom forte da marca como fundo, com fg-on-brand-strong"
+    },
+    "border-brand": {
+      "$type": "color",
+      "$value": "{color.bg-brand}",
+      "$description": "borda na cor da marca"
+    },
+    "border-brand-strong": {
+      "$type": "color",
+      "$value": "{color.fg-brand-strong}",
+      "$description": "borda no tom forte da marca"
+    },
+    "bg-success-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.931849, 0.970653, 0.942918],
+        "alpha": 1,
+        "hex": "#EEF8F0"
+      },
+      "$description": "sucesso: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "success/50"
+        }
+      }
+    },
+    "bg-success-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.732175, 0.896413, 0.783457],
+        "alpha": 1,
+        "hex": "#BBE5C8"
+      },
+      "$description": "sucesso: etiqueta, com texto fg-strong",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "success/200"
+        }
+      }
+    },
+    "fg-success-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.302559, 0.159771],
+        "alpha": 1,
+        "hex": "#004D29"
+      },
+      "$description": "sucesso: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "success/800"
+        }
+      }
+    },
+    "bg-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.386672, 0.210964],
+        "alpha": 1,
+        "hex": "#006336"
+      },
+      "$description": "sucesso: fundo cheio, com fg-on-success",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "success/700"
+        }
+      }
+    },
+    "bg-warning-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.978587, 0.958787, 0.923804],
+        "alpha": 1,
+        "hex": "#FAF4EC"
+      },
+      "$description": "aviso: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "warning/50"
+        }
+      }
+    },
+    "bg-warning-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.938937, 0.844717, 0.702971],
+        "alpha": 1,
+        "hex": "#EFD7B3"
+      },
+      "$description": "aviso: etiqueta, com texto fg-strong",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "warning/200"
+        }
+      }
+    },
+    "fg-warning-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.37472, 0.22739, 0],
+        "alpha": 1,
+        "hex": "#603A00"
+      },
+      "$description": "aviso: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "warning/800"
+        }
+      }
+    },
+    "bg-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.47523, 0.294179, 0],
+        "alpha": 1,
+        "hex": "#794B00"
+      },
+      "$description": "aviso: fundo cheio, com fg-on-warning",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "warning/700"
+        }
+      }
+    },
+    "bg-info-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9358, 0.963735, 1],
+        "alpha": 1,
+        "hex": "#EFF6FF"
+      },
+      "$description": "informação: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/50"
+        }
+      }
+    },
+    "bg-info-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.763638, 0.866653, 1],
+        "alpha": 1,
+        "hex": "#C3DDFF"
+      },
+      "$description": "informação: etiqueta, com texto fg-strong",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/200"
+        }
+      }
+    },
+    "fg-info-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.255824, 0.519591],
+        "alpha": 1,
+        "hex": "#004184"
+      },
+      "$description": "informação: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/800"
+        }
+      }
+    },
+    "bg-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.329297, 0.653455],
+        "alpha": 1,
+        "hex": "#0054A7"
+      },
+      "$description": "informação: fundo cheio, com fg-on-info",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/700"
+        }
+      }
+    },
+    "bg-danger-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.950007, 0.94451],
+        "alpha": 1,
+        "hex": "#FFF2F1"
+      },
+      "$description": "erro: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "danger/50"
+        }
+      }
+    },
+    "bg-danger-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.814088, 0.795112],
+        "alpha": 1,
+        "hex": "#FFD0CB"
+      },
+      "$description": "erro: etiqueta, com texto fg-strong",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "danger/200"
+        }
+      }
+    },
+    "fg-danger-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.543049, 0, 0.069882],
+        "alpha": 1,
+        "hex": "#8A0012"
+      },
+      "$description": "erro: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "danger/800"
+        }
+      }
+    },
+    "fg-on-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$description": "texto sobre o fundo cheio de sucesso",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "neutral/0"
+        }
+      }
+    },
+    "fg-on-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$description": "texto sobre o fundo cheio de aviso",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "neutral/0"
+        }
+      }
+    },
+    "fg-on-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$description": "texto sobre o fundo cheio de informação",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "neutral/0"
+        }
+      }
+    },
+    "border-success": {
+      "$type": "color",
+      "$value": "{color.fg-success}",
+      "$description": "borda de sucesso"
+    },
+    "border-warning": {
+      "$type": "color",
+      "$value": "{color.fg-warning}",
+      "$description": "borda de aviso"
+    },
+    "border-info": {
+      "$type": "color",
+      "$value": "{color.fg-info}",
+      "$description": "borda de informação"
+    },
+    "border-danger": {
+      "$type": "color",
+      "$value": "{color.fg-danger}",
+      "$description": "borda de erro"
+    },
+    "bg-accent-sky-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.936439, 0.965287, 0.983446],
+        "alpha": 1,
+        "hex": "#EFF6FB"
+      },
+      "$description": "destaque azul-céu: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "sky/50"
+        }
+      }
+    },
+    "bg-accent-sky-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.753687, 0.875012, 0.949736],
+        "alpha": 1,
+        "hex": "#C0DFF2"
+      },
+      "$description": "destaque azul-céu: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "sky/200"
+        }
+      }
+    },
+    "fg-accent-sky": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.266531, 0.555482, 0.712425],
+        "alpha": 1,
+        "hex": "#448EB6"
+      },
+      "$description": "destaque azul-céu: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "sky/500"
+        }
+      }
+    },
+    "fg-accent-sky-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.279263, 0.398895],
+        "alpha": 1,
+        "hex": "#004766"
+      },
+      "$description": "destaque azul-céu: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "sky/800"
+        }
+      }
+    },
+    "bg-accent-sky": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.35801, 0.505185],
+        "alpha": 1,
+        "hex": "#005B81"
+      },
+      "$description": "destaque azul-céu: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "sky/700"
+        }
+      }
+    },
+    "bg-accent-peach-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.996917, 0.953251, 0.922209],
+        "alpha": 1,
+        "hex": "#FEF3EB"
+      },
+      "$description": "destaque pêssego: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "peach/50"
+        }
+      }
+    },
+    "bg-accent-peach-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.823326, 0.69362],
+        "alpha": 1,
+        "hex": "#FFD2B1"
+      },
+      "$description": "destaque pêssego: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "peach/200"
+        }
+      }
+    },
+    "fg-accent-peach": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.797374, 0.430244, 0],
+        "alpha": 1,
+        "hex": "#CB6E00"
+      },
+      "$description": "destaque pêssego: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "peach/500"
+        }
+      }
+    },
+    "fg-accent-peach-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.408473, 0.20734, 0],
+        "alpha": 1,
+        "hex": "#683500"
+      },
+      "$description": "destaque pêssego: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "peach/800"
+        }
+      }
+    },
+    "bg-accent-peach": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.51676, 0.269596, 0],
+        "alpha": 1,
+        "hex": "#844500"
+      },
+      "$description": "destaque pêssego: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "peach/700"
+        }
+      }
+    },
+    "bg-accent-aqua-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.925398, 0.969911, 0.9687],
+        "alpha": 1,
+        "hex": "#ECF7F7"
+      },
+      "$description": "destaque verde-água: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "aqua/50"
+        }
+      }
+    },
+    "bg-accent-aqua-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.701358, 0.893397, 0.890177],
+        "alpha": 1,
+        "hex": "#B3E4E3"
+      },
+      "$description": "destaque verde-água: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "aqua/200"
+        }
+      }
+    },
+    "fg-accent-aqua": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.586101, 0.587205],
+        "alpha": 1,
+        "hex": "#009596"
+      },
+      "$description": "destaque verde-água: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "aqua/500"
+        }
+      }
+    },
+    "fg-accent-aqua-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.29267, 0.293315],
+        "alpha": 1,
+        "hex": "#004B4B"
+      },
+      "$description": "destaque verde-água: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "aqua/800"
+        }
+      }
+    },
+    "bg-accent-aqua": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.374491, 0.375258],
+        "alpha": 1,
+        "hex": "#005F60"
+      },
+      "$description": "destaque verde-água: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "aqua/700"
+        }
+      }
+    },
+    "bg-accent-fuchsia-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.995249, 0.946703, 0.991624],
+        "alpha": 1,
+        "hex": "#FEF1FD"
+      },
+      "$description": "destaque fúcsia: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "fuchsia/50"
+        }
+      }
+    },
+    "bg-accent-fuchsia-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.993353, 0.795306, 0.982635],
+        "alpha": 1,
+        "hex": "#FDCBFB"
+      },
+      "$description": "destaque fúcsia: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "fuchsia/200"
+        }
+      }
+    },
+    "fg-accent-fuchsia": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.784476, 0.355933, 0.778916],
+        "alpha": 1,
+        "hex": "#C85BC7"
+      },
+      "$description": "destaque fúcsia: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "fuchsia/500"
+        }
+      }
+    },
+    "fg-accent-fuchsia-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.468367, 0.031809, 0.470971],
+        "alpha": 1,
+        "hex": "#770878"
+      },
+      "$description": "destaque fúcsia: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "fuchsia/800"
+        }
+      }
+    },
+    "bg-accent-fuchsia": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.577047, 0.104766, 0.578764],
+        "alpha": 1,
+        "hex": "#931B94"
+      },
+      "$description": "destaque fúcsia: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "fuchsia/700"
+        }
+      }
+    },
+    "bg-accent-yellow-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.970922, 0.962741, 0.906569],
+        "alpha": 1,
+        "hex": "#F8F5E7"
+      },
+      "$description": "destaque amarelo: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "yellow/50"
+        }
+      }
+    },
+    "bg-accent-yellow-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.901891, 0.86274, 0.622164],
+        "alpha": 1,
+        "hex": "#E6DC9F"
+      },
+      "$description": "destaque amarelo: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "yellow/200"
+        }
+      }
+    },
+    "fg-accent-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.596498, 0.526862, 0],
+        "alpha": 1,
+        "hex": "#988600"
+      },
+      "$description": "destaque amarelo: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "yellow/500"
+        }
+      }
+    },
+    "fg-accent-yellow-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.298658, 0.260422, 0],
+        "alpha": 1,
+        "hex": "#4C4200"
+      },
+      "$description": "destaque amarelo: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "yellow/800"
+        }
+      }
+    },
+    "bg-accent-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.381663, 0.334731, 0],
+        "alpha": 1,
+        "hex": "#615500"
+      },
+      "$description": "destaque amarelo: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "yellow/700"
+        }
+      }
+    },
+    "bg-accent-indigo-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.947681, 0.960301, 1],
+        "alpha": 1,
+        "hex": "#F2F5FF"
+      },
+      "$description": "destaque índigo: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "indigo/50"
+        }
+      }
+    },
+    "bg-accent-indigo-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.81013, 0.854361, 1],
+        "alpha": 1,
+        "hex": "#CFDAFF"
+      },
+      "$description": "destaque índigo: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "indigo/200"
+        }
+      }
+    },
+    "fg-accent-indigo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.412709, 0.499193, 0.891194],
+        "alpha": 1,
+        "hex": "#697FE3"
+      },
+      "$description": "destaque índigo: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "indigo/500"
+        }
+      }
+    },
+    "fg-accent-indigo-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.175967, 0.222775, 0.566157],
+        "alpha": 1,
+        "hex": "#2D3990"
+      },
+      "$description": "destaque índigo: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "indigo/800"
+        }
+      }
+    },
+    "bg-accent-indigo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.234196, 0.294366, 0.688728],
+        "alpha": 1,
+        "hex": "#3C4BB0"
+      },
+      "$description": "destaque índigo: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "indigo/700"
+        }
+      }
+    },
+    "bg-accent-green-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.931849, 0.970653, 0.942918],
+        "alpha": 1,
+        "hex": "#EEF8F0"
+      },
+      "$description": "destaque verde: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/50"
+        }
+      }
+    },
+    "bg-accent-green-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.732175, 0.896413, 0.783457],
+        "alpha": 1,
+        "hex": "#BBE5C8"
+      },
+      "$description": "destaque verde: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/200"
+        }
+      }
+    },
+    "fg-accent-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.164739, 0.597181, 0.365205],
+        "alpha": 1,
+        "hex": "#2A985D"
+      },
+      "$description": "destaque verde: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/500"
+        }
+      }
+    },
+    "fg-accent-green-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.302559, 0.159771],
+        "alpha": 1,
+        "hex": "#004D29"
+      },
+      "$description": "destaque verde: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/800"
+        }
+      }
+    },
+    "bg-accent-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.386672, 0.210964],
+        "alpha": 1,
+        "hex": "#006336"
+      },
+      "$description": "destaque verde: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "green/700"
+        }
+      }
+    },
+    "bg-accent-rose-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.988932, 0.951596, 0.963988],
+        "alpha": 1,
+        "hex": "#FCF3F6"
+      },
+      "$description": "destaque rosé: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "rose/50"
+        }
+      }
+    },
+    "bg-accent-rose-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.968621, 0.818352, 0.870972],
+        "alpha": 1,
+        "hex": "#F7D1DE"
+      },
+      "$description": "destaque rosé: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "rose/200"
+        }
+      }
+    },
+    "fg-accent-rose": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.735936, 0.43316, 0.55433],
+        "alpha": 1,
+        "hex": "#BC6E8D"
+      },
+      "$description": "destaque rosé: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "rose/500"
+        }
+      }
+    },
+    "fg-accent-rose-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.427322, 0.170604, 0.284019],
+        "alpha": 1,
+        "hex": "#6D2C48"
+      },
+      "$description": "destaque rosé: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "rose/800"
+        }
+      }
+    },
+    "bg-accent-rose": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.529639, 0.233307, 0.361948],
+        "alpha": 1,
+        "hex": "#873B5C"
+      },
+      "$description": "destaque rosé: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "rose/700"
+        }
+      }
+    },
+    "bg-accent-lime-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9459, 0.9687, 0.921537],
+        "alpha": 1,
+        "hex": "#F1F7EB"
+      },
+      "$description": "destaque lima: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lime/50"
+        }
+      }
+    },
+    "bg-accent-lime-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.796748, 0.888024, 0.6908],
+        "alpha": 1,
+        "hex": "#CBE2B0"
+      },
+      "$description": "destaque lima: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lime/200"
+        }
+      }
+    },
+    "fg-accent-lime": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.401659, 0.577928, 0],
+        "alpha": 1,
+        "hex": "#669300"
+      },
+      "$description": "destaque lima: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lime/500"
+        }
+      }
+    },
+    "fg-accent-lime-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.191904, 0.288377, 0],
+        "alpha": 1,
+        "hex": "#314A00"
+      },
+      "$description": "destaque lima: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lime/800"
+        }
+      }
+    },
+    "bg-accent-lime": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.250485, 0.369098, 0],
+        "alpha": 1,
+        "hex": "#405E00"
+      },
+      "$description": "destaque lima: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lime/700"
+        }
+      }
+    },
+    "bg-accent-lilac-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.965342, 0.956607, 0.985426],
+        "alpha": 1,
+        "hex": "#F6F4FB"
+      },
+      "$description": "destaque lilás: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lilac/50"
+        }
+      }
+    },
+    "bg-accent-lilac-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.877111, 0.839721, 0.957724],
+        "alpha": 1,
+        "hex": "#E0D6F4"
+      },
+      "$description": "destaque lilás: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lilac/200"
+        }
+      }
+    },
+    "fg-accent-lilac": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.570462, 0.48344, 0.728535],
+        "alpha": 1,
+        "hex": "#917BBA"
+      },
+      "$description": "destaque lilás: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lilac/500"
+        }
+      }
+    },
+    "fg-accent-lilac-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.299822, 0.219376, 0.42841],
+        "alpha": 1,
+        "hex": "#4C386D"
+      },
+      "$description": "destaque lilás: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lilac/800"
+        }
+      }
+    },
+    "bg-accent-lilac": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.379803, 0.288177, 0.529549],
+        "alpha": 1,
+        "hex": "#614987"
+      },
+      "$description": "destaque lilás: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "lilac/700"
+        }
+      }
+    },
+    "bg-accent-blue-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9358, 0.963735, 1],
+        "alpha": 1,
+        "hex": "#EFF6FF"
+      },
+      "$description": "destaque azul: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/50"
+        }
+      }
+    },
+    "bg-accent-blue-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.763638, 0.866653, 1],
+        "alpha": 1,
+        "hex": "#C3DDFF"
+      },
+      "$description": "destaque azul: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/200"
+        }
+      }
+    },
+    "fg-accent-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.161028, 0.525629, 0.941759],
+        "alpha": 1,
+        "hex": "#2986F0"
+      },
+      "$description": "destaque azul: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/500"
+        }
+      }
+    },
+    "fg-accent-blue-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.255824, 0.519591],
+        "alpha": 1,
+        "hex": "#004184"
+      },
+      "$description": "destaque azul: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/800"
+        }
+      }
+    },
+    "bg-accent-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.329297, 0.653455],
+        "alpha": 1,
+        "hex": "#0054A7"
+      },
+      "$description": "destaque azul: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "blue/700"
+        }
+      }
+    },
+    "bg-accent-coral-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.950278, 0.941856],
+        "alpha": 1,
+        "hex": "#FFF2F0"
+      },
+      "$description": "destaque coral: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "coral/50"
+        }
+      }
+    },
+    "bg-accent-coral-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.815098, 0.784788],
+        "alpha": 1,
+        "hex": "#FFD0C8"
+      },
+      "$description": "destaque coral: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "coral/200"
+        }
+      }
+    },
+    "fg-accent-coral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.915777, 0.321096, 0.262521],
+        "alpha": 1,
+        "hex": "#EA5243"
+      },
+      "$description": "destaque coral: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "coral/500"
+        }
+      }
+    },
+    "fg-accent-coral-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.545, 0, 0.000733],
+        "alpha": 1,
+        "hex": "#8B0000"
+      },
+      "$description": "destaque coral: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "coral/800"
+        }
+      }
+    },
+    "bg-accent-coral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.686238, 0, 0.003558],
+        "alpha": 1,
+        "hex": "#AF0001"
+      },
+      "$description": "destaque coral: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "coral/700"
+        }
+      }
+    },
+    "bg-accent-teal-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.927087, 0.971354, 0.949427],
+        "alpha": 1,
+        "hex": "#ECF8F2"
+      },
+      "$description": "destaque verde-azulado: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "teal/50"
+        }
+      }
+    },
+    "bg-accent-teal-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.709483, 0.899111, 0.81081],
+        "alpha": 1,
+        "hex": "#B5E5CF"
+      },
+      "$description": "destaque verde-azulado: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "teal/200"
+        }
+      }
+    },
+    "fg-accent-teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.599067, 0.431829],
+        "alpha": 1,
+        "hex": "#00996E"
+      },
+      "$description": "destaque verde-azulado: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "teal/500"
+        }
+      }
+    },
+    "fg-accent-teal-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.299745, 0.208436],
+        "alpha": 1,
+        "hex": "#004C35"
+      },
+      "$description": "destaque verde-azulado: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "teal/800"
+        }
+      }
+    },
+    "bg-accent-teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.003085, 0.359804, 0.254255],
+        "alpha": 1,
+        "hex": "#015C41"
+      },
+      "$description": "destaque verde-azulado: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "teal/700"
+        }
+      }
+    },
+    "bg-accent-magenta-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.946991, 0.974217],
+        "alpha": 1,
+        "hex": "#FFF1F8"
+      },
+      "$description": "destaque magenta: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "magenta/50"
+        }
+      }
+    },
+    "bg-accent-magenta-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.801825, 0.908452],
+        "alpha": 1,
+        "hex": "#FFCCE8"
+      },
+      "$description": "destaque magenta: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "magenta/200"
+        }
+      }
+    },
+    "fg-accent-magenta": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.840551, 0.338852, 0.652195],
+        "alpha": 1,
+        "hex": "#D656A6"
+      },
+      "$description": "destaque magenta: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "magenta/500"
+        }
+      }
+    },
+    "fg-accent-magenta-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.507519, 0, 0.364156],
+        "alpha": 1,
+        "hex": "#81005D"
+      },
+      "$description": "destaque magenta: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "magenta/800"
+        }
+      }
+    },
+    "bg-accent-magenta": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.591304, 0, 0.426842],
+        "alpha": 1,
+        "hex": "#97006D"
+      },
+      "$description": "destaque magenta: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "magenta/700"
+        }
+      }
+    },
+    "bg-accent-amber-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.978587, 0.958787, 0.923804],
+        "alpha": 1,
+        "hex": "#FAF4EC"
+      },
+      "$description": "destaque âmbar: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/50"
+        }
+      }
+    },
+    "bg-accent-amber-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.938937, 0.844717, 0.702971],
+        "alpha": 1,
+        "hex": "#EFD7B3"
+      },
+      "$description": "destaque âmbar: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/200"
+        }
+      }
+    },
+    "fg-accent-amber": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.717132, 0.474384, 0.132747],
+        "alpha": 1,
+        "hex": "#B77922"
+      },
+      "$description": "destaque âmbar: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/500"
+        }
+      }
+    },
+    "fg-accent-amber-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.37472, 0.22739, 0],
+        "alpha": 1,
+        "hex": "#603A00"
+      },
+      "$description": "destaque âmbar: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/800"
+        }
+      }
+    },
+    "bg-accent-amber": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.47523, 0.294179, 0],
+        "alpha": 1,
+        "hex": "#794B00"
+      },
+      "$description": "destaque âmbar: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "amber/700"
+        }
+      }
+    },
+    "bg-accent-violet-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.961769, 0.956133, 1],
+        "alpha": 1,
+        "hex": "#F5F4FF"
+      },
+      "$description": "destaque violeta: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/50"
+        }
+      }
+    },
+    "bg-accent-violet-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.856348, 0.840914, 1],
+        "alpha": 1,
+        "hex": "#DAD6FF"
+      },
+      "$description": "destaque violeta: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/200"
+        }
+      }
+    },
+    "fg-accent-violet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.515038, 0.442189, 1],
+        "alpha": 1,
+        "hex": "#8371FF"
+      },
+      "$description": "destaque violeta: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/500"
+        }
+      }
+    },
+    "fg-accent-violet-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.275413, 0.13824, 0.672575],
+        "alpha": 1,
+        "hex": "#4623AC"
+      },
+      "$description": "destaque violeta: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/800"
+        }
+      }
+    },
+    "bg-accent-violet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.333716, 0.185215, 0.791949],
+        "alpha": 1,
+        "hex": "#552FCA"
+      },
+      "$description": "destaque violeta: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "violet/700"
+        }
+      }
+    },
+    "bg-accent-red-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.950007, 0.94451],
+        "alpha": 1,
+        "hex": "#FFF2F1"
+      },
+      "$description": "destaque vermelho: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/50"
+        }
+      }
+    },
+    "bg-accent-red-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.814088, 0.795112],
+        "alpha": 1,
+        "hex": "#FFD0CB"
+      },
+      "$description": "destaque vermelho: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/200"
+        }
+      }
+    },
+    "fg-accent-red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.917201, 0.315623, 0.306184],
+        "alpha": 1,
+        "hex": "#EA504E"
+      },
+      "$description": "destaque vermelho: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/500"
+        }
+      }
+    },
+    "fg-accent-red-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.543049, 0, 0.069882],
+        "alpha": 1,
+        "hex": "#8A0012"
+      },
+      "$description": "destaque vermelho: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/800"
+        }
+      }
+    },
+    "bg-accent-red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.683802, 0, 0.100565],
+        "alpha": 1,
+        "hex": "#AE001A"
+      },
+      "$description": "destaque vermelho: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "red/700"
+        }
+      }
+    },
+    "bg-accent-pink-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.947452, 0.969562],
+        "alpha": 1,
+        "hex": "#FFF2F7"
+      },
+      "$description": "destaque rosa: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "pink/50"
+        }
+      }
+    },
+    "bg-accent-pink-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.80384, 0.890981],
+        "alpha": 1,
+        "hex": "#FFCDE3"
+      },
+      "$description": "destaque rosa: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "pink/200"
+        }
+      }
+    },
+    "fg-accent-pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.867586, 0.319781, 0.618366],
+        "alpha": 1,
+        "hex": "#DD529E"
+      },
+      "$description": "destaque rosa: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "pink/500"
+        }
+      }
+    },
+    "fg-accent-pink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.514401, 0, 0.331761],
+        "alpha": 1,
+        "hex": "#830055"
+      },
+      "$description": "destaque rosa: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "pink/800"
+        }
+      }
+    },
+    "bg-accent-pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.648304, 0, 0.422998],
+        "alpha": 1,
+        "hex": "#A5006C"
+      },
+      "$description": "destaque rosa: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "pink/700"
+        }
+      }
+    },
+    "bg-accent-gold-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.998352, 0.956054, 0.887604],
+        "alpha": 1,
+        "hex": "#FFF4E2"
+      },
+      "$description": "destaque dourado: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "gold/50"
+        }
+      }
+    },
+    "bg-accent-gold-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.83322, 0.550985],
+        "alpha": 1,
+        "hex": "#FFD48D"
+      },
+      "$description": "destaque dourado: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "gold/200"
+        }
+      }
+    },
+    "fg-accent-gold": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.689367, 0.489577, 0],
+        "alpha": 1,
+        "hex": "#B07D00"
+      },
+      "$description": "destaque dourado: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "gold/500"
+        }
+      }
+    },
+    "fg-accent-gold-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.34944, 0.239969, 0],
+        "alpha": 1,
+        "hex": "#593D00"
+      },
+      "$description": "destaque dourado: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "gold/800"
+        }
+      }
+    },
+    "bg-accent-gold": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.444129, 0.309615, 0],
+        "alpha": 1,
+        "hex": "#714F00"
+      },
+      "$description": "destaque dourado: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "gold/700"
+        }
+      }
+    },
+    "bg-accent-gray-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.952005, 0.952499, 0.970201],
+        "alpha": 1,
+        "hex": "#F3F3F7"
+      },
+      "$description": "destaque cinza: fundo de área",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/100"
+        }
+      }
+    },
+    "bg-accent-gray-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.898691, 0.899453, 0.928612],
+        "alpha": 1,
+        "hex": "#E5E5ED"
+      },
+      "$description": "destaque cinza: etiqueta e círculo",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/200"
+        }
+      }
+    },
+    "fg-accent-gray": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.450365, 0.451189, 0.502382],
+        "alpha": 1,
+        "hex": "#737380"
+      },
+      "$description": "destaque cinza: forma e gráfico, nunca texto",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/500"
+        }
+      }
+    },
+    "fg-accent-gray-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.127128, 0.127002, 0.16867],
+        "alpha": 1,
+        "hex": "#20202B"
+      },
+      "$description": "destaque cinza: texto e ícone",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/800"
+        }
+      }
+    },
+    "bg-accent-gray": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.224087, 0.224406, 0.269802],
+        "alpha": 1,
+        "hex": "#393945"
+      },
+      "$description": "destaque cinza: fundo cheio",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Marca",
+          "targetVariableName": "neutral/700"
+        }
+      }
+    },
+    "fg-on-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$description": "texto sobre o fundo cheio de destaque",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitivas",
+          "targetVariableName": "neutral/0"
+        }
+      }
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "{color.fg-accent-sky}",
+      "$description": "gráfico, série 1 (azul-céu)"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "{color.fg-accent-peach}",
+      "$description": "gráfico, série 2 (pêssego)"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "{color.fg-accent-aqua}",
+      "$description": "gráfico, série 3 (verde-água)"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "{color.fg-accent-fuchsia}",
+      "$description": "gráfico, série 4 (fúcsia)"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "{color.fg-accent-yellow}",
+      "$description": "gráfico, série 5 (amarelo)"
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "{color.fg-accent-indigo}",
+      "$description": "gráfico, série 6 (índigo)"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "{color.fg-accent-green}",
+      "$description": "gráfico, série 7 (verde)"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "{color.fg-accent-rose}",
+      "$description": "gráfico, série 8 (rosé)"
+    }
+  }
+}

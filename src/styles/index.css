@@ -1,0 +1,2396 @@
+/*
+ * DESIGN SYSTEM — ponto de entrada de estilos.
+ * Cada app importa, nesta ordem:
+ *   @import "tailwindcss";
+ *   @import "hyperion-ds/styles.css";
+ *   @import "hyperion-ds/themes/<tema>.css";
+ */
+/* As cores em camadas (arquivos gerados de src/tokens) e os tokens base */
+@import "./primitives.css";
+@import "./foundations.css";
+@import "./tokens.css";
+@import "./semantic.css";
+@import "./components.css";
+
+/* `dark:` segue o modo (data-mode), não o sistema operacional, e vale o
+   data-mode MAIS PERTO: um trecho escuro dentro de uma página clara é escuro,
+   e um trecho claro dentro dele volta a ser claro. Antes, qualquer
+   data-mode="light" acima (o da página) desligava o dark: dentro do trecho
+   escuro (relatório de 2026-11-30, item 70). Cobre dois níveis de troca,
+   que é o que as telas usam. */
+/* `page-dark:` segue só o modo da PÁGINA (o <html>), e não o trecho em volta:
+   para o que fala da página inteira, como o ícone do ModeToggle, que precisa
+   bater com o aria-pressed dele mesmo dentro de um exemplo com modo próprio. */
+@custom-variant page-dark (html[data-mode="dark"] &);
+
+@custom-variant dark (
+  &:where([data-mode="dark"], [data-mode="dark"] *):not(
+    :where([data-mode="dark"] [data-mode="light"], [data-mode="dark"] [data-mode="light"] *)
+  )
+);
+
+/*
+ * `motion-ok:` vale quando o movimento está permitido: o sistema não pediu
+ * menos movimento e o site não desligou (data-motion="off" no <html>), ou o
+ * site ligou de propósito (data-motion="on"). É a mesma regra do
+ * isMotionAllowed() de hyperion-ds/motion. Ex.: motion-ok:will-change-transform.
+ */
+@custom-variant motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) & {
+      @slot;
+    }
+  }
+  html[data-motion="on"] & {
+    @slot;
+  }
+}
+
+/*
+ * `motion-entry:` é o motion-ok só na primeira página aberta: depois o
+ * <Motion /> marca o <html> com data-motion-loaded e o conteúdo das trocas de
+ * página entra pronto. Usada pela entrada do topo (motion-load).
+ */
+@custom-variant motion-entry {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]):not([data-motion-loaded]) & {
+      @slot;
+    }
+  }
+  html[data-motion="on"]:not([data-motion-loaded]) & {
+    @slot;
+  }
+}
+
+/* Diz ao Tailwind para ler as classes usadas nos componentes do design system */
+@source "../components";
+
+/*
+ * LIGAÇÃO COM O TAILWIND — liga os tokens às classes do Tailwind.
+ * `--color-*: initial` APAGA a paleta padrão do Tailwind de propósito:
+ * só existem as cores do design system (bg-surface, text-fg-mid, bg-brand-strong…).
+ * Assim é impossível "escapar" do sistema com um bg-purple-500 solto.
+ */
+@theme inline {
+  --color-*: initial;
+  /* Pesos e entrelinhas: também só os do sistema (relatório de 2026-11-30,
+     item 85). Ficam de fora, de propósito: o espaço entre letras padrão (os
+     logotipos desenhados usam tracking-widest e tracking-tight) e as
+     larguras (--container-*), que o Tailwind usa também nos pontos de quebra
+     dos blocos (@md:, @xl:). leading-none é fixo, não vem daqui. */
+  --font-weight-*: initial;
+  --leading-*: initial;
+  /* Cantos e sombras: também só os do sistema (revisão do guardião,
+     2026-12-01). Saem o rounded-xs, -3xl e -4xl, e as sombras padrão
+     (shadow-xs, -xl, -2xl, inset-shadow-*, drop-shadow-*, text-shadow-*). O
+     rounded-full e o rounded-none são fixos do Tailwind; no sistema, o
+     redondo é o rounded-pill. */
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  /*
+   * CORES (nomes da 0.8.0). A classe é o utilitário mais o nome do token:
+   * text-fg-strong, fill-fg-soft, ring-border-strong. Quando o utilitário já
+   * diz a parte, ela não se repete: o fundo bg-page é a classe bg-page (e não
+   * bg-bg-page), e a borda border-soft é a classe border-soft (vale também
+   * para border-t-, border-x-… e divide-). Para isso cada fundo e cada borda
+   * entram duas vezes: em --color-* (qualquer utilitário) e no atalho
+   * --background-color-* ou --border-color-*. Os degradês (from-, via-, to-)
+   * também leem o atalho de fundo. O contorno de foco tem ainda o atalho do
+   * outline (--outline-color-focus), que dá a classe outline-focus.
+   * Sem classe própria: dots, gradient-via e gradient-to (use bg-dots e
+   * bg-gradient) e as três cores do escolhido (bg-selected…), que os
+   * componentes leem pelos tokens --ds-control-selected-* (bg-control-selected).
+   */
+  /* neutros: fundos, texto e bordas */
+  --color-bg-page: var(--ds-color-bg-page);
+  --color-bg-soft: var(--ds-color-bg-soft);
+  --color-bg-surface: var(--ds-color-bg-surface);
+  --color-bg-surface-soft: var(--ds-color-bg-surface-soft);
+  --color-bg-band: var(--ds-color-bg-band);
+  --color-fg-strong: var(--ds-color-fg-strong);
+  --color-fg-mid: var(--ds-color-fg-mid);
+  --color-fg-soft: var(--ds-color-fg-soft);
+  --color-border-soft: var(--ds-color-border-soft);
+  --color-border-mid: var(--ds-color-border-mid);
+  --color-border-strong: var(--ds-color-border-strong);
+  --background-color-page: var(--ds-color-bg-page);
+  --background-color-soft: var(--ds-color-bg-soft);
+  --background-color-surface: var(--ds-color-bg-surface);
+  --background-color-surface-soft: var(--ds-color-bg-surface-soft);
+  --background-color-band: var(--ds-color-bg-band);
+  --border-color-soft: var(--ds-color-border-soft);
+  --border-color-mid: var(--ds-color-border-mid);
+  --border-color-strong: var(--ds-color-border-strong);
+  /* a marca: a cor do botão, o tom forte (link e texto), a segunda e a terceira cor */
+  --color-bg-brand: var(--ds-color-bg-brand);
+  --color-bg-brand-hover: var(--ds-color-bg-brand-hover);
+  --color-bg-brand-soft: var(--ds-color-bg-brand-soft);
+  --color-bg-brand-mid: var(--ds-color-bg-brand-mid);
+  --color-bg-brand-strong: var(--ds-color-bg-brand-strong);
+  --color-bg-brand-tertiary: var(--ds-color-bg-brand-tertiary);
+  --color-fg-on-brand: var(--ds-color-fg-on-brand);
+  --color-fg-on-brand-strong: var(--ds-color-fg-on-brand-strong);
+  --color-fg-brand: var(--ds-color-fg-brand);
+  --color-fg-brand-strong: var(--ds-color-fg-brand-strong);
+  --color-fg-brand-strong-hover: var(--ds-color-fg-brand-strong-hover);
+  --color-border-brand: var(--ds-color-border-brand);
+  --color-border-brand-strong: var(--ds-color-border-brand-strong);
+  --color-brand-secondary: var(--ds-color-brand-secondary);
+  --color-brand-secondary-strong: var(--ds-color-brand-secondary-strong);
+  --background-color-brand: var(--ds-color-bg-brand);
+  --background-color-brand-hover: var(--ds-color-bg-brand-hover);
+  --background-color-brand-soft: var(--ds-color-bg-brand-soft);
+  --background-color-brand-mid: var(--ds-color-bg-brand-mid);
+  --background-color-brand-strong: var(--ds-color-bg-brand-strong);
+  --background-color-brand-tertiary: var(--ds-color-bg-brand-tertiary);
+  --border-color-brand: var(--ds-color-border-brand);
+  --border-color-brand-strong: var(--ds-color-border-brand-strong);
+  /* estados: sucesso, aviso, informação e erro */
+  --color-bg-success-soft: var(--ds-color-bg-success-soft);
+  --color-bg-success-mid: var(--ds-color-bg-success-mid);
+  --color-bg-success: var(--ds-color-bg-success);
+  --color-fg-on-success: var(--ds-color-fg-on-success);
+  --color-fg-success: var(--ds-color-fg-success);
+  --color-fg-success-strong: var(--ds-color-fg-success-strong);
+  --color-border-success: var(--ds-color-border-success);
+  --color-bg-warning-soft: var(--ds-color-bg-warning-soft);
+  --color-bg-warning-mid: var(--ds-color-bg-warning-mid);
+  --color-bg-warning: var(--ds-color-bg-warning);
+  --color-fg-on-warning: var(--ds-color-fg-on-warning);
+  --color-fg-warning: var(--ds-color-fg-warning);
+  --color-fg-warning-strong: var(--ds-color-fg-warning-strong);
+  --color-border-warning: var(--ds-color-border-warning);
+  --color-bg-info-soft: var(--ds-color-bg-info-soft);
+  --color-bg-info-mid: var(--ds-color-bg-info-mid);
+  --color-bg-info: var(--ds-color-bg-info);
+  --color-fg-on-info: var(--ds-color-fg-on-info);
+  --color-fg-info: var(--ds-color-fg-info);
+  --color-fg-info-strong: var(--ds-color-fg-info-strong);
+  --color-border-info: var(--ds-color-border-info);
+  --color-bg-danger-soft: var(--ds-color-bg-danger-soft);
+  --color-bg-danger-mid: var(--ds-color-bg-danger-mid);
+  --color-bg-danger: var(--ds-color-bg-danger);
+  --color-bg-danger-hover: var(--ds-color-bg-danger-hover);
+  --color-fg-on-danger: var(--ds-color-fg-on-danger);
+  --color-fg-danger: var(--ds-color-fg-danger);
+  --color-fg-danger-strong: var(--ds-color-fg-danger-strong);
+  --color-border-danger: var(--ds-color-border-danger);
+  --background-color-success-soft: var(--ds-color-bg-success-soft);
+  --background-color-success-mid: var(--ds-color-bg-success-mid);
+  --background-color-success: var(--ds-color-bg-success);
+  --border-color-success: var(--ds-color-border-success);
+  --background-color-warning-soft: var(--ds-color-bg-warning-soft);
+  --background-color-warning-mid: var(--ds-color-bg-warning-mid);
+  --background-color-warning: var(--ds-color-bg-warning);
+  --border-color-warning: var(--ds-color-border-warning);
+  --background-color-info-soft: var(--ds-color-bg-info-soft);
+  --background-color-info-mid: var(--ds-color-bg-info-mid);
+  --background-color-info: var(--ds-color-bg-info);
+  --border-color-info: var(--ds-color-border-info);
+  --background-color-danger-soft: var(--ds-color-bg-danger-soft);
+  --background-color-danger-mid: var(--ds-color-bg-danger-mid);
+  --background-color-danger: var(--ds-color-bg-danger);
+  --background-color-danger-hover: var(--ds-color-bg-danger-hover);
+  --border-color-danger: var(--ds-color-border-danger);
+  /* cores de destaque (src/tokens/semantic.ts): bg-accent-blue-mid, text-fg-accent-blue-strong… */
+  --color-bg-accent-sky-soft: var(--ds-color-bg-accent-sky-soft);
+  --color-bg-accent-sky-mid: var(--ds-color-bg-accent-sky-mid);
+  --color-bg-accent-sky: var(--ds-color-bg-accent-sky);
+  --color-fg-accent-sky: var(--ds-color-fg-accent-sky);
+  --color-fg-accent-sky-strong: var(--ds-color-fg-accent-sky-strong);
+  --color-bg-accent-peach-soft: var(--ds-color-bg-accent-peach-soft);
+  --color-bg-accent-peach-mid: var(--ds-color-bg-accent-peach-mid);
+  --color-bg-accent-peach: var(--ds-color-bg-accent-peach);
+  --color-fg-accent-peach: var(--ds-color-fg-accent-peach);
+  --color-fg-accent-peach-strong: var(--ds-color-fg-accent-peach-strong);
+  --color-bg-accent-aqua-soft: var(--ds-color-bg-accent-aqua-soft);
+  --color-bg-accent-aqua-mid: var(--ds-color-bg-accent-aqua-mid);
+  --color-bg-accent-aqua: var(--ds-color-bg-accent-aqua);
+  --color-fg-accent-aqua: var(--ds-color-fg-accent-aqua);
+  --color-fg-accent-aqua-strong: var(--ds-color-fg-accent-aqua-strong);
+  --color-bg-accent-fuchsia-soft: var(--ds-color-bg-accent-fuchsia-soft);
+  --color-bg-accent-fuchsia-mid: var(--ds-color-bg-accent-fuchsia-mid);
+  --color-bg-accent-fuchsia: var(--ds-color-bg-accent-fuchsia);
+  --color-fg-accent-fuchsia: var(--ds-color-fg-accent-fuchsia);
+  --color-fg-accent-fuchsia-strong: var(--ds-color-fg-accent-fuchsia-strong);
+  --color-bg-accent-yellow-soft: var(--ds-color-bg-accent-yellow-soft);
+  --color-bg-accent-yellow-mid: var(--ds-color-bg-accent-yellow-mid);
+  --color-bg-accent-yellow: var(--ds-color-bg-accent-yellow);
+  --color-fg-accent-yellow: var(--ds-color-fg-accent-yellow);
+  --color-fg-accent-yellow-strong: var(--ds-color-fg-accent-yellow-strong);
+  --color-bg-accent-indigo-soft: var(--ds-color-bg-accent-indigo-soft);
+  --color-bg-accent-indigo-mid: var(--ds-color-bg-accent-indigo-mid);
+  --color-bg-accent-indigo: var(--ds-color-bg-accent-indigo);
+  --color-fg-accent-indigo: var(--ds-color-fg-accent-indigo);
+  --color-fg-accent-indigo-strong: var(--ds-color-fg-accent-indigo-strong);
+  --color-bg-accent-green-soft: var(--ds-color-bg-accent-green-soft);
+  --color-bg-accent-green-mid: var(--ds-color-bg-accent-green-mid);
+  --color-bg-accent-green: var(--ds-color-bg-accent-green);
+  --color-fg-accent-green: var(--ds-color-fg-accent-green);
+  --color-fg-accent-green-strong: var(--ds-color-fg-accent-green-strong);
+  --color-bg-accent-rose-soft: var(--ds-color-bg-accent-rose-soft);
+  --color-bg-accent-rose-mid: var(--ds-color-bg-accent-rose-mid);
+  --color-bg-accent-rose: var(--ds-color-bg-accent-rose);
+  --color-fg-accent-rose: var(--ds-color-fg-accent-rose);
+  --color-fg-accent-rose-strong: var(--ds-color-fg-accent-rose-strong);
+  --color-bg-accent-lime-soft: var(--ds-color-bg-accent-lime-soft);
+  --color-bg-accent-lime-mid: var(--ds-color-bg-accent-lime-mid);
+  --color-bg-accent-lime: var(--ds-color-bg-accent-lime);
+  --color-fg-accent-lime: var(--ds-color-fg-accent-lime);
+  --color-fg-accent-lime-strong: var(--ds-color-fg-accent-lime-strong);
+  --color-bg-accent-lilac-soft: var(--ds-color-bg-accent-lilac-soft);
+  --color-bg-accent-lilac-mid: var(--ds-color-bg-accent-lilac-mid);
+  --color-bg-accent-lilac: var(--ds-color-bg-accent-lilac);
+  --color-fg-accent-lilac: var(--ds-color-fg-accent-lilac);
+  --color-fg-accent-lilac-strong: var(--ds-color-fg-accent-lilac-strong);
+  --color-bg-accent-blue-soft: var(--ds-color-bg-accent-blue-soft);
+  --color-bg-accent-blue-mid: var(--ds-color-bg-accent-blue-mid);
+  --color-bg-accent-blue: var(--ds-color-bg-accent-blue);
+  --color-fg-accent-blue: var(--ds-color-fg-accent-blue);
+  --color-fg-accent-blue-strong: var(--ds-color-fg-accent-blue-strong);
+  --color-bg-accent-coral-soft: var(--ds-color-bg-accent-coral-soft);
+  --color-bg-accent-coral-mid: var(--ds-color-bg-accent-coral-mid);
+  --color-bg-accent-coral: var(--ds-color-bg-accent-coral);
+  --color-fg-accent-coral: var(--ds-color-fg-accent-coral);
+  --color-fg-accent-coral-strong: var(--ds-color-fg-accent-coral-strong);
+  --color-bg-accent-teal-soft: var(--ds-color-bg-accent-teal-soft);
+  --color-bg-accent-teal-mid: var(--ds-color-bg-accent-teal-mid);
+  --color-bg-accent-teal: var(--ds-color-bg-accent-teal);
+  --color-fg-accent-teal: var(--ds-color-fg-accent-teal);
+  --color-fg-accent-teal-strong: var(--ds-color-fg-accent-teal-strong);
+  --color-bg-accent-magenta-soft: var(--ds-color-bg-accent-magenta-soft);
+  --color-bg-accent-magenta-mid: var(--ds-color-bg-accent-magenta-mid);
+  --color-bg-accent-magenta: var(--ds-color-bg-accent-magenta);
+  --color-fg-accent-magenta: var(--ds-color-fg-accent-magenta);
+  --color-fg-accent-magenta-strong: var(--ds-color-fg-accent-magenta-strong);
+  --color-bg-accent-amber-soft: var(--ds-color-bg-accent-amber-soft);
+  --color-bg-accent-amber-mid: var(--ds-color-bg-accent-amber-mid);
+  --color-bg-accent-amber: var(--ds-color-bg-accent-amber);
+  --color-fg-accent-amber: var(--ds-color-fg-accent-amber);
+  --color-fg-accent-amber-strong: var(--ds-color-fg-accent-amber-strong);
+  --color-bg-accent-violet-soft: var(--ds-color-bg-accent-violet-soft);
+  --color-bg-accent-violet-mid: var(--ds-color-bg-accent-violet-mid);
+  --color-bg-accent-violet: var(--ds-color-bg-accent-violet);
+  --color-fg-accent-violet: var(--ds-color-fg-accent-violet);
+  --color-fg-accent-violet-strong: var(--ds-color-fg-accent-violet-strong);
+  --color-bg-accent-red-soft: var(--ds-color-bg-accent-red-soft);
+  --color-bg-accent-red-mid: var(--ds-color-bg-accent-red-mid);
+  --color-bg-accent-red: var(--ds-color-bg-accent-red);
+  --color-fg-accent-red: var(--ds-color-fg-accent-red);
+  --color-fg-accent-red-strong: var(--ds-color-fg-accent-red-strong);
+  --color-bg-accent-pink-soft: var(--ds-color-bg-accent-pink-soft);
+  --color-bg-accent-pink-mid: var(--ds-color-bg-accent-pink-mid);
+  --color-bg-accent-pink: var(--ds-color-bg-accent-pink);
+  --color-fg-accent-pink: var(--ds-color-fg-accent-pink);
+  --color-fg-accent-pink-strong: var(--ds-color-fg-accent-pink-strong);
+  --color-bg-accent-gold-soft: var(--ds-color-bg-accent-gold-soft);
+  --color-bg-accent-gold-mid: var(--ds-color-bg-accent-gold-mid);
+  --color-bg-accent-gold: var(--ds-color-bg-accent-gold);
+  --color-fg-accent-gold: var(--ds-color-fg-accent-gold);
+  --color-fg-accent-gold-strong: var(--ds-color-fg-accent-gold-strong);
+  --color-bg-accent-gray-soft: var(--ds-color-bg-accent-gray-soft);
+  --color-bg-accent-gray-mid: var(--ds-color-bg-accent-gray-mid);
+  --color-bg-accent-gray: var(--ds-color-bg-accent-gray);
+  --color-fg-accent-gray: var(--ds-color-fg-accent-gray);
+  --color-fg-accent-gray-strong: var(--ds-color-fg-accent-gray-strong);
+  --color-fg-on-accent: var(--ds-color-fg-on-accent);
+  --background-color-accent-sky-soft: var(--ds-color-bg-accent-sky-soft);
+  --background-color-accent-sky-mid: var(--ds-color-bg-accent-sky-mid);
+  --background-color-accent-sky: var(--ds-color-bg-accent-sky);
+  --background-color-accent-peach-soft: var(--ds-color-bg-accent-peach-soft);
+  --background-color-accent-peach-mid: var(--ds-color-bg-accent-peach-mid);
+  --background-color-accent-peach: var(--ds-color-bg-accent-peach);
+  --background-color-accent-aqua-soft: var(--ds-color-bg-accent-aqua-soft);
+  --background-color-accent-aqua-mid: var(--ds-color-bg-accent-aqua-mid);
+  --background-color-accent-aqua: var(--ds-color-bg-accent-aqua);
+  --background-color-accent-fuchsia-soft: var(--ds-color-bg-accent-fuchsia-soft);
+  --background-color-accent-fuchsia-mid: var(--ds-color-bg-accent-fuchsia-mid);
+  --background-color-accent-fuchsia: var(--ds-color-bg-accent-fuchsia);
+  --background-color-accent-yellow-soft: var(--ds-color-bg-accent-yellow-soft);
+  --background-color-accent-yellow-mid: var(--ds-color-bg-accent-yellow-mid);
+  --background-color-accent-yellow: var(--ds-color-bg-accent-yellow);
+  --background-color-accent-indigo-soft: var(--ds-color-bg-accent-indigo-soft);
+  --background-color-accent-indigo-mid: var(--ds-color-bg-accent-indigo-mid);
+  --background-color-accent-indigo: var(--ds-color-bg-accent-indigo);
+  --background-color-accent-green-soft: var(--ds-color-bg-accent-green-soft);
+  --background-color-accent-green-mid: var(--ds-color-bg-accent-green-mid);
+  --background-color-accent-green: var(--ds-color-bg-accent-green);
+  --background-color-accent-rose-soft: var(--ds-color-bg-accent-rose-soft);
+  --background-color-accent-rose-mid: var(--ds-color-bg-accent-rose-mid);
+  --background-color-accent-rose: var(--ds-color-bg-accent-rose);
+  --background-color-accent-lime-soft: var(--ds-color-bg-accent-lime-soft);
+  --background-color-accent-lime-mid: var(--ds-color-bg-accent-lime-mid);
+  --background-color-accent-lime: var(--ds-color-bg-accent-lime);
+  --background-color-accent-lilac-soft: var(--ds-color-bg-accent-lilac-soft);
+  --background-color-accent-lilac-mid: var(--ds-color-bg-accent-lilac-mid);
+  --background-color-accent-lilac: var(--ds-color-bg-accent-lilac);
+  --background-color-accent-blue-soft: var(--ds-color-bg-accent-blue-soft);
+  --background-color-accent-blue-mid: var(--ds-color-bg-accent-blue-mid);
+  --background-color-accent-blue: var(--ds-color-bg-accent-blue);
+  --background-color-accent-coral-soft: var(--ds-color-bg-accent-coral-soft);
+  --background-color-accent-coral-mid: var(--ds-color-bg-accent-coral-mid);
+  --background-color-accent-coral: var(--ds-color-bg-accent-coral);
+  --background-color-accent-teal-soft: var(--ds-color-bg-accent-teal-soft);
+  --background-color-accent-teal-mid: var(--ds-color-bg-accent-teal-mid);
+  --background-color-accent-teal: var(--ds-color-bg-accent-teal);
+  --background-color-accent-magenta-soft: var(--ds-color-bg-accent-magenta-soft);
+  --background-color-accent-magenta-mid: var(--ds-color-bg-accent-magenta-mid);
+  --background-color-accent-magenta: var(--ds-color-bg-accent-magenta);
+  --background-color-accent-amber-soft: var(--ds-color-bg-accent-amber-soft);
+  --background-color-accent-amber-mid: var(--ds-color-bg-accent-amber-mid);
+  --background-color-accent-amber: var(--ds-color-bg-accent-amber);
+  --background-color-accent-violet-soft: var(--ds-color-bg-accent-violet-soft);
+  --background-color-accent-violet-mid: var(--ds-color-bg-accent-violet-mid);
+  --background-color-accent-violet: var(--ds-color-bg-accent-violet);
+  --background-color-accent-red-soft: var(--ds-color-bg-accent-red-soft);
+  --background-color-accent-red-mid: var(--ds-color-bg-accent-red-mid);
+  --background-color-accent-red: var(--ds-color-bg-accent-red);
+  --background-color-accent-pink-soft: var(--ds-color-bg-accent-pink-soft);
+  --background-color-accent-pink-mid: var(--ds-color-bg-accent-pink-mid);
+  --background-color-accent-pink: var(--ds-color-bg-accent-pink);
+  --background-color-accent-gold-soft: var(--ds-color-bg-accent-gold-soft);
+  --background-color-accent-gold-mid: var(--ds-color-bg-accent-gold-mid);
+  --background-color-accent-gold: var(--ds-color-bg-accent-gold);
+  --background-color-accent-gray-soft: var(--ds-color-bg-accent-gray-soft);
+  --background-color-accent-gray-mid: var(--ds-color-bg-accent-gray-mid);
+  --background-color-accent-gray: var(--ds-color-bg-accent-gray);
+  /* o brilho, o esqueleto, a trilha e o contorno de foco (bg-glow,
+     bg-skeleton, bg-track, outline-focus) */
+  --color-bg-glow: var(--ds-color-bg-glow);
+  --color-bg-skeleton: var(--ds-color-bg-skeleton);
+  --color-bg-track: var(--ds-color-bg-track);
+  --color-border-focus: var(--ds-color-border-focus);
+  --background-color-glow: var(--ds-color-bg-glow);
+  --background-color-skeleton: var(--ds-color-bg-skeleton);
+  --background-color-track: var(--ds-color-bg-track);
+  --border-color-focus: var(--ds-color-border-focus);
+  --outline-color-focus: var(--ds-color-border-focus);
+  /* as cores de uma peça só (color-device e color-device-edge, na
+     documentação): o celular da moldura, com bg-device e border-device-edge */
+  --color-device: var(--ds-color-device);
+  --color-device-edge: var(--ds-color-device-edge);
+  /* séries dos gráficos, na ordem (fill-chart-1, bg-chart-2…) */
+  --color-chart-1: var(--ds-color-chart-1);
+  --color-chart-2: var(--ds-color-chart-2);
+  --color-chart-3: var(--ds-color-chart-3);
+  --color-chart-4: var(--ds-color-chart-4);
+  --color-chart-5: var(--ds-color-chart-5);
+  --color-chart-6: var(--ds-color-chart-6);
+  --color-chart-7: var(--ds-color-chart-7);
+  --color-chart-8: var(--ds-color-chart-8);
+
+  /*
+   * NOMES DE ANTES DA 0.8.0: as classes antigas (bg-bg, text-fg-muted,
+   * border-border…) seguem valendo até a 1.0, cada uma com a cor do nome de
+   * hoje. Três cuidados:
+   *   - bg-danger, bg-success, bg-warning e bg-info agora são o fundo CHEIO
+   *     (antes, o tom do meio). O tom do meio como fundo é bg-fg-danger.
+   *     Vale também nos degradês (from-danger, to-success…).
+   *   - border-border-strong continua sendo a borda do meio (hoje border-mid),
+   *     pelo atalho logo abaixo. Com outro utilitário (bg-border-strong,
+   *     ring-border-strong), border-strong já é a borda mais forte.
+   *   - border-brand-strong e bg-brand-strong agora são o tom forte da marca.
+   */
+  --color-bg: var(--ds-color-bg-page);
+  --color-bg-subtle: var(--ds-color-bg-soft);
+  --color-surface: var(--ds-color-bg-surface);
+  --color-surface-raised: var(--ds-color-bg-surface-soft);
+  --color-fg: var(--ds-color-fg-strong);
+  --color-fg-muted: var(--ds-color-fg-mid);
+  --color-fg-subtle: var(--ds-color-fg-soft);
+  --color-border: var(--ds-color-border-soft);
+  --color-border-control: var(--ds-color-border-strong);
+  --color-accent: var(--ds-color-fg-brand-strong);
+  --color-accent-hover: var(--ds-color-fg-brand-strong-hover);
+  --color-accent-fg: var(--ds-color-fg-on-brand-strong);
+  --color-accent-subtle: var(--ds-color-bg-brand-soft);
+  --color-brand: var(--ds-color-bg-brand);
+  --color-brand-hover: var(--ds-color-bg-brand-hover);
+  --color-brand-fg: var(--ds-color-fg-on-brand);
+  --color-brand-strong: var(--ds-color-fg-brand);
+  --color-accent-2: var(--ds-color-brand-secondary);
+  --color-accent-2-strong: var(--ds-color-brand-secondary-strong);
+  --color-success-bg: var(--ds-color-bg-success-soft);
+  --color-success-subtle: var(--ds-color-bg-success-mid);
+  --color-success-strong: var(--ds-color-fg-success-strong);
+  --color-success-solid: var(--ds-color-bg-success);
+  --color-warning-bg: var(--ds-color-bg-warning-soft);
+  --color-warning-subtle: var(--ds-color-bg-warning-mid);
+  --color-warning-strong: var(--ds-color-fg-warning-strong);
+  --color-warning-solid: var(--ds-color-bg-warning);
+  --color-info-bg: var(--ds-color-bg-info-soft);
+  --color-info-subtle: var(--ds-color-bg-info-mid);
+  --color-info-strong: var(--ds-color-fg-info-strong);
+  --color-info-solid: var(--ds-color-bg-info);
+  --color-danger-bg: var(--ds-color-bg-danger-soft);
+  --color-danger-subtle: var(--ds-color-bg-danger-mid);
+  --color-danger-strong: var(--ds-color-fg-danger-strong);
+  --color-status-solid-fg: var(--ds-color-fg-on-success);
+  --color-highlight: var(--ds-color-bg-brand-tertiary);
+  --color-info: var(--ds-color-fg-info);
+  --color-band: var(--ds-color-bg-band);
+  --color-brand-subtle: var(--ds-color-bg-brand-mid);
+  --color-success: var(--ds-color-fg-success);
+  --color-warning: var(--ds-color-fg-warning);
+  --color-danger: var(--ds-color-fg-danger);
+  --color-danger-solid: var(--ds-color-bg-danger);
+  --color-danger-solid-hover: var(--ds-color-bg-danger-hover);
+  --color-danger-solid-fg: var(--ds-color-fg-on-danger);
+  --color-support-blue-bg: var(--ds-color-bg-accent-sky-soft);
+  --color-support-blue-subtle: var(--ds-color-bg-accent-sky-mid);
+  --color-support-blue: var(--ds-color-fg-accent-sky);
+  --color-support-blue-strong: var(--ds-color-fg-accent-sky-strong);
+  --color-support-blue-solid: var(--ds-color-bg-accent-sky);
+  --color-support-orange-bg: var(--ds-color-bg-accent-peach-soft);
+  --color-support-orange-subtle: var(--ds-color-bg-accent-peach-mid);
+  --color-support-orange: var(--ds-color-fg-accent-peach);
+  --color-support-orange-strong: var(--ds-color-fg-accent-peach-strong);
+  --color-support-orange-solid: var(--ds-color-bg-accent-peach);
+  --color-support-aqua-bg: var(--ds-color-bg-accent-aqua-soft);
+  --color-support-aqua-subtle: var(--ds-color-bg-accent-aqua-mid);
+  --color-support-aqua: var(--ds-color-fg-accent-aqua);
+  --color-support-aqua-strong: var(--ds-color-fg-accent-aqua-strong);
+  --color-support-aqua-solid: var(--ds-color-bg-accent-aqua);
+  --color-support-magenta-bg: var(--ds-color-bg-accent-fuchsia-soft);
+  --color-support-magenta-subtle: var(--ds-color-bg-accent-fuchsia-mid);
+  --color-support-magenta: var(--ds-color-fg-accent-fuchsia);
+  --color-support-magenta-strong: var(--ds-color-fg-accent-fuchsia-strong);
+  --color-support-magenta-solid: var(--ds-color-bg-accent-fuchsia);
+  --color-support-yellow-bg: var(--ds-color-bg-accent-yellow-soft);
+  --color-support-yellow-subtle: var(--ds-color-bg-accent-yellow-mid);
+  --color-support-yellow: var(--ds-color-fg-accent-yellow);
+  --color-support-yellow-strong: var(--ds-color-fg-accent-yellow-strong);
+  --color-support-yellow-solid: var(--ds-color-bg-accent-yellow);
+  --color-support-indigo-bg: var(--ds-color-bg-accent-indigo-soft);
+  --color-support-indigo-subtle: var(--ds-color-bg-accent-indigo-mid);
+  --color-support-indigo: var(--ds-color-fg-accent-indigo);
+  --color-support-indigo-strong: var(--ds-color-fg-accent-indigo-strong);
+  --color-support-indigo-solid: var(--ds-color-bg-accent-indigo);
+  --color-support-green-bg: var(--ds-color-bg-accent-green-soft);
+  --color-support-green-subtle: var(--ds-color-bg-accent-green-mid);
+  --color-support-green: var(--ds-color-fg-accent-green);
+  --color-support-green-strong: var(--ds-color-fg-accent-green-strong);
+  --color-support-green-solid: var(--ds-color-bg-accent-green);
+  --color-support-pink-bg: var(--ds-color-bg-accent-rose-soft);
+  --color-support-pink-subtle: var(--ds-color-bg-accent-rose-mid);
+  --color-support-pink: var(--ds-color-fg-accent-rose);
+  --color-support-pink-strong: var(--ds-color-fg-accent-rose-strong);
+  --color-support-pink-solid: var(--ds-color-bg-accent-rose);
+  --color-support-lime-bg: var(--ds-color-bg-accent-lime-soft);
+  --color-support-lime-subtle: var(--ds-color-bg-accent-lime-mid);
+  --color-support-lime: var(--ds-color-fg-accent-lime);
+  --color-support-lime-strong: var(--ds-color-fg-accent-lime-strong);
+  --color-support-lime-solid: var(--ds-color-bg-accent-lime);
+  --color-support-lilac-bg: var(--ds-color-bg-accent-lilac-soft);
+  --color-support-lilac-subtle: var(--ds-color-bg-accent-lilac-mid);
+  --color-support-lilac: var(--ds-color-fg-accent-lilac);
+  --color-support-lilac-strong: var(--ds-color-fg-accent-lilac-strong);
+  --color-support-lilac-solid: var(--ds-color-bg-accent-lilac);
+  --color-support-gray-bg: var(--ds-color-bg-accent-gray-soft);
+  --color-support-gray-subtle: var(--ds-color-bg-accent-gray-mid);
+  --color-support-gray: var(--ds-color-fg-accent-gray);
+  --color-support-gray-strong: var(--ds-color-fg-accent-gray-strong);
+  --color-support-gray-solid: var(--ds-color-bg-accent-gray);
+  --color-support-solid-fg: var(--ds-color-fg-on-accent);
+  --color-glow: var(--ds-color-bg-glow);
+  --color-skeleton: var(--ds-color-bg-skeleton);
+  --color-track: var(--ds-color-bg-track);
+  --color-ring: var(--ds-color-border-focus);
+  --border-color-border-strong: var(--ds-color-border-mid);
+  /* FIM DOS NOMES DE ANTES DA 0.8.0 */
+
+  /* véu atrás das janelas */
+  --color-scrim: var(--ds-scrim);
+
+  /* Camada de componente (components.css): cores de um componente só */
+  --color-button-primary: var(--ds-button-primary-bg);
+  --color-button-primary-hover: var(--ds-button-primary-bg-hover);
+  --color-button-primary-fg: var(--ds-button-primary-fg);
+  --color-button-secondary-border: var(--ds-button-secondary-border);
+  --color-button-secondary-border-hover: var(--ds-button-secondary-border-hover);
+  --color-button-quiet-hover: var(--ds-button-quiet-bg-hover);
+  --color-button-danger: var(--ds-button-danger-bg);
+  --color-button-danger-hover: var(--ds-button-danger-bg-hover);
+  --color-button-danger-fg: var(--ds-button-danger-fg);
+  --color-field: var(--ds-field-bg);
+  --color-field-border: var(--ds-field-border);
+  --color-field-border-hover: var(--ds-field-border-hover);
+  --color-field-border-invalid: var(--ds-field-border-invalid);
+  --color-control-selected: var(--ds-control-selected-bg);
+  --color-control-selected-hover: var(--ds-control-selected-bg-hover);
+  --color-control-selected-fg: var(--ds-control-selected-fg);
+  --color-rating-star: var(--ds-rating-star);
+  --color-rating-star-edge: var(--ds-rating-star-edge);
+  --color-rating-star-empty: var(--ds-rating-star-empty);
+  --color-card: var(--ds-card-bg);
+  --color-card-border: var(--ds-card-border);
+  --color-card-border-hover: var(--ds-card-border-hover);
+  --color-overlay: var(--ds-overlay-bg);
+  --color-toast-success-bg: var(--ds-toast-success-bg);
+  --color-list-item-highlight: var(--ds-list-item-highlight);
+  --color-list-item-pressed: var(--ds-list-item-pressed);
+  --color-toast-success-border: var(--ds-toast-success-border);
+  --color-overlay-border: var(--ds-overlay-border);
+  --color-tooltip: var(--ds-tooltip-bg);
+  --color-tooltip-fg: var(--ds-tooltip-fg);
+  /* As figuras da barra de status do DeviceFrame (statusBar="light" ou "dark"):
+     classes text-device-status-light e text-device-status-dark */
+  --color-device-status-light: var(--ds-device-status-light);
+  --color-device-status-dark: var(--ds-device-status-dark);
+
+  --font-display: var(--ds-font-display);
+  --font-sans: var(--ds-font-body);
+  --font-mono: var(--ds-font-mono);
+
+  --text-xs: var(--ds-text-xs);
+  --text-sm: var(--ds-text-sm);
+  --text-base: var(--ds-text-base);
+  --text-lg: var(--ds-text-lg);
+  --text-xl: var(--ds-text-xl);
+  --text-2xl: var(--ds-text-2xl);
+  --text-3xl: var(--ds-text-3xl);
+  --text-4xl: var(--ds-text-4xl);
+  --text-display: var(--ds-text-display);
+
+  /* Estilos de texto (foundations.css): cada classe já leva tamanho,
+     entrelinha, espaço entre letras e peso. Ex.: text-display-xl, text-body-md */
+  --text-display-2xl: var(--ds-type-display-2xl-size);
+  --text-display-2xl--line-height: var(--ds-type-display-2xl-leading);
+  --text-display-2xl--letter-spacing: var(--ds-type-display-2xl-tracking);
+  --text-display-2xl--font-weight: var(--ds-type-display-2xl-weight);
+  --text-display-xl: var(--ds-type-display-xl-size);
+  --text-display-xl--line-height: var(--ds-type-display-xl-leading);
+  --text-display-xl--letter-spacing: var(--ds-type-display-xl-tracking);
+  --text-display-xl--font-weight: var(--ds-type-display-xl-weight);
+  --text-display-lg: var(--ds-type-display-lg-size);
+  --text-display-lg--line-height: var(--ds-type-display-lg-leading);
+  --text-display-lg--letter-spacing: var(--ds-type-display-lg-tracking);
+  --text-display-lg--font-weight: var(--ds-type-display-lg-weight);
+  --text-display-md: var(--ds-type-display-md-size);
+  --text-display-md--line-height: var(--ds-type-display-md-leading);
+  --text-display-md--letter-spacing: var(--ds-type-display-md-tracking);
+  --text-display-md--font-weight: var(--ds-type-display-md-weight);
+  --text-heading-xl: var(--ds-type-heading-xl-size);
+  --text-heading-xl--line-height: var(--ds-type-heading-xl-leading);
+  --text-heading-xl--letter-spacing: var(--ds-type-heading-xl-tracking);
+  --text-heading-xl--font-weight: var(--ds-type-heading-xl-weight);
+  --text-heading-lg: var(--ds-type-heading-lg-size);
+  --text-heading-lg--line-height: var(--ds-type-heading-lg-leading);
+  --text-heading-lg--letter-spacing: var(--ds-type-heading-lg-tracking);
+  --text-heading-lg--font-weight: var(--ds-type-heading-lg-weight);
+  --text-heading-md: var(--ds-type-heading-md-size);
+  --text-heading-md--line-height: var(--ds-type-heading-md-leading);
+  --text-heading-md--letter-spacing: var(--ds-type-heading-md-tracking);
+  --text-heading-md--font-weight: var(--ds-type-heading-md-weight);
+  --text-heading-sm: var(--ds-type-heading-sm-size);
+  --text-heading-sm--line-height: var(--ds-type-heading-sm-leading);
+  --text-heading-sm--letter-spacing: var(--ds-type-heading-sm-tracking);
+  --text-heading-sm--font-weight: var(--ds-type-heading-sm-weight);
+  --text-heading-xs: var(--ds-type-heading-xs-size);
+  --text-heading-xs--line-height: var(--ds-type-heading-xs-leading);
+  --text-heading-xs--letter-spacing: var(--ds-type-heading-xs-tracking);
+  --text-heading-xs--font-weight: var(--ds-type-heading-xs-weight);
+  --text-body-lg: var(--ds-type-body-lg-size);
+  --text-body-lg--line-height: var(--ds-type-body-lg-leading);
+  --text-body-lg--letter-spacing: var(--ds-type-body-lg-tracking);
+  --text-body-lg--font-weight: var(--ds-type-body-lg-weight);
+  --text-body-md: var(--ds-type-body-md-size);
+  --text-body-md--line-height: var(--ds-type-body-md-leading);
+  --text-body-md--letter-spacing: var(--ds-type-body-md-tracking);
+  --text-body-md--font-weight: var(--ds-type-body-md-weight);
+  --text-body-sm: var(--ds-type-body-sm-size);
+  --text-body-sm--line-height: var(--ds-type-body-sm-leading);
+  --text-body-sm--letter-spacing: var(--ds-type-body-sm-tracking);
+  --text-body-sm--font-weight: var(--ds-type-body-sm-weight);
+  --text-label-lg: var(--ds-type-label-lg-size);
+  --text-label-lg--line-height: var(--ds-type-label-lg-leading);
+  --text-label-lg--letter-spacing: var(--ds-type-label-lg-tracking);
+  --text-label-lg--font-weight: var(--ds-type-label-lg-weight);
+  --text-label-md: var(--ds-type-label-md-size);
+  --text-label-md--line-height: var(--ds-type-label-md-leading);
+  --text-label-md--letter-spacing: var(--ds-type-label-md-tracking);
+  --text-label-md--font-weight: var(--ds-type-label-md-weight);
+  --text-label-sm: var(--ds-type-label-sm-size);
+  --text-label-sm--line-height: var(--ds-type-label-sm-leading);
+  --text-label-sm--letter-spacing: var(--ds-type-label-sm-tracking);
+  --text-label-sm--font-weight: var(--ds-type-label-sm-weight);
+  --text-caption: var(--ds-type-caption-size);
+  --text-caption--line-height: var(--ds-type-caption-leading);
+  --text-caption--letter-spacing: var(--ds-type-caption-tracking);
+  --text-caption--font-weight: var(--ds-type-caption-weight);
+  --text-eyebrow: var(--ds-type-eyebrow-size);
+  --text-eyebrow--line-height: var(--ds-type-eyebrow-leading);
+  --text-eyebrow--letter-spacing: var(--ds-type-eyebrow-tracking);
+  --text-eyebrow--font-weight: var(--ds-type-eyebrow-weight);
+  --text-code: var(--ds-type-code-size);
+  --text-code--line-height: var(--ds-type-code-leading);
+  --text-code--letter-spacing: var(--ds-type-code-tracking);
+  --text-code--font-weight: var(--ds-type-code-weight);
+
+  --font-weight-light: var(--ds-weight-light);
+  --font-weight-regular: var(--ds-weight-regular);
+  --font-weight-medium: var(--ds-weight-medium);
+  --font-weight-semibold: var(--ds-weight-semibold);
+  --font-weight-bold: var(--ds-weight-bold);
+  --font-weight-extrabold: var(--ds-weight-extrabold);
+
+  --radius-none: var(--ds-radius-none);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-2xl: var(--ds-radius-2xl);
+  --radius-pill: var(--ds-radius-pill);
+  --radius-button: var(--ds-button-radius);
+  --radius-device: var(--ds-device-radius);
+  --radius-device-screen: var(--ds-device-screen-radius);
+  --radius-field: var(--ds-field-radius);
+  --radius-card: var(--ds-card-radius);
+  --radius-badge: var(--ds-badge-radius);
+  --radius-dialog: var(--ds-dialog-radius);
+  --radius-popover: var(--ds-popover-radius);
+  --radius-tooltip: var(--ds-tooltip-radius);
+
+  --leading-display: var(--ds-leading-display);
+  --leading-heading: var(--ds-leading-heading);
+  --leading-subheading: var(--ds-leading-subheading);
+  --leading-body: var(--ds-leading-body);
+  --leading-caption: var(--ds-leading-caption);
+  --leading-label: var(--ds-leading-label);
+  --tracking-display: var(--ds-tracking-display);
+  --tracking-heading: var(--ds-tracking-heading);
+  --tracking-subheading: var(--ds-tracking-subheading);
+  --tracking-normal: var(--ds-tracking-normal);
+
+  /* Espessura de borda: a classe border usa a padrão; border-thick, a grossa;
+     border-l-bar e border-t-bar, a faixa de destaque (alerta, título de seção) */
+  --default-border-width: var(--ds-border-width-default);
+  --border-width-thick: var(--ds-border-width-thick);
+  --border-width-bar: var(--ds-border-width-bar);
+
+  /* Opacidade de controle desativado: classe opacity-disabled */
+  --opacity-disabled: var(--ds-opacity-disabled);
+  --opacity-veil: var(--ds-opacity-veil);
+  --opacity-track: var(--ds-opacity-track);
+
+  /* Movimento: toda transição sem tempo ou curva escritos usa os do Hyperion */
+  --default-transition-duration: var(--ds-duration-fast);
+  --default-transition-timing-function: var(--ds-ease-out);
+  --ease-in: var(--ds-ease-in);
+
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+  --shadow-brand: var(--ds-shadow-brand);
+  --shadow-overlay: var(--ds-overlay-shadow);
+
+  --ease-out: var(--ds-ease-out);
+  --ease-in-out: var(--ds-ease-in-out);
+
+  --container-content: var(--ds-container);
+  --container-wide: var(--ds-container-wide);
+  --container-media: var(--ds-container-media);
+  --container-narrow: var(--ds-container-narrow);
+  --container-headline: var(--ds-measure-heading);
+  --container-chapter: var(--ds-measure-chapter);
+  --container-prose: var(--ds-measure-text);
+  --container-title: var(--ds-measure-title);
+  --spacing-stage: var(--ds-stage-height);
+  --spacing-stage-full: var(--ds-stage-full);
+  --spacing-reel: var(--ds-reel-height);
+  --spacing-reel-sm: var(--ds-reel-sm);
+  --spacing-reel-md: var(--ds-reel-md);
+  --spacing-reel-lg: var(--ds-reel-lg);
+  --spacing-reel-xl: var(--ds-reel-xl);
+  --spacing-reel-gap: var(--ds-reel-gap);
+  --spacing-float: var(--ds-float-clearance);
+  --spacing-header: var(--ds-header-height);
+  /* A barra de status da moldura de celular (DeviceFrame): classe h-device-status */
+  --spacing-device-status: var(--ds-device-status-height);
+  /* O que gruda ao rolar (índice, cartão lateral) para logo abaixo do
+     cabeçalho fixo, com 2rem de respiro: classe top-below-header. A conta fica
+     no próprio elemento (este bloco é "inline"), então um trecho com cabeçalho
+     de outra altura só troca o --ds-header-height ali. */
+  --spacing-below-header: calc(var(--ds-header-height) + 2rem);
+  /* Área de toque mínima (44 px): classes min-h-target, min-w-target, size-target */
+  --spacing-target: var(--ds-target-min);
+  --scale-press: var(--ds-scale-press);
+  --scale-pop: var(--ds-scale-pop);
+  --scale-lift: var(--ds-scale-lift);
+  --scale-grab: var(--ds-scale-grab);
+  --scale-hint: var(--ds-scale-hint);
+  --scale-knob: var(--ds-scale-knob);
+  --scale-knob-press: var(--ds-scale-knob-press);
+  --spacing-gutter: var(--ds-gutter);
+  --spacing-section: var(--ds-section);
+}
+
+/*
+ * A UNIDADE DO ESPAÇO: p-4, gap-6, mt-8… são múltiplos de --spacing, e ele vem
+ * do token --ds-space (4 px). Fica fora do bloco "inline" de propósito: assim
+ * o --spacing continua existindo como variável na página (há quem use
+ * var(--spacing) e --spacing(n)), e trocar o --ds-space no :root muda a escala
+ * toda. Numa marca só ([data-theme]) não muda: o --spacing e os passos já
+ * chegam calculados do :root.
+ */
+@theme {
+  --spacing: var(--ds-space);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    background-color: var(--ds-color-bg-page);
+    color: var(--ds-color-fg-strong);
+    font-family: var(--ds-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    /* O espaço da barra de rolagem fica sempre reservado. Select, Menu, Dialog
+       e Drawer (Base UI) travam a rolagem com scrollbar-gutter: stable, e com
+       ele o Chrome tira a barra da medida vw: as letras fluidas (clamp com vw)
+       encolhiam um pouco e a página dava uma tremida ao abrir e ao fechar a
+       lista (2026-12-02). Ligado sempre, a medida não muda na hora da trava */
+    scrollbar-gutter: stable;
+  }
+
+  /* Áreas com tema próprio (ex.: prévia de um projeto) pintam o próprio fundo
+     e usam a fonte do texto da marca (a fonte é parte do tema: relatório de
+     2026-11-30, item 89) */
+  [data-theme] {
+    background-color: var(--ds-color-bg-page);
+    color: var(--ds-color-fg-strong);
+    font-family: var(--ds-font-body);
+  }
+
+  ::selection {
+    background-color: var(--ds-color-fg-brand-strong);
+    color: var(--ds-color-fg-on-brand-strong);
+  }
+
+  /* Foco visível para quem navega pelo teclado (acessibilidade) */
+  :focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+  /* O canto do anel de foco só num link de texto, que não tem canto próprio.
+     Antes valia para tudo, e o foco arredondava o próprio elemento (uma
+     célula da tabela, uma imagem com link), cortando o fundo dele; o
+     contorno já segue o canto de quem tem um (auditoria de 2026-12-01) */
+  :where(a):focus-visible {
+    border-radius: var(--ds-focus-radius);
+  }
+  /* No alto contraste, o anel de foco fica na cor do texto do sistema também
+     em quem desliga as cores do sistema (forced-color-adjust: none, como o
+     chip ligado e a opção escolhida): na cor do tema, ele quase sumia contra
+     o fundo do sistema quando o modo do site era outro (2,5:1; auditoria de
+     2026-12-02). O !important protege o alto contraste das classes de foco
+     dos componentes (focus-ring, focus-ring-inset). A cor vem de
+     --forced-ring (peça do mecanismo, não token de design: fica fora do
+     --ds-), que a classe forced-ring-on-selected troca no anel desenhado
+     por dentro de um item cheio da cor de seleção. */
+  @media (forced-colors: active) {
+    :root {
+      --forced-ring: CanvasText;
+    }
+    :focus-visible {
+      outline-color: var(--forced-ring) !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  /* Sem "viúvas" e com as linhas cheias: o modo "pretty" do navegador evita
+     que a última linha fique com uma ou duas palavras soltas, mas deixa as
+     outras linhas irem até o fim. O "balance" de antes deixava todas as linhas
+     do mesmo tamanho, curtas, com um vazio à direita (pedido do Franklin,
+     2026-11-26). Títulos continuam equilibrados (acima). O "pretty" do Chrome
+     só evita UMA palavra solta: o componente TextWrap (lib/text-wrap.tsx)
+     iguala as linhas dos parágrafos que ainda terminam com a última curta. */
+  p,
+  li,
+  dt,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Quem desligou as animações no próprio site ("Animações: desligadas",
+     data-motion="off") recebe o mesmo que o pedido do sistema operacional:
+     nada anima, nem as transições de passar o mouse. Os eventos de fim de
+     animação continuam acontecendo, só que na hora. */
+  html[data-motion="off"] {
+    scroll-behavior: auto;
+  }
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Respeita quem pediu menos animação no sistema operacional */
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion="on"]) {
+      scroll-behavior: auto;
+    }
+    html:not([data-motion="on"]) *,
+    html:not([data-motion="on"]) *::before,
+    html:not([data-motion="on"]) *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Transições do navegador (troca de página e de modo claro/escuro): um fundir
+   curto, na duração padrão do sistema. Desligadas para quem pediu movimento
+   reduzido e não ligou as animações no próprio site. */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--ds-duration-base);
+  animation-timing-function: var(--ds-ease-in-out);
+}
+
+/* Troca de modo claro/escuro: o modo novo se abre em círculo a partir do botão.
+   O ModeToggle marca o <html> com data-mode-switch e informa o centro e o raio do
+   círculo em --reveal-x, --reveal-y e --reveal-radius. É a única animação do
+   sistema que usa recorte (clip-path): ela roda sobre uma "foto" da página que
+   o navegador tira, então não trava o conteúdo. */
+@keyframes motion-mode-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+html[data-mode-switch]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-mode-switch]::view-transition-new(root) {
+  animation: motion-mode-reveal var(--ds-duration-mode) var(--ds-ease-in-out) both;
+  mix-blend-mode: normal;
+}
+
+/* Troca de página (classe motion-page, usada pelo app no conteúdo principal):
+   a página que sai sobe um pouco e some; a que entra sobe até o lugar. */
+@keyframes motion-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes motion-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+::view-transition-old(.motion-page) {
+  animation: motion-page-out var(--ds-duration-base) var(--ds-ease-in-out) both;
+}
+
+::view-transition-new(.motion-page) {
+  animation: motion-page-in var(--ds-duration-slow) var(--ds-ease-out) both;
+}
+
+/* Troca de idioma (classe motion-lang): a página é a mesma, então nada se
+   move. O texto atual esmaece enquanto o novo aparece no mesmo lugar. */
+@keyframes motion-lang-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-lang-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Quem começa a troca é o seletor de idioma, com o tipo "lang-switch" (ou um
+   elemento com a classe motion-lang). Cerca de 0,35 s. As duas fotos trocam
+   juntas, no mesmo ritmo: o quanto uma some é o quanto a outra aparece. Assim
+   o fundo nunca fica transparente no meio do caminho (com a antiga sumindo
+   antes de a nova aparecer, a tela piscava clara e o cabeçalho apagava). */
+html:active-view-transition-type(lang-switch)::view-transition-old(*),
+::view-transition-old(.motion-lang) {
+  animation: motion-lang-out calc(var(--ds-duration-base) + var(--ds-duration-fast) / 2)
+    var(--ds-ease-in-out) both;
+  /* Soma as duas fotos em vez de pôr uma meio transparente sobre a outra. O
+     navegador faz isso sozinho na animação padrão, mas trocar a animação
+     tira esse ajuste; sem ele o fundo e o cabeçalho ficavam acinzentados. */
+  mix-blend-mode: plus-lighter;
+}
+
+html:active-view-transition-type(lang-switch)::view-transition-new(*),
+::view-transition-new(.motion-lang) {
+  animation: motion-lang-in calc(var(--ds-duration-base) + var(--ds-duration-fast) / 2)
+    var(--ds-ease-in-out) both;
+  mix-blend-mode: plus-lighter;
+}
+
+/* o par antigo/novo não muda de tamanho nem de lugar: sem o deslize padrão */
+html:active-view-transition-type(lang-switch)::view-transition-group(*),
+::view-transition-group(.motion-lang) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"])::view-transition-group(*),
+  html:not([data-motion="on"])::view-transition-old(*),
+  html:not([data-motion="on"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-motion="off"]::view-transition-group(*),
+html[data-motion="off"]::view-transition-old(*),
+html[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* ---------- Apoio ao módulo de movimento (src/motion) ---------- */
+
+/* Rolagem suave (Lenis): enquanto ela está ativa, quem suaviza é a biblioteca;
+   a suavização do próprio navegador é desligada para as duas não brigarem. */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+/* Quando uma janela, gaveta ou a busca abre, ela trava a página com
+   overflow: hidden no <html>. Esta transição de 1 ms não se vê: serve só para
+   avisar o Lenis (opção autoToggle, em src/motion) de que a página travou, e
+   ele para de rolar o que está atrás. Sem isso a roda do mouse em cima do
+   fundo escuro rolava a página escondida. */
+html.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+::view-transition-group(motion-intro) {
+  z-index: var(--ds-layer-intro);
+}
+
+html[data-intro]::view-transition-old(*),
+html[data-intro]::view-transition-new(*) {
+  animation: none;
+}
+
+html[data-intro]::view-transition-old(*) {
+  opacity: 0;
+}
+
+/* Abertura em fios (motion-intro-thread): a ponta e a cauda do fio são
+   números que mudam aos poucos, cada um com a sua curva. Registrados aqui, o
+   navegador sabe passar de um valor ao outro. Num navegador sem @property,
+   eles pulam de uma vez: o fio inteiro aparece por um instante e logo sobra
+   só a letra. Ficam fora da camada porque @property vale para a página
+   inteira. */
+@property --motion-thread-head {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --motion-thread-tail {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* AS CLASSES DE MOVIMENTO (motion-*) moram em @layer components, como pede a
+   regra css.md: assim uma classe do Tailwind no mesmo elemento ganha delas, e o
+   className de quem usa sempre funciona. Cada regra que só vale com o
+   movimento permitido é escrita uma vez, dentro de @variant motion-ok (ou
+   motion-entry, na entrada do topo). As regras de ::view-transition e do
+   html.lenis ficam fora da camada, junto das outras da transição de página. */
+@layer components {
+  /* motion-intro — cortina de abertura: cobre a tela com o símbolo, que se desenha;
+     depois a cortina inteira sobe e revela a página.
+     Só existe quando o app marca o <html> com data-intro. CSS puro: termina
+     sozinha, sem depender de JavaScript. */
+  @keyframes motion-intro-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* A subida e o "sumir" são duas animações separadas de propósito. Se a mesma
+     animação mexesse em transform e em visibility, o navegador não conseguiria
+     entregar a subida à placa de vídeo (visibility não roda lá) e ela travaria
+     junto com qualquer trabalho pesado da página, que é justamente o que
+     acontece enquanto o site termina de carregar. Assim, a subida roda sozinha
+     na placa de vídeo e o sumir acontece num instante, no fim. */
+  @keyframes motion-intro-out {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes motion-intro-gone {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  .motion-intro {
+    display: none;
+  }
+
+  html[data-intro] .motion-intro {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ds-layer-intro);
+    display: grid;
+    place-items: center;
+    /* Decorativa: não segura clique nem toque. A página por baixo já está
+       pronta e responde enquanto a cortina sai (auditoria de 2026-12-05) */
+    pointer-events: none;
+    /* motion-intro-gone tem duração zero: só troca para "escondida" quando a
+       subida termina */
+    animation:
+      motion-intro-out var(--ds-intro-exit) var(--ds-ease-in-out) var(--ds-intro-hold) forwards,
+      motion-intro-gone 0s calc(var(--ds-intro-hold) + var(--ds-intro-exit)) forwards;
+  }
+
+  /* Enquanto a cortina está em cena ela fica acima de qualquer transição de
+     página: sem isso, o conteúdo que troca por baixo aparecia através dela. E as
+     transições de página ficam paradas, porque a cortina já faz esse papel. */
+  html[data-intro] .motion-intro {
+    view-transition-name: motion-intro;
+  }
+
+  /* Reprise (data-intro="replay", ao clicar no nome do cabeçalho): a cortina
+     primeiro sobe da base da tela, cobre tudo, e só então segue como na abertura. */
+  @keyframes motion-intro-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  html[data-intro="replay"] .motion-intro {
+    animation:
+      motion-intro-in var(--ds-intro-enter) var(--ds-ease-in-out) both,
+      /* na reprise, a cortina fica em cena um pouco mais (o tempo de entrar, menos a folga inicial) */
+      motion-intro-out var(--ds-intro-exit) var(--ds-ease-in-out)
+      calc(var(--ds-intro-hold) + var(--ds-intro-enter) - var(--ds-duration-fast)) forwards,
+      motion-intro-gone 0s
+      calc(
+        var(--ds-intro-hold) +
+        var(--ds-intro-enter) -
+        var(--ds-duration-fast) +
+        var(--ds-intro-exit)
+      )
+      forwards;
+  }
+
+  /* O símbolo se desenha: cada traço começa "recolhido" e se estende, um depois
+     do outro (--i é a ordem do traço; --intro-base atrasa tudo na reprise).
+     Exceção à regra de só animar transform e opacity: é um traço de SVG pequeno,
+     sozinho na tela. */
+  html[data-intro] .motion-intro-mark path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: motion-intro-draw var(--ds-intro-draw) var(--ds-ease-in-out) forwards;
+    animation-delay: calc(
+      var(--intro-base, var(--ds-duration-fast)) +
+      var(--i, 0) *
+      var(--ds-intro-stagger)
+    );
+  }
+
+  /* o ponto final aparece por último */
+  @keyframes motion-intro-dot {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
+
+  html[data-intro] .motion-intro-mark circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motion-intro-dot var(--ds-intro-draw) var(--ds-ease-out) both;
+    /* depois do quarto traço */
+    animation-delay: calc(
+      var(--intro-base, var(--ds-duration-fast)) +
+      var(--ds-intro-draw) +
+      3 *
+      var(--ds-intro-stagger)
+    );
+  }
+
+  /* motion-intro-thread — o símbolo chega em fios, no lugar de se desenhar.
+     Cada traço (um <path> com esta classe e pathLength="1") vem de longe como
+     um fio fino, balança enquanto chega, desenha a letra e recolhe o resto do
+     fio para dentro dela, engrossando. O caminho é o trajeto pela tela seguido
+     da letra, e quem usa dá:
+       --thread-share  a parte da letra no caminho inteiro, de 0 a 1 (0: o fio
+                       some inteiro, como num ponto que estoura no fim)
+       --thread-from   o mesmo caminho mais ondulado, path("…") com os mesmos
+                       comandos: o fio sai dele e se acalma na forma final
+       --thread-thin   a espessura do fio enquanto viaja (padrão 2, nas
+                       unidades do desenho); a final é a do próprio traço
+       --i             a ordem do fio (0, 1, 2…)
+     O <svg> precisa de overflow visível, para o fio começar longe do símbolo.
+     A ponta anda de 0 (o começo do trajeto) a 1 (o fim da letra); a cauda,
+     de 0 até o começo da letra (1 - --thread-share). O traço visível vai da
+     cauda até a ponta; o vão de 3 é maior que o caminho todo, para só esse
+     pedaço aparecer.
+     Exceção à regra de só animar transform e opacity, como o traço desenhado:
+     poucos traços de SVG, sozinhos na tela. Cada quadro custa menos de 1 ms,
+     mesmo com o processador 4x mais lento (medido em 2026-11-29). */
+  @keyframes motion-intro-thread-head {
+    to {
+      --motion-thread-head: 1;
+    }
+  }
+
+  @keyframes motion-intro-thread-tail {
+    to {
+      --motion-thread-tail: 1;
+    }
+  }
+
+  @keyframes motion-intro-thread-thicken {
+    from {
+      stroke-width: var(--thread-thin, 2);
+    }
+  }
+
+  /* num navegador que não anima a propriedade d, o fio só não balança */
+  @keyframes motion-intro-thread-settle {
+    from {
+      d: var(--thread-from);
+    }
+  }
+
+  /* Quando sai cada fio, e o ponto do fio de mesma ordem. Na abertura, os
+     fios saem na hora. Na reprise, saem um pouco antes de a cortina terminar
+     de cobrir a tela (--intro-base menos duration-fast): assim terminam antes
+     de ela subir, com a mesma folga da abertura. */
+  html[data-intro] :is(.motion-intro-thread, .motion-intro-dot) {
+    --thread-start: calc(
+      var(--intro-base, var(--ds-duration-fast)) -
+      var(--ds-duration-fast) +
+      var(--i, 0) *
+      var(--ds-intro-thread-stagger)
+    );
+  }
+
+  html[data-intro] .motion-intro-thread {
+    /* o traço à mostra é a ponta menos a cauda (se a conta der negativa, o
+       navegador usa 0); o deslocamento leva o traço até a cauda */
+    stroke-dasharray: calc(
+        var(--motion-thread-head) -
+        var(--motion-thread-tail) *
+        (1 - var(--thread-share, 0))
+      )
+      3;
+    stroke-dashoffset: calc(var(--motion-thread-tail) * (var(--thread-share, 0) - 1));
+    /* engrossa na última parte do caminho da ponta, quando ela chega à letra:
+       pouco mais da metade do trajeto (0,53, a mesma proporção de antes,
+       500 ms em 950 ms), para nunca começar antes de o fio sair */
+    animation:
+      motion-intro-thread-head var(--ds-intro-thread) var(--ds-intro-thread-ease)
+      var(--thread-start) both,
+      motion-intro-thread-tail var(--ds-intro-thread-tail) var(--ds-ease-in-out)
+      calc(var(--thread-start) + var(--ds-intro-thread-lag)) both,
+      motion-intro-thread-thicken calc(var(--ds-intro-thread) * 0.53) var(--ds-ease-in-out)
+      calc(var(--thread-start) + var(--ds-intro-thread) * 0.47) both,
+      motion-intro-thread-settle var(--ds-intro-thread) var(--ds-ease-in-out) var(--thread-start)
+      both;
+  }
+
+  html[data-intro] .motion-intro-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motion-intro-dot var(--ds-intro-draw) var(--ds-ease-out) both;
+    animation-delay: calc(var(--thread-start) + var(--ds-intro-thread) * 0.75);
+  }
+
+  html[data-intro="replay"] .motion-intro {
+    --intro-base: var(--ds-intro-enter);
+  }
+
+  /* Quem navega pelo teclado não espera a cortina: assim que o foco aparece em
+     algum lugar, ela sai na hora. Sem isso o foco ficava escondido atrás dela
+     nos primeiros segundos (WCAG 2.4.11). Com mouse ou toque nada muda. */
+  html[data-intro]:has(:focus-visible) .motion-intro {
+    display: none;
+  }
+
+  /* Com menos movimento a cortina não aparece, mesmo que o <html> chegue com
+     data-intro (quem instala o pacote não precisa repetir a conferência que o
+     script do portfolio faz). Escrito à mão, e não com motion-ok, porque a
+     regra já começa no <html>. Fica depois de todas as regras da cortina, para
+     ganhar delas. */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-intro]:not([data-motion="on"]) .motion-intro {
+      display: none;
+    }
+  }
+  html[data-intro][data-motion="off"] .motion-intro {
+    display: none;
+  }
+
+  /* motion-load — entrada do topo da página, feita só com CSS.
+     O texto já vem pronto no HTML e a animação começa junto com a primeira
+     pintura da tela, sem esperar o JavaScript (que num celular lento chega
+     segundos depois). Por isso o texto principal aparece rápido para a pessoa
+     e para a medição do Google (LCP).
+     - Cada bloco esmaece e sobe; os irmãos entram em sequência (--load-i).
+       Texto (títulos e parágrafos) e palcos (uma seção inteira, como a tela de
+       um dia) só sobem, sem esmaecer (ver no fim do bloco).
+     - Com a cortina de abertura em cena, o texto fica pronto por baixo dela e só
+       sobe quando ela sai (sem esmaecer: quem esconde é a cortina).
+     - Só na primeira página aberta: nas trocas de página seguintes o <Motion />
+       marca o <html> com data-motion-loaded e o conteúdo entra pronto.
+     - Movimento reduzido ou data-motion="off": nada anima. Sem JavaScript a
+       entrada toca (é CSS) e tudo termina visível; só a cortina não aparece.
+     O título linha a linha (motion-text) é um extra do módulo de movimento: se o
+     JavaScript chegar enquanto a cortina ainda cobre a tela, ele troca esta
+     entrada pela revelação linha a linha; se chegar tarde, fica esta. */
+  @keyframes motion-load-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes motion-load-rise {
+    from {
+      transform: translateY(1.5rem);
+    }
+  }
+
+  .motion-load {
+    /* pausa antes do primeiro bloco e intervalo entre um bloco e o seguinte */
+    --load-start: 100ms;
+    --load-step: 120ms;
+    /* quanto a sequência espera a cortina: começa logo depois que ela começa a
+       sair (a saída, motion-intro-out, começa ao fim de --ds-intro-hold) */
+    --load-intro-wait: calc(var(--ds-intro-hold) + var(--ds-duration-fast));
+    @variant motion-entry {
+      animation:
+        motion-load-fade var(--ds-duration-slow) var(--ds-ease-out) both,
+        motion-load-rise calc(var(--ds-duration-slow) * 2) var(--ds-ease-out) both;
+      animation-delay: calc(
+        var(--load-wait, 0ms) +
+        var(--load-start) +
+        var(--load-i, 0) *
+        var(--load-step)
+      );
+    }
+  }
+
+  .motion-load:nth-child(2) {
+    --load-i: 1;
+  }
+
+  .motion-load:nth-child(3) {
+    --load-i: 2;
+  }
+
+  .motion-load:nth-child(4) {
+    --load-i: 3;
+  }
+
+  .motion-load:nth-child(5) {
+    --load-i: 4;
+  }
+
+  .motion-load:nth-child(n + 6) {
+    --load-i: 5;
+  }
+
+  /* Texto (títulos, parágrafos e blocos de parágrafos) só sobe, sem esmaecer,
+     mesmo sem a cortina. O Chrome só conta um texto como "apareceu" (LCP) quando
+     o esmaecer termina: com ele, o topo levava 2,4 s para contar como pronto ao
+     recarregar a página; sem ele, conta na primeira pintura. Listas, botões e
+     fotos continuam esmaecendo. Decisão do Franklin (2026-11-26).
+     Palcos (section) também só sobem: a tela de um dia é o maior bloco da
+     primeira tela num celular (o LCP). Medido em 2026-12-09 no Dia 5, Chrome em
+     modo celular com processador 4x mais lento, sem a cortina, mediana de 5
+     rodadas: a tela contava como pronta 2,9 s depois da primeira pintura com o
+     esmaecer e 1,2 s sem ele (com movimento reduzido, 1,0 s). */
+  .motion-load:is(p, h1, h2, h3, .motion-text, :has(> p), section) {
+    @variant motion-entry {
+      animation-name: none, motion-load-rise;
+    }
+  }
+
+  /* Com a cortina: data-intro-load é marcado junto com data-intro, mas não sai
+     quando a cortina termina (trocar a animação no meio faria o texto pular). */
+  :root[data-intro-load]:not([data-motion-loaded]) .motion-load {
+    --load-wait: var(--load-intro-wait);
+    animation-name: none, motion-load-rise;
+  }
+
+  /* Máscara das linhas de título: um pouco de folga para não cortar letras
+     com perna (g, p, q, ç) */
+  .motion-line-mask {
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+
+  /* motion-stack — efeito de empilhar: cada filho trava no topo da tela e o
+     seguinte sobe por cima dele. Só em telas grandes e altas o bastante para o
+     bloco caber inteiro, e só para quem não pediu movimento reduzido; fora
+     disso os blocos simplesmente ficam um abaixo do outro. */
+  @media (width >= 64rem) and (height >= 46rem) {
+    .motion-stack > * {
+      @variant motion-ok {
+        position: sticky;
+        top: calc(var(--ds-header-height) + var(--stack-gap, 1.5rem) + var(--stack-offset, 0rem));
+        transform-origin: center top;
+      }
+    }
+    /* O bloco que encolhe ganha camada própria na placa de vídeo: assim o
+       navegador encolhe uma "foto" pronta, em vez de redesenhar o bloco
+       inteiro a cada quadro (medido: de 400 pedaços redesenhados para 17).
+       O último não encolhe, então não precisa. Só nesta tela grande. */
+    .motion-stack > :not(:last-child) {
+      @variant motion-ok {
+        will-change: transform;
+      }
+    }
+  }
+
+  /* motion-marquee — faixa rolante (componente Marquee).
+     Parada por padrão: lista centralizada, que quebra de linha, sem a cópia.
+     Em movimento (quando permitido): uma linha só, com a cópia ao lado, andando
+     metade da própria largura e recomeçando — por isso o laço não tem emenda. */
+  @keyframes motion-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .motion-marquee-viewport {
+    overflow: hidden;
+  }
+
+  .motion-marquee {
+    /* Parada, o espaço entre as palavras encolhe com a largura da tela (até
+       1,5rem, ver --ds-marquee-gap-still); em movimento, volta ao
+       espaço cheio (--ds-marquee-gap, nas regras de movimento abaixo). */
+    --marquee-gap: var(--ds-marquee-gap-still);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .motion-marquee-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--marquee-gap);
+    row-gap: 1rem;
+  }
+
+  /* cada item (palavra, ou desenho e palavra, num embrulho só) */
+  .motion-marquee-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .motion-marquee-copy,
+  .motion-marquee-repeat {
+    display: none;
+  }
+
+  /* Botão de pausar a faixa (componente Marquee; toda faixa tem um).
+     É uma caixa de seleção com cara de botão: funciona com teclado e toque, sem
+     JavaScript. Só aparece quando a faixa está de fato em movimento. */
+
+  /* Em movimento */
+  .motion-marquee-viewport {
+    @variant motion-ok {
+      /* as pontas esmaecem para as palavras entrarem e saírem com suavidade */
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      /* ocupa a fileira, menos o botão de pausar ao lado (componente Marquee) */
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  .motion-marquee {
+    @variant motion-ok {
+      --marquee-gap: var(--ds-marquee-gap);
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      width: max-content;
+      animation: motion-marquee var(--ds-marquee-duration) linear infinite;
+    }
+  }
+  /* pausa com o mouse só onde há mouse: no toque, o :hover ficaria preso
+     depois de um toque e a faixa pararia sem a pessoa pedir */
+  @media (hover: hover) {
+    .motion-marquee:hover {
+      @variant motion-ok {
+        animation-play-state: paused;
+      }
+    }
+  }
+  .motion-marquee .motion-marquee-group {
+    @variant motion-ok {
+      flex-wrap: nowrap;
+      padding-right: var(--marquee-gap);
+    }
+  }
+  .motion-marquee .motion-marquee-copy,
+  .motion-marquee .motion-marquee-repeat {
+    @variant motion-ok {
+      display: flex;
+    }
+  }
+
+  /* Pausa pelo botão: vem por último e é mais específica que as regras acima,
+     então vence o "animation" delas. */
+  .motion-marquee-root:has(.motion-marquee-pause:checked) .motion-marquee {
+    animation-play-state: paused;
+  }
+  /* Fora da tela (o componente Marquee marca data-paused): para de andar, sem
+     gastar processador com o que ninguém vê. :root:root vence o "animation" das
+     regras acima. */
+  :root:root .motion-marquee[data-paused] {
+    animation-play-state: paused;
+  }
+
+  .motion-stack > :nth-child(2) {
+    --stack-offset: 0.875rem;
+  }
+  .motion-stack > :nth-child(3) {
+    --stack-offset: 1.75rem;
+  }
+  .motion-stack > :nth-child(n + 4) {
+    --stack-offset: 2.625rem;
+  }
+
+  /* motion-stack-cover — variação para blocos de tela cheia: cada um trava logo
+     abaixo do cabeçalho e o seguinte o cobre por inteiro, sem degraus. O encolher e o esmaecer do
+     de trás são do motor (stack.ts), quando o topo do próximo chega a 60% da
+     altura da tela. */
+  .motion-stack.motion-stack-cover > * {
+    --stack-gap: 0rem;
+    --stack-offset: 0rem;
+  }
+
+  /* O bloco que recebe o foco do teclado vem para a frente. Sem isso, o bloco
+     seguinte, que sobe por cima, escondia o botão focado (WCAG 2.4.11, foco não
+     encoberto). isolate fecha a pilha numa camada própria: o "1" só vale entre
+     os blocos dela, nunca contra o resto da página. */
+  .motion-stack {
+    isolation: isolate;
+  }
+  .motion-stack > :focus-within {
+    z-index: 1;
+  }
+
+  /* motion-kenburns — zoom lento numa foto, durante o tempo dela na tela */
+  @keyframes motion-kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  /* só com o movimento permitido: quem instala o pacote fica protegido sem
+     precisar escrever a condição (relatório de 2026-11-30, item 76) */
+  .motion-kenburns {
+    @variant motion-ok {
+      animation: motion-kenburns var(--ds-duration-showcase) linear forwards;
+    }
+  }
+
+  /* motion-fill — barrinha que enche da esquerda para a direita no tempo de uma
+     foto (como stories). Quem usa escuta o fim da animação para trocar a foto. */
+  @keyframes motion-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Com menos movimento a barrinha não anda, e o fim dela nunca chega: quem
+     usa troca a foto de outro jeito (ou não troca), como o AdotaPet faz. */
+  .motion-fill {
+    transform-origin: left center;
+    @variant motion-ok {
+      animation: motion-fill var(--ds-duration-showcase) linear forwards;
+    }
+  }
+
+  /* motion-pop — um "pulo" de entrada: cresce um pouco girando e assenta */
+  @keyframes motion-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.8) rotate(-6deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.05) rotate(2deg);
+    }
+    to {
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  .motion-pop {
+    animation: motion-pop var(--ds-duration-slow) var(--ds-ease-out) both;
+  }
+
+  /* motion-step — monta uma sequência peça por peça, uma vez só: cada peça
+     cresce de leve e aparece no seu passo (--step: 0, 1, 2…, contado em
+     --ds-duration-base). Serve para mostrar uma ordem, como as paradas e as
+     etapas de um caminho. Toca quando a peça entra na página; para
+     tocar de novo, monte a peça de novo (no React, troque a key). Não use no
+     mesmo elemento que já tem transform (posição, hover): ponha num embrulho.
+     Parada (movimento reduzido ou data-motion="off"), a peça já aparece pronta.
+     Funciona também em desenho SVG (cresce a partir do próprio centro). */
+  @keyframes motion-step {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .motion-step {
+    transform-box: fill-box;
+    transform-origin: center;
+    @variant motion-ok {
+      animation: motion-step var(--ds-duration-slow) var(--ds-ease-out) both;
+      animation-delay: calc(var(--step, 0) * var(--ds-duration-base));
+    }
+  }
+
+  /* Quem chega pelo teclado não espera a peça aparecer: com o foco dentro, ela
+     já está pronta (o contorno de foco nunca fica invisível, WCAG 2.4.7).
+     A animação não é trocada aqui, só coberta: !important vence a animação na
+     cascata. Se trocasse a animação (animation: none), ela voltaria do zero
+     quando o foco saísse, e a peça sumiria e entraria de novo. */
+  .motion-step:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Explosão ao favoritar: motion-heart (o ícone pula), motion-ring (um anel se
+     abre) e motion-burst (bolinhas voam para fora, cada uma no ângulo dado em
+     --burst-angle). Só escala, rotação, deslocamento e opacidade. */
+  @keyframes motion-heart {
+    0% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(1.45);
+    }
+    60% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .motion-heart {
+    animation: motion-heart var(--ds-duration-slow) var(--ds-ease-out) both;
+  }
+
+  @keyframes motion-ring {
+    from {
+      opacity: 1;
+      transform: scale(0.7);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+
+  .motion-ring {
+    animation: motion-ring var(--ds-duration-slow) var(--ds-ease-out) both;
+  }
+
+  @keyframes motion-burst {
+    from {
+      opacity: 1;
+      transform: rotate(var(--burst-angle)) translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: rotate(var(--burst-angle)) translateY(-2.25rem) scale(0.3);
+    }
+  }
+
+  .motion-burst {
+    animation: motion-burst var(--ds-duration-slow) var(--ds-ease-out) both;
+  }
+
+  /* Cena de uma vez só, para ilustrações (ex.: a carinha da página "não
+     encontrada"). Cada peça toca no seu passo (--step: 0, 1, 2…, contado em
+     --ds-loop-step) e termina parada no estado final, que é também o que vê
+     quem pediu menos movimento. A piscada leva 1,5 s e a gota 2 s: com --step de
+     0 a 4, a cena acaba antes de 5 segundos (WCAG 2.2.2). Espera a cortina de
+     abertura sair. Não junte com motion-follow no mesmo elemento: a animação
+     ocupa o transform e a peça para de seguir o cursor.
+       motion-blink  pisca duas vezes, fechando na vertical (olhos)
+       motion-drop   uma gota aparece e escorre até o lugar dela (lágrima);
+                     --drop-from é a distância que ela percorre (padrão 1.5rem)
+       motion-settle a peça sai de outra posição e assenta no lugar dela, de
+                     uma vez e freando no fim (os pedaços da página quebrada);
+                     --settle-from é de onde ela sai, um transform (padrão
+                     1.5rem acima). Leva 1 s. O lugar dela é o transform que
+                     ela já tem (ou nenhum): a animação não diz onde termina,
+                     e o navegador usa o da peça. Por isso ela também não fica
+                     presa no fim (fill backwards): depois, um hover pode
+                     mudar o transform da peça com transição. Num SVG, nunca
+                     junte com translate, rotate ou scale (as propriedades
+                     soltas, como as classes translate-* do Tailwind): o
+                     Chrome deixa de desenhar elas enquanto a animação roda,
+                     e a peça pula de lugar no fim */
+  @keyframes motion-blink {
+    0%,
+    44%,
+    100% {
+      transform: none;
+    }
+    12%,
+    34% {
+      transform: scaleY(0.1);
+    }
+    22% {
+      transform: none;
+    }
+  }
+
+  @keyframes motion-drop {
+    0% {
+      opacity: 0;
+      transform: translateY(calc(var(--drop-from, 1.5rem) * -1)) scale(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(calc(var(--drop-from, 1.5rem) * -1)) scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Sem "to" de propósito: o fim é o transform da própria peça */
+  @keyframes motion-settle {
+    from {
+      transform: var(--settle-from, translateY(-1.5rem));
+    }
+  }
+
+  .motion-blink,
+  .motion-drop,
+  .motion-settle {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .motion-blink {
+    @variant motion-ok {
+      animation: motion-blink calc(var(--ds-duration-slow) * 3) var(--ds-ease-in-out) both;
+      animation-delay: calc(var(--step, 0) * var(--ds-loop-step));
+    }
+  }
+  .motion-drop {
+    @variant motion-ok {
+      animation: motion-drop calc(var(--ds-duration-slow) * 4) var(--ds-ease-in-out) both;
+      animation-delay: calc(var(--step, 0) * var(--ds-loop-step));
+    }
+  }
+  .motion-settle {
+    @variant motion-ok {
+      animation: motion-settle calc(var(--ds-duration-slow) * 2) var(--ds-ease-out) backwards;
+      animation-delay: calc(var(--step, 0) * var(--ds-loop-step));
+    }
+  }
+
+  /* Enquanto a cortina de abertura está em cena, a cena espera por trás dela.
+     Quem usa o teclado tira a cortina no primeiro foco, e aí a cena já toca. */
+  :root[data-intro]:not(:has(:focus-visible)) :is(.motion-blink, .motion-drop, .motion-settle) {
+    animation-play-state: paused;
+  }
+
+  /* A barra de progresso cresce da esquerda para a direita */
+  .motion-progress {
+    transform-origin: left center;
+  }
+}
+
+/* on-accent — para áreas com fundo na cor de destaque (bg-brand-strong): o contorno
+   de foco do teclado passa a usar a cor do texto sobre o destaque. Sem isso o
+   contorno ficaria da mesma cor do fundo e sumiria (WCAG 2.4.7 e 1.4.11). */
+@utility on-accent {
+  --ds-color-border-focus: var(--ds-color-fg-on-brand-strong);
+  /* NOMES DE ANTES DA 0.8.0: o nome antigo do foco acompanha a troca até a 1.0 */
+  --ds-color-ring: var(--ds-color-border-focus);
+  /* FIM DOS NOMES DE ANTES DA 0.8.0 */
+}
+
+/* max-w-prose — largura de linha do texto corrido. O Tailwind já traz uma
+   classe com esse nome, fixa em 65ch, que passava por cima do token; aqui ela
+   é redefinida para obedecer a --ds-measure-text. */
+@utility max-w-prose {
+  max-width: var(--ds-measure-text);
+}
+
+/* on-brand — para áreas com fundo na cor de marca (bg-brand): o contorno de
+   foco usa a cor do texto sobre ela. */
+@utility on-brand {
+  --ds-color-border-focus: var(--ds-color-fg-on-brand);
+  /* NOMES DE ANTES DA 0.8.0: o nome antigo do foco acompanha a troca até a 1.0 */
+  --ds-color-ring: var(--ds-color-border-focus);
+  /* FIM DOS NOMES DE ANTES DA 0.8.0 */
+}
+
+/* on-inverse — para áreas com as cores invertidas (bg-fg-strong): o contorno de foco
+   passa a usar a cor de fundo do tema, que ali é a que contrasta. Não serve
+   para bg-brand-secondary, e nenhum contorno do sistema tem contraste garantido sobre
+   ela em todos os temas (border-focus passa no Pet e reprova nos outros): não ponha
+   nada focável direto sobre bg-brand-secondary sem conferir no tema. */
+@utility on-inverse {
+  --ds-color-border-focus: var(--ds-color-bg-page);
+  /* NOMES DE ANTES DA 0.8.0: o nome antigo do foco acompanha a troca até a 1.0 */
+  --ds-color-ring: var(--ds-color-border-focus);
+  /* FIM DOS NOMES DE ANTES DA 0.8.0 */
+  /* estrela vazia da nota (Rating) sobre o bloco invertido: o contorno na cor
+     do fundo. A cheia é o mesmo dourado em todo lugar (o contorno já passa de 3:1). Testado em tokens.test.ts */
+  --ds-rating-star-empty: var(--ds-color-bg-page);
+}
+
+/* on-image — para áreas sobre uma foto com véu escuro (o fim do estudo do
+   AdotaPet). Troca só tokens do botão (pedidos do Franklin, 2026-11-30: "o
+   hover dos botões aqui estão bem estranhos", "não era para ser um
+   laranja?", "deixe a borda laranja" e "deixe em branco mesmo" a borda
+   parada): a borda do botão de contorno fica na cor do texto da área e, no
+   hover, na cor da marca; o fundo de hover dele e do ghost vira a cor da
+   marca transparente, em vez de um bloco opaco por cima da foto. Use num
+   bloco de dentro do trecho com data-mode: no mesmo elemento, a regra do
+   tema vence. */
+@utility on-image {
+  --ds-button-secondary-border: var(--ds-color-fg-strong);
+  --ds-button-secondary-border-hover: var(--ds-color-bg-brand);
+  --ds-button-quiet-bg-hover: var(--ds-button-on-image-bg-hover);
+}
+
+/* Camadas do sistema: z-behind / z-header / z-float / z-overlay / z-toast / z-intro */
+@utility z-behind {
+  z-index: var(--ds-layer-behind);
+}
+/* O contorno de foco do sistema, pelos tokens (--ds-focus-width, a cor border-focus e
+   --ds-focus-offset), escrito uma vez (relatório de 2026-11-30, item 86).
+   focus-ring: no próprio elemento, quando ele recebe o foco do teclado.
+   focus-ring-within: no bloco, quando algo dentro dele recebe o foco (a
+   caixa de um campo cujo <input> está dentro). */
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+}
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: var(--ds-focus-width) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+}
+/* spotlight: o destaque de uma região sobre uma imagem (a parte da tela que
+   um estudo de caso aponta): o anel de ênfase na cor da marca e, por toda a
+   volta, o véu na cor da página (o resto fica à vista, apagado). Só tokens:
+   --ds-border-width-ring e --ds-opacity-veil (revisão de 2026-12-02; antes
+   era uma sombra escrita à mão na tela). */
+@utility spotlight {
+  box-shadow:
+    0 0 0 var(--ds-border-width-ring) var(--ds-color-bg-brand),
+    0 0 0 200vmax
+    color-mix(in oklch, var(--ds-color-bg-page) calc(var(--ds-opacity-veil) * 100%), transparent);
+}
+
+/* focus-ring-inset: o contorno de foco desenhado por dentro, para o que encosta
+   numa borda ou numa área que corta o que passa dela (a aba, a célula da
+   tabela, o painel da gaveta). Mesma espessura e cor, para dentro. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-border-focus);
+    outline-offset: calc(var(--ds-focus-width) * -1);
+  }
+}
+/* focus-ring-on: o contorno de foco sempre ligado, para desenhar o foco numa
+   peça que não é a que tem o foco (a caixinha da vez do CodeField), usado com
+   uma variante: group-has-[input:focus-visible]/code:focus-ring-on. */
+@utility focus-ring-on {
+  outline: var(--ds-focus-width) solid var(--ds-color-border-focus);
+  outline-offset: var(--ds-focus-offset);
+  /* no alto contraste, a mesma cor do anel de foco da base */
+  @media (forced-colors: active) {
+    outline-color: var(--forced-ring);
+  }
+}
+/* focus-ring-on-inset: sempre ligado e por dentro, para o item em destaque de
+   uma lista (o foco continua no campo, e o item mostra onde está) */
+@utility focus-ring-on-inset {
+  outline: var(--ds-focus-width) solid var(--ds-color-border-focus);
+  outline-offset: calc(var(--ds-focus-width) * -1);
+  @media (forced-colors: active) {
+    outline-color: var(--forced-ring);
+  }
+}
+
+/* target-area: a área de toque de 44 × 44 px (--ds-target-min) sem mudar o
+   tamanho que se vê, como no link curto de uma lista ("Cor" tem 27 px de
+   texto). Um ::before invisível, centrado no elemento, com pelo menos 44 px
+   de cada lado: o toque, o clique e o mouse em cima dele valem para o
+   elemento, e o anel de foco continua em volta do texto. Antes o link
+   ganhava min-w-target, a caixa alargava e a sobra ficava à direita do
+   texto, com vãos desiguais entre os links (conferência de 2026-12-02,
+   D044). Quem usa fica posicionado (relative). Numa fileira, deixe ao menos
+   24 px entre os itens (gap-x-6): as áreas de dois vizinhos curtos não se
+   cobrem. */
+@utility target-area {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--ds-target-min));
+    height: max(100%, var(--ds-target-min));
+    translate: -50% -50%;
+  }
+}
+
+@utility z-raised {
+  z-index: var(--ds-layer-raised);
+}
+@utility z-header {
+  z-index: var(--ds-layer-header);
+}
+@utility z-float {
+  z-index: var(--ds-layer-float);
+}
+@utility z-overlay {
+  z-index: var(--ds-layer-overlay);
+}
+@utility z-toast {
+  z-index: var(--ds-layer-toast);
+}
+@utility z-intro {
+  z-index: var(--ds-layer-intro);
+}
+
+/* Durações do sistema: duration-fast / duration-base / duration-slow */
+/* Grid do Hyperion: 4 colunas no celular, 8 no tablet e 12 do notebook em diante
+   (--ds-grid-columns, em foundations.css). Os filhos usam col-span-* do Tailwind. */
+@utility grid-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--ds-grid-columns), minmax(0, 1fr));
+  column-gap: var(--ds-grid-gap);
+}
+
+@utility duration-instant {
+  transition-duration: var(--ds-duration-instant);
+}
+@utility duration-fast {
+  transition-duration: var(--ds-duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--ds-duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--ds-duration-slow);
+}
+@utility duration-slower {
+  transition-duration: var(--ds-duration-slower);
+}
+
+@layer components {
+  /* motion-loop-* — pequenas cenas em laço dentro de um cartão (por exemplo um
+     formulário que se preenche sozinho numa faixa de telas, componente Reel).
+     Cada peça marcada entra no seu passo (--step: 0, 1, 2…), fica na tela e sai
+     no fim da volta; a cena recomeça a cada --ds-loop-duration.
+       motion-loop-rise    aparece subindo
+       motion-loop-grow    cresce de baixo para cima (barras de gráfico)
+       motion-loop-type    o texto se revela da esquerda para a direita, como se
+                           alguém digitasse (a peça precisa de uma cor de fundo)
+       motion-loop-press   é "apertado" no seu passo (botão sendo clicado)
+       motion-loop-scroll  uma captura de página inteira rola devagar dentro do
+                           cartão, desce até o fim e volta (--loop-frame: altura
+                           da janela por onde ela aparece; padrão, a altura de um
+                           cartão do Reel). Parada, mostra só o topo
+                           da captura: o texto alternativo precisa descrever
+                           a página inteira
+     Regras de sempre: só transform e opacity. Parado (movimento reduzido,
+     data-motion="off" ou sem CSS de animação), tudo aparece no estado final,
+     completo. Dentro de um elemento com data-paused, a cena congela (o botão de
+     pausar do Reel faz isso, e o Reel também marca cada cartão que não aparece
+     na tela, para o navegador não tocar cenas que ninguém vê); com
+     data-paused="start" (pausada antes de andar), ela aparece completa. */
+  @keyframes motion-loop-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    8%,
+    84% {
+      opacity: 1;
+      transform: none;
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  @keyframes motion-loop-grow {
+    0% {
+      transform: scaleY(0);
+    }
+    12%,
+    84% {
+      transform: none;
+    }
+    94%,
+    100% {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes motion-loop-type {
+    0% {
+      transform: none;
+    }
+    14%,
+    84% {
+      transform: scaleX(0);
+    }
+    94%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes motion-loop-press {
+    0%,
+    2% {
+      transform: none;
+    }
+    4% {
+      transform: scale(var(--ds-scale-press));
+    }
+    7%,
+    100% {
+      transform: none;
+    }
+  }
+
+  .motion-loop-type {
+    position: relative;
+  }
+
+  :is(.motion-loop-rise, .motion-loop-grow, .motion-loop-press) {
+    @variant motion-ok {
+      animation: var(--loop-name) var(--ds-loop-duration) var(--ds-ease-out) infinite backwards;
+      animation-delay: calc(var(--step, 0) * var(--ds-loop-step));
+    }
+  }
+  /* A "digitação" é uma capa da cor do fundo que encolhe para a direita */
+  .motion-loop-type::after {
+    @variant motion-ok {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: inherit;
+      transform-origin: right;
+      animation: motion-loop-type var(--ds-loop-duration) var(--ds-ease-in-out) infinite backwards;
+      animation-delay: calc(var(--step, 0) * var(--ds-loop-step));
+    }
+  }
+
+  .motion-loop-rise {
+    --loop-name: motion-loop-rise;
+  }
+
+  .motion-loop-grow {
+    --loop-name: motion-loop-grow;
+    transform-origin: bottom;
+  }
+
+  .motion-loop-press {
+    --loop-name: motion-loop-press;
+  }
+
+  /* :root:root dá a esta regra mais peso que as de cima (que trazem o atalho
+     "animation", e com ele animation-play-state: running) */
+  :root:root [data-paused] :is(.motion-loop-rise, .motion-loop-grow, .motion-loop-press),
+  :root:root [data-paused] .motion-loop-type::after {
+    animation-play-state: paused;
+  }
+  /* Pausado desde o começo (data-paused="start", o PauseButton com
+     defaultPaused): a cena nunca andou, e o primeiro quadro do laço é vazio.
+     Ela aparece completa, como parada; ao continuar, começa do início
+     (conferência de 2026-12-02: o gráfico que nascia pausado aparecia sem as
+     barras). Vem depois da regra de cima, com o mesmo peso, e ganha dela. */
+  :root:root [data-paused="start"] :is(.motion-loop-rise, .motion-loop-grow, .motion-loop-press) {
+    animation: none;
+  }
+  :root:root [data-paused="start"] .motion-loop-type::after {
+    content: none;
+  }
+
+  @keyframes motion-loop-scroll {
+    0%,
+    8% {
+      transform: none;
+    }
+    92%,
+    100% {
+      transform: translateY(calc(-100% + var(--loop-frame)));
+    }
+  }
+
+  .motion-loop-scroll {
+    --loop-frame: var(--ds-reel-height);
+  }
+
+  /* data-loop-slow: a mesma rolagem, seis vezes mais devagar (a página inteira
+     de um celular na capa de um estudo de caso; pedido do Franklin, 2026-11-27:
+     "bem devagar") */
+  :root .motion-loop-scroll[data-loop-slow] {
+    animation-duration: calc(var(--ds-loop-duration) * 18) !important;
+  }
+
+  .motion-loop-scroll {
+    @variant motion-ok {
+      animation: motion-loop-scroll calc(var(--ds-loop-duration) * 3) var(--ds-ease-in-out) infinite
+        alternate;
+    }
+  }
+
+  /* :root:root: mais peso que as regras acima, que trazem o atalho "animation" */
+  :root:root [data-paused] .motion-loop-scroll {
+    animation-play-state: paused;
+  }
+
+  /* motion-spin e motion-pulse — o giro do indicador de carregamento (Spinner) e
+     o brilho do esqueleto (Skeleton). Só animam para quem não pediu menos
+     movimento; parados, os dois continuam visíveis e com sentido. */
+  @keyframes motion-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes motion-pulse {
+    50% {
+      opacity: var(--ds-skeleton-dim);
+    }
+  }
+
+  .motion-spin {
+    @variant motion-ok {
+      animation: motion-spin var(--ds-duration-spin) linear infinite;
+    }
+  }
+  .motion-pulse {
+    @variant motion-ok {
+      animation: motion-pulse var(--ds-duration-pulse) var(--ds-ease-in-out) infinite;
+    }
+  }
+
+  /* motion-indeterminate — o pedaço da barra de progresso (Progress) quando não
+     se sabe quanto falta: passa de um lado para o outro, sem parar, no ritmo de
+     --ds-duration-indeterminate. O pedaço tem um terço do trilho. Parado
+     (movimento reduzido ou data-motion="off"), fica no meio do trilho, e o texto
+     ao lado da barra continua dizendo o que acontece. */
+  @keyframes motion-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+
+  .motion-indeterminate {
+    transform: translateX(100%);
+  }
+
+  .motion-indeterminate {
+    @variant motion-ok {
+      animation: motion-indeterminate var(--ds-duration-indeterminate) var(--ds-ease-in-out)
+        infinite;
+    }
+  }
+}
+
+/* ALTO CONTRASTE DO SISTEMA (Windows: "Temas de contraste").
+   Nesse modo o navegador troca as cores do site pelas cores escolhidas pela
+   pessoa e apaga os fundos. Todo estado "selecionado" que dependia de fundo
+   (aba ativa, caixa marcada, item atual do menu) sumia. Estas classes repõem o
+   estado com as cores do próprio sistema: Highlight é a cor de seleção que a
+   pessoa escolheu, HighlightText é o texto sobre ela. Fora desse modo não
+   fazem nada. Use com o variante do estado, por exemplo
+   aria-[current=page]:forced-selected ou data-checked:forced-mark. */
+@utility forced-selected {
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    /* !important protege o alto contraste: o fundo do estado (bg-surface-soft
+       no item em destaque das listas) vem depois no CSS e ganharia, deixando o
+       HighlightText sobre o fundo claro do site, sem leitura (1,1:1) */
+    background-color: Highlight !important;
+    border-color: Highlight !important;
+    color: HighlightText !important;
+  }
+}
+
+/* Para marcas pequenas (barra da aba ativa, bolinha da opção escolhida) */
+@utility forced-mark {
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}
+
+/* Para o anel de foco desenhado por dentro de um forced-selected (o link da
+   página atual num menu lateral): por cima da cor de seleção, só a cor do
+   texto dela contrasta. Com a cor de fora (CanvasText), o anel ficava a
+   1,4:1 do fundo (auditoria de 2026-12-02). */
+@utility forced-ring-on-selected {
+  @media (forced-colors: active) {
+    --forced-ring: HighlightText;
+  }
+}
+
+/* Para o desenho que fica por cima de um forced-selected (o "certo" da caixa) */
+@utility forced-on-selected {
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+}
+
+/* bg-dots — grade de pontinhos de fundo, decorativa. Só desenho: vai num
+   elemento com aria-hidden, atrás do conteúdo. A cor vem do tema
+   (--ds-color-dots), então muda sozinha no modo escuro e em cada marca.
+   Junto com mask-fade, a grade some suave nas bordas, sem corte reto. */
+@utility bg-dots {
+  background-image: radial-gradient(
+    circle at center,
+    var(--ds-color-dots) var(--ds-dots-size),
+    transparent calc(var(--ds-dots-size) + 0.5px)
+  );
+  background-size: var(--ds-dots-gap) var(--ds-dots-gap);
+  background-position: center;
+}
+
+/* mask-fade — o elemento vai sumindo do centro para as bordas (elipse) */
+@utility mask-fade {
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
+}
+
+/* scroll-hint — sinal de que uma área rola de lado (a tabela que não cabe):
+   enquanto há conteúdo escondido à direita, a ponta direita esmaece num véu
+   na cor da página; depois de rolar, a esquerda também (conferência de
+   2026-12-02: a tabela cortava palavras na borda sem nenhum aviso). Vai na
+   caixa em volta da área que rola, que é a primeira filha dela; a borda fica
+   nessa caixa, e o véu, dentro dela. Quando tudo cabe, não aparece nada.
+   Feito com animação ligada à rolagem: sem suporte (Firefox, hoje), a área
+   rola igual, só sem o véu. Cor e força do véu: --ds-color-bg-page e
+   --ds-opacity-veil, as do spotlight. No alto contraste o véu sai: lá o
+   fundo é a cor do sistema. */
+@utility scroll-hint {
+  position: relative;
+  overflow: clip;
+  @supports (timeline-scope: --a) and (animation-timeline: scroll()) {
+    timeline-scope: --scroll-hint;
+    & > :first-child {
+      scroll-timeline: --scroll-hint inline;
+    }
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: --spacing(8);
+      pointer-events: none;
+      --scroll-hint-veil: color-mix(
+        in oklch,
+        var(--ds-color-bg-page) calc(var(--ds-opacity-veil) * 100%),
+        transparent
+      );
+      /* sem rolagem, a linha do tempo fica parada e vale este 0 */
+      opacity: 0;
+      animation-timeline: --scroll-hint;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    &::before {
+      inset-inline-start: 0;
+      background-image: linear-gradient(to right, var(--scroll-hint-veil), transparent);
+      animation-name: scroll-hint-start;
+    }
+    &::after {
+      inset-inline-end: 0;
+      background-image: linear-gradient(to left, var(--scroll-hint-veil), transparent);
+      animation-name: scroll-hint-end;
+    }
+    @media (forced-colors: active) {
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+    /* com o foco do teclado na área, o véu sai para não cobrir o anel de
+       foco (WCAG 2.4.7); quem está ali já rola com as setas */
+    &:has(> :focus-visible)::before,
+    &:has(> :focus-visible)::after {
+      visibility: hidden;
+    }
+  }
+}
+/* o véu de uma ponta some nos últimos passos da rolagem até ela */
+@keyframes scroll-hint-start {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes scroll-hint-end {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* text-gradient — texto pintado com um gradiente: cor de destaque, a cor do
+   meio do tema (--ds-color-gradient-via) e a cor final (--ds-color-gradient-to).
+   As duas são opcionais: num tema que não define, o gradiente vira a própria
+   cor de destaque. Só para títulos grandes (texto grande precisa de 4,5:1, e
+   as três cores passam no teste de contraste). Onde o portfolio pode usar está
+   na regra layout-e-movimento.md (exceções aprovadas pelo Franklin). No alto
+   contraste do sistema vira texto comum. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--ds-color-fg-brand-strong),
+    var(--ds-color-gradient-via),
+    var(--ds-color-gradient-to)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  @media (forced-colors: active) {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+/* bg-gradient — fundo com o mesmo gradiente do text-gradient (destaque, cor do
+   meio e cor do fim do tema). O texto por cima usa text-fg-on-brand-strong, testado a
+   4,5:1 nas três cores. Exceção aprovada pelo Franklin (2026-11-26): só no
+   passar do mouse dos botões de contato da página inicial. No alto contraste
+   do sistema o gradiente some e o botão volta ao normal. */
+@utility bg-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--ds-color-fg-brand-strong),
+    var(--ds-color-gradient-via),
+    var(--ds-color-gradient-to)
+  );
+  @media (forced-colors: active) {
+    background-image: none;
+  }
+}
+
+/* hover-gradient — ao passar o mouse (ou com o foco do teclado), o botão se
+   enche com um gradiente suave e espalhado: roxo de um lado, azul do outro e
+   rosa no meio, se misturando. Entra em 0,25 s (opacidade), sem troca seca:
+   mais que isso e o botão parece lento para responder ao mouse (era 0,5 s
+   até 2026-11-28). O texto por cima usa text-fg-on-brand-strong (4,5:1 testado nas
+   três cores). Exceção aprovada pelo Franklin (2026-11-26) para os botões de
+   contato. */
+@utility hover-gradient {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    /* atrás do texto do botão, que tem isolate */
+    z-index: var(--ds-layer-behind);
+    border-radius: inherit;
+    /* Uma passagem contínua (misturada no espaço de cor oklch, sem faixa
+       cinza no meio), com o rosa do meio puxado para o roxo: mais suave */
+    background-image: linear-gradient(
+      100deg in oklch,
+      var(--ds-color-fg-brand-strong) 0%,
+      color-mix(in oklch, var(--ds-color-gradient-via) 55%, var(--ds-color-fg-brand-strong)) 50%,
+      var(--ds-color-gradient-to) 100%
+    );
+    opacity: 0;
+    transition: opacity var(--ds-duration-base) var(--ds-ease-out);
+  }
+  /* :hover só onde há mouse: no celular, o toque deixava o gradiente aceso */
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+  &:focus-visible::before {
+    opacity: 1;
+  }
+  @media (forced-colors: active) {
+    &::before {
+      display: none;
+    }
+  }
+}

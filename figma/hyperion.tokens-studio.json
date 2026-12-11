@@ -1,0 +1,5858 @@
+{
+  "primitivas": {
+    "neutral": {
+      "0": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "branco puro"
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "preto puro"
+      }
+    },
+    "violet-gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#fafafc",
+        "$description": "oklch(0.985 0.003 285)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3f3f7",
+        "$description": "oklch(0.965 0.006 285)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e5e5ed",
+        "$description": "oklch(0.925 0.01 285)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d0d0da",
+        "$description": "oklch(0.86 0.014 285)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#b6b6c3",
+        "$description": "oklch(0.78 0.018 285)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#737380",
+        "$description": "oklch(0.56 0.02 285)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#464652",
+        "$description": "oklch(0.4 0.02 285)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#393945",
+        "$description": "oklch(0.35 0.02 285)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#20202b",
+        "$description": "oklch(0.25 0.02 285)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#15151e",
+        "$description": "oklch(0.2 0.018 285)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#09090f",
+        "$description": "oklch(0.145 0.012 285)"
+      }
+    },
+    "magenta-gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#fdf9fc",
+        "$description": "oklch(0.985 0.006 335)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f9f1f7",
+        "$description": "oklch(0.965 0.012 335)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#efe1ec",
+        "$description": "oklch(0.925 0.02 335)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ddcad8",
+        "$description": "oklch(0.86 0.028 335)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#c7afc1",
+        "$description": "oklch(0.78 0.036 335)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#846c7e",
+        "$description": "oklch(0.56 0.04 335)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#564050",
+        "$description": "oklch(0.4 0.04 335)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#483343",
+        "$description": "oklch(0.35 0.04 335)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2d1a29",
+        "$description": "oklch(0.25 0.04 335)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#200f1c",
+        "$description": "oklch(0.2 0.036 335)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#10070e",
+        "$description": "oklch(0.145 0.024 335)"
+      }
+    },
+    "warm-gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#fbfaf9",
+        "$description": "oklch(0.985 0.002 60)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f5f3f1",
+        "$description": "oklch(0.965 0.004 60)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e9e5e2",
+        "$description": "oklch(0.925 0.006 60)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d5d0cc",
+        "$description": "oklch(0.86 0.008 60)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#bdb6b1",
+        "$description": "oklch(0.78 0.011 60)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#7a736e",
+        "$description": "oklch(0.56 0.012 60)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#4d4641",
+        "$description": "oklch(0.4 0.012 60)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#3f3934",
+        "$description": "oklch(0.35 0.012 60)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#26201c",
+        "$description": "oklch(0.25 0.012 60)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1a1511",
+        "$description": "oklch(0.2 0.011 60)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0c0907",
+        "$description": "oklch(0.145 0.007 60)"
+      }
+    },
+    "cool-gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#f9fafb",
+        "$description": "oklch(0.985 0.001 250)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f2f3f5",
+        "$description": "oklch(0.965 0.002 250)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e4e6e9",
+        "$description": "oklch(0.925 0.004 250)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ced1d4",
+        "$description": "oklch(0.86 0.006 250)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#b4b8bc",
+        "$description": "oklch(0.78 0.007 250)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#717579",
+        "$description": "oklch(0.56 0.008 250)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#44484c",
+        "$description": "oklch(0.4 0.008 250)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#373b3f",
+        "$description": "oklch(0.35 0.008 250)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1f2225",
+        "$description": "oklch(0.25 0.008 250)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#141619",
+        "$description": "oklch(0.2 0.007 250)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#090a0c",
+        "$description": "oklch(0.145 0.005 250)"
+      }
+    },
+    "teal-gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#f8fbf9",
+        "$description": "oklch(0.985 0.004 168)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#eff5f2",
+        "$description": "oklch(0.965 0.008 168)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#dfe9e4",
+        "$description": "oklch(0.925 0.013 168)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c7d5cf",
+        "$description": "oklch(0.86 0.017 168)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#aabcb5",
+        "$description": "oklch(0.78 0.023 168)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#677972",
+        "$description": "oklch(0.56 0.025 168)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#3b4c45",
+        "$description": "oklch(0.4 0.025 168)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#2e3f38",
+        "$description": "oklch(0.35 0.025 168)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#15261f",
+        "$description": "oklch(0.25 0.025 168)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0b1914",
+        "$description": "oklch(0.2 0.023 168)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#050c09",
+        "$description": "oklch(0.145 0.015 168)"
+      }
+    },
+    "violet": {
+      "50": {
+        "$type": "color",
+        "$value": "#f5f4ff",
+        "$description": "oklch(0.971 0.015 292)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ebe9ff",
+        "$description": "oklch(0.942 0.03 291.2)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#dad6ff",
+        "$description": "oklch(0.893 0.056 289.7)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c3bdff",
+        "$description": "oklch(0.826 0.092 288.1)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a59cff",
+        "$description": "oklch(0.74 0.141 286.6)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8371ff",
+        "$description": "oklch(0.638 0.203 285)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6c50ea",
+        "$description": "oklch(0.552 0.22 285)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#552fca",
+        "$description": "oklch(0.46 0.22 285) (a cor de origem da paleta)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4623ac",
+        "$description": "oklch(0.403 0.198 285)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#321381",
+        "$description": "oklch(0.32 0.165 285)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1b0550",
+        "$description": "oklch(0.225 0.121 285)"
+      }
+    },
+    "magenta": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff1f8",
+        "$description": "oklch(0.972 0.017 345)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe4f2",
+        "$description": "oklch(0.944 0.035 345)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffcce8",
+        "$description": "oklch(0.898 0.067 345)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffaada",
+        "$description": "oklch(0.835 0.116 345)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#f580c6",
+        "$description": "oklch(0.751 0.163 345)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#d656a6",
+        "$description": "oklch(0.644 0.182 345)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#bb348c",
+        "$description": "oklch(0.555 0.192 345)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#97006d",
+        "$description": "oklch(0.45 0.192 345) (a cor de origem da paleta)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#81005d",
+        "$description": "oklch(0.402 0.172 345)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#5d0041",
+        "$description": "oklch(0.317 0.137 345)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#360025",
+        "$description": "oklch(0.221 0.098 345)"
+      }
+    },
+    "coral": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff2f0",
+        "$description": "oklch(0.971 0.014 29)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe6e1",
+        "$description": "oklch(0.943 0.029 29)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd0c8",
+        "$description": "oklch(0.896 0.055 29)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffb0a4",
+        "$description": "oklch(0.83 0.095 29)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff8373",
+        "$description": "oklch(0.747 0.153 29)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ea5243",
+        "$description": "oklch(0.642 0.19 29)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#d53328",
+        "$description": "oklch(0.575 0.2 29) (a cor de origem da paleta)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#af0001",
+        "$description": "oklch(0.473 0.195 29)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#8b0000",
+        "$description": "oklch(0.399 0.165 29)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#640000",
+        "$description": "oklch(0.315 0.131 29)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#3b0000",
+        "$description": "oklch(0.219 0.093 29)"
+      }
+    },
+    "teal": {
+      "50": {
+        "$type": "color",
+        "$value": "#ecf8f2",
+        "$description": "oklch(0.968 0.014 165)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#daf0e5",
+        "$description": "oklch(0.936 0.028 165)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b5e5cf",
+        "$description": "oklch(0.883 0.059 165)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#85d4b2",
+        "$description": "oklch(0.809 0.092 165)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#4cba90",
+        "$description": "oklch(0.715 0.119 165)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00996e",
+        "$description": "oklch(0.604 0.127 165)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#007b58",
+        "$description": "oklch(0.516 0.109 165)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#015c41",
+        "$description": "oklch(0.42 0.088 165) (a cor de origem da paleta)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004c35",
+        "$description": "oklch(0.37 0.079 165)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#003524",
+        "$description": "oklch(0.292 0.063 165)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#001d12",
+        "$description": "oklch(0.204 0.045 165)"
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#eff6ff",
+        "$description": "oklch(0.97 0.015 255)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#deecff",
+        "$description": "oklch(0.94 0.029 255)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#c3ddff",
+        "$description": "oklch(0.889 0.055 255)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9cc7ff",
+        "$description": "oklch(0.819 0.092 255)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#67aaff",
+        "$description": "oklch(0.73 0.142 255)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#2986f0",
+        "$description": "oklch(0.623 0.181 255)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#006acf",
+        "$description": "oklch(0.534 0.177 255)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#0054a7",
+        "$description": "oklch(0.453 0.15 255)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004184",
+        "$description": "oklch(0.383 0.128 255)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#002d60",
+        "$description": "oklch(0.302 0.102 255)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#00173a",
+        "$description": "oklch(0.211 0.075 255)"
+      }
+    },
+    "pink": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff2f7",
+        "$description": "oklch(0.972 0.016 350)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe4f0",
+        "$description": "oklch(0.944 0.033 350)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffcde3",
+        "$description": "oklch(0.898 0.063 350)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffabd3",
+        "$description": "oklch(0.834 0.109 350)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fc7dbe",
+        "$description": "oklch(0.752 0.17 350)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#dd529e",
+        "$description": "oklch(0.645 0.19 350)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#c12c84",
+        "$description": "oklch(0.557 0.2 350)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a5006c",
+        "$description": "oklch(0.476 0.199 350)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#830055",
+        "$description": "oklch(0.402 0.169 350)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#5e003b",
+        "$description": "oklch(0.317 0.134 350)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#370021",
+        "$description": "oklch(0.22 0.096 350)"
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#eef8f0",
+        "$description": "oklch(0.968 0.014 155)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dcf0e2",
+        "$description": "oklch(0.937 0.028 155)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#bbe5c8",
+        "$description": "oklch(0.883 0.059 155)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#90d3a7",
+        "$description": "oklch(0.809 0.092 155)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#60b982",
+        "$description": "oklch(0.716 0.119 155)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#2a985d",
+        "$description": "oklch(0.605 0.133 155)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#007c45",
+        "$description": "oklch(0.515 0.128 155)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#006336",
+        "$description": "oklch(0.437 0.109 155)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004d29",
+        "$description": "oklch(0.369 0.092 155)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#00361a",
+        "$description": "oklch(0.291 0.074 155)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#001d0b",
+        "$description": "oklch(0.203 0.053 155)"
+      }
+    },
+    "amber": {
+      "50": {
+        "$type": "color",
+        "$value": "#faf4ec",
+        "$description": "oklch(0.97 0.013 82)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f4ead8",
+        "$description": "oklch(0.94 0.026 80.7)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#efd7b3",
+        "$description": "oklch(0.891 0.055 78)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#e6be86",
+        "$description": "oklch(0.823 0.086 75.3)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#d49e55",
+        "$description": "oklch(0.735 0.111 72.7)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#b77922",
+        "$description": "oklch(0.626 0.124 70)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#985f00",
+        "$description": "oklch(0.536 0.117 70)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#794b00",
+        "$description": "oklch(0.455 0.099 70)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#603a00",
+        "$description": "oklch(0.384 0.084 70)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#442700",
+        "$description": "oklch(0.303 0.067 70)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#271400",
+        "$description": "oklch(0.212 0.05 70)"
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff2f1",
+        "$description": "oklch(0.972 0.014 25)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe5e3",
+        "$description": "oklch(0.943 0.029 25)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd0cb",
+        "$description": "oklch(0.896 0.054 25)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffb0a9",
+        "$description": "oklch(0.831 0.094 25)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff837b",
+        "$description": "oklch(0.748 0.153 25)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ea504e",
+        "$description": "oklch(0.643 0.19 25)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#ce2930",
+        "$description": "oklch(0.554 0.2 25)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#ae001a",
+        "$description": "oklch(0.473 0.193 25)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#8a0012",
+        "$description": "oklch(0.399 0.163 25)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#640009",
+        "$description": "oklch(0.315 0.129 25)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#3b0003",
+        "$description": "oklch(0.219 0.092 25)"
+      }
+    },
+    "peach": {
+      "50": {
+        "$type": "color",
+        "$value": "#fef3eb",
+        "$description": "oklch(0.971 0.016 58)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fde7d7",
+        "$description": "oklch(0.942 0.032 58)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd2b1",
+        "$description": "oklch(0.894 0.067 58)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fab581",
+        "$description": "oklch(0.827 0.106 58)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ea934b",
+        "$description": "oklch(0.74 0.136 58)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#cb6e00",
+        "$description": "oklch(0.632 0.152 58)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#a55800",
+        "$description": "oklch(0.54 0.13 58)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#844500",
+        "$description": "oklch(0.458 0.111 58)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#683500",
+        "$description": "oklch(0.387 0.094 58)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#4a2400",
+        "$description": "oklch(0.306 0.075 58)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#2b1100",
+        "$description": "oklch(0.214 0.055 58)"
+      }
+    },
+    "lilac": {
+      "50": {
+        "$type": "color",
+        "$value": "#f6f4fb",
+        "$description": "oklch(0.971 0.01 300)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ede9f7",
+        "$description": "oklch(0.942 0.02 300)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e0d6f4",
+        "$description": "oklch(0.893 0.042 300)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ccbdeb",
+        "$description": "oklch(0.825 0.066 300)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#b29ed8",
+        "$description": "oklch(0.737 0.085 300)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#917bba",
+        "$description": "oklch(0.628 0.095 300)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#7860a0",
+        "$description": "oklch(0.539 0.1 300)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#614987",
+        "$description": "oklch(0.46 0.1 300)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4c386d",
+        "$description": "oklch(0.389 0.09 300)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#36254f",
+        "$description": "oklch(0.307 0.075 300)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1e132f",
+        "$description": "oklch(0.216 0.055 300)"
+      }
+    },
+    "sky": {
+      "50": {
+        "$type": "color",
+        "$value": "#eff6fb",
+        "$description": "oklch(0.969 0.01 235)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dfedf6",
+        "$description": "oklch(0.939 0.02 235)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#c0dff2",
+        "$description": "oklch(0.888 0.042 235)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9acbe8",
+        "$description": "oklch(0.816 0.066 235)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#6fafd4",
+        "$description": "oklch(0.726 0.085 235)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#448eb6",
+        "$description": "oklch(0.615 0.095 235)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#1e739c",
+        "$description": "oklch(0.525 0.1 235)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#005b81",
+        "$description": "oklch(0.446 0.095 235)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004766",
+        "$description": "oklch(0.376 0.081 235)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#003148",
+        "$description": "oklch(0.297 0.064 235)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#001a2a",
+        "$description": "oklch(0.207 0.047 235)"
+      }
+    },
+    "rose": {
+      "50": {
+        "$type": "color",
+        "$value": "#fcf3f6",
+        "$description": "oklch(0.971 0.011 355)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f9e6ed",
+        "$description": "oklch(0.943 0.022 355)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#f7d1de",
+        "$description": "oklch(0.896 0.046 355)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#eeb4c9",
+        "$description": "oklch(0.829 0.073 355)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#db93ae",
+        "$description": "oklch(0.742 0.094 355)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#bc6e8d",
+        "$description": "oklch(0.634 0.105 355)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#a15273",
+        "$description": "oklch(0.544 0.11 355)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#873b5c",
+        "$description": "oklch(0.464 0.11 355)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#6d2c48",
+        "$description": "oklch(0.393 0.099 355)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#4f1b33",
+        "$description": "oklch(0.311 0.083 355)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#2e0c1b",
+        "$description": "oklch(0.218 0.061 355)"
+      }
+    },
+    "yellow": {
+      "50": {
+        "$type": "color",
+        "$value": "#f8f5e7",
+        "$description": "oklch(0.969 0.019 100)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f0eccf",
+        "$description": "oklch(0.939 0.038 100)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e6dc9f",
+        "$description": "oklch(0.888 0.08 100)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d6c55e",
+        "$description": "oklch(0.818 0.125 100)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#bea800",
+        "$description": "oklch(0.728 0.152 100)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#988600",
+        "$description": "oklch(0.618 0.129 100)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#7b6c00",
+        "$description": "oklch(0.528 0.11 100)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#615500",
+        "$description": "oklch(0.449 0.094 100)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4c4200",
+        "$description": "oklch(0.379 0.08 100)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#352e00",
+        "$description": "oklch(0.299 0.064 100)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1d1800",
+        "$description": "oklch(0.209 0.047 100)"
+      }
+    },
+    "lime": {
+      "50": {
+        "$type": "color",
+        "$value": "#f1f7eb",
+        "$description": "oklch(0.969 0.017 128)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#e4efd7",
+        "$description": "oklch(0.937 0.034 128)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#cbe2b0",
+        "$description": "oklch(0.884 0.071 128)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#accf7f",
+        "$description": "oklch(0.811 0.112 128)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#8ab54a",
+        "$description": "oklch(0.719 0.145 128)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#669300",
+        "$description": "oklch(0.609 0.16 128)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#527700",
+        "$description": "oklch(0.52 0.137 128)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#405e00",
+        "$description": "oklch(0.442 0.116 128)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#314a00",
+        "$description": "oklch(0.373 0.099 128)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#213300",
+        "$description": "oklch(0.294 0.079 128)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0f1c00",
+        "$description": "oklch(0.206 0.058 128)"
+      }
+    },
+    "aqua": {
+      "50": {
+        "$type": "color",
+        "$value": "#ecf7f7",
+        "$description": "oklch(0.969 0.012 195)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d9f0ef",
+        "$description": "oklch(0.937 0.024 195)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b3e4e3",
+        "$description": "oklch(0.884 0.05 195)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#81d2d1",
+        "$description": "oklch(0.811 0.079 195)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#45b8b8",
+        "$description": "oklch(0.718 0.102 195)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#009596",
+        "$description": "oklch(0.608 0.104 195)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#007879",
+        "$description": "oklch(0.52 0.089 195)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#005f60",
+        "$description": "oklch(0.441 0.076 195)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004b4b",
+        "$description": "oklch(0.372 0.064 195)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#003434",
+        "$description": "oklch(0.294 0.051 195)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#001c1c",
+        "$description": "oklch(0.205 0.037 195)"
+      }
+    },
+    "indigo": {
+      "50": {
+        "$type": "color",
+        "$value": "#f2f5ff",
+        "$description": "oklch(0.97 0.014 272)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#e4ebff",
+        "$description": "oklch(0.941 0.028 272)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#cfdaff",
+        "$description": "oklch(0.891 0.053 272)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#b1c2ff",
+        "$description": "oklch(0.823 0.088 272)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#8ca3ff",
+        "$description": "oklch(0.736 0.136 272)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#697fe3",
+        "$description": "oklch(0.627 0.152 272)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5063ca",
+        "$description": "oklch(0.539 0.16 272)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#3c4bb0",
+        "$description": "oklch(0.46 0.16 272)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2d3990",
+        "$description": "oklch(0.39 0.144 272)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1d266b",
+        "$description": "oklch(0.309 0.12 272)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0e1341",
+        "$description": "oklch(0.217 0.088 272)"
+      }
+    },
+    "fuchsia": {
+      "50": {
+        "$type": "color",
+        "$value": "#fef1fd",
+        "$description": "oklch(0.972 0.02 328)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fce4fb",
+        "$description": "oklch(0.945 0.04 328)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fdcbfb",
+        "$description": "oklch(0.9 0.084 328)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#f8aaf5",
+        "$description": "oklch(0.836 0.132 328)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#e784e4",
+        "$description": "oklch(0.751 0.17 328)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#c85bc7",
+        "$description": "oklch(0.644 0.19 328)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#ad39ad",
+        "$description": "oklch(0.556 0.2 328)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#931b94",
+        "$description": "oklch(0.477 0.2 328)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#770878",
+        "$description": "oklch(0.404 0.18 328)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#570057",
+        "$description": "oklch(0.319 0.149 328)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#320033",
+        "$description": "oklch(0.222 0.106 328)"
+      }
+    },
+    "gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff4e2",
+        "$description": "oklch(0.97 0.026 80)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fee8c5",
+        "$description": "oklch(0.941 0.052 80)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd48d",
+        "$description": "oklch(0.892 0.102 80)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fdb500",
+        "$description": "oklch(0.82 0.17 80) (a cor de origem da paleta)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#db9c00",
+        "$description": "oklch(0.735 0.152 80)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#b07d00",
+        "$description": "oklch(0.624 0.13 80)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#8e6400",
+        "$description": "oklch(0.533 0.111 80)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#714f00",
+        "$description": "oklch(0.453 0.095 80)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#593d00",
+        "$description": "oklch(0.382 0.08 80)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3f2a00",
+        "$description": "oklch(0.302 0.064 80)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#241600",
+        "$description": "oklch(0.211 0.047 80)"
+      }
+    },
+    "pet-ink": {
+      "50": {
+        "$type": "color",
+        "$value": "#f8fafe",
+        "$description": "oklch(0.985 0.005 255)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#eff4fb",
+        "$description": "oklch(0.965 0.011 255)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#dfe7f2",
+        "$description": "oklch(0.925 0.018 255)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c7d2e1",
+        "$description": "oklch(0.86 0.025 255)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#aab9cc",
+        "$description": "oklch(0.78 0.032 255)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#677689",
+        "$description": "oklch(0.56 0.035 255)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#3b495b",
+        "$description": "oklch(0.4 0.035 255)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#2e3c4d",
+        "$description": "oklch(0.35 0.035 255)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#162232",
+        "$description": "oklch(0.25 0.035 255)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0c1724",
+        "$description": "oklch(0.2 0.032 255)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#050a13",
+        "$description": "oklch(0.145 0.021 255)"
+      }
+    },
+    "space": {
+      "0": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "sem espaço (0 px)"
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "entre um ícone e o texto dele (4 px)"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "entre itens bem próximos (selos, chips) (8 px)"
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "dentro de controles pequenos (12 px)"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "o passo padrão, dentro de campos e entre itens de lista (16 px)"
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "entre os campos de um formulário (20 px)"
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "dentro de cartões e entre blocos pequenos (24 px)"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "entre blocos de um cartão ou de uma janela (32 px)"
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "entre grupos dentro de uma seção (40 px)"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "entre o título de uma seção e o conteúdo (48 px)"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "64px",
+        "$description": "entre partes grandes de uma página (64 px)"
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "80px",
+        "$description": "respiro grande em volta de um destaque (80 px)"
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "96px",
+        "$description": "o maior passo fixo (entre seções, use --ds-section, que acompanha a tela) (96 px)"
+      },
+      "unit": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "a unidade do espaço, 4 px (p-1). Todo passo é um múltiplo dela"
+      }
+    },
+    "radius": {
+      "none": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "sem canto, para tabelas e faixas de tela cheia"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "detalhes pequenos, como foco e marcações"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$description": "campos e dicas"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "cartões e listas"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "janelas e painéis"
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "999px",
+        "$description": "pílula, para botões, selos e chips"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "38.4px",
+        "$description": "molduras grandes (palcos de tela)"
+      }
+    },
+    "border": {
+      "width-default": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "contornos e divisórias (classe border)"
+      },
+      "width-thick": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "ênfase, como num campo com erro ou num item escolhido (classe border-thick)"
+      },
+      "width-bar": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "faixa de destaque na lateral ou no topo de um bloco, como num alerta ou num título de seção (classes border-l-bar, border-t-bar)"
+      },
+      "width-ring": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$description": "anel de ênfase em volta de uma região em destaque (classe spotlight)"
+      }
+    },
+    "breakpoint": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "640px",
+        "$description": "celular grande deitado (640 px)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "768px",
+        "$description": "tablet (768 px)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "1024px",
+        "$description": "notebook (1024 px)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "1280px",
+        "$description": "computador (1280 px)"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "1536px",
+        "$description": "tela grande (1536 px)"
+      }
+    },
+    "opacity": {
+      "disabled": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "controle desativado (WCAG não exige contraste dele)"
+      },
+      "veil": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "véu na cor da página em volta de um destaque, que deixa o resto à vista, apagado"
+      },
+      "track": {
+        "$type": "number",
+        "$value": 0.25,
+        "$description": "trilho do Spinner, o círculo apagado por baixo do arco que gira, na mesma cor do arco"
+      }
+    },
+    "text": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "só números e marcas pequenas, nunca texto corrido (12 px)"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "14 px"
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "16 px"
+      },
+      "lg": {
+        "min": {
+          "$type": "dimension",
+          "$value": "17px",
+          "$description": "17 a 20 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "20px",
+          "$description": "17 a 20 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "xl": {
+        "min": {
+          "$type": "dimension",
+          "$value": "20px",
+          "$description": "20 a 24 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "20 a 24 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "2xl": {
+        "min": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "24 a 32 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "24 a 32 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "3xl": {
+        "min": {
+          "$type": "dimension",
+          "$value": "30px",
+          "$description": "30 a 48 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "48px",
+          "$description": "30 a 48 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "4xl": {
+        "min": {
+          "$type": "dimension",
+          "$value": "38px",
+          "$description": "38 a 72 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "72px",
+          "$description": "38 a 72 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "display": {
+        "min": {
+          "$type": "dimension",
+          "$value": "44.8px",
+          "$description": "45 a 112 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "112px",
+          "$description": "45 a 112 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "display-md": {
+        "min": {
+          "$type": "dimension",
+          "$value": "34px",
+          "$description": "34 a 60 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "60px",
+          "$description": "34 a 60 px: o máximo, na tela de 1920 px"
+        }
+      },
+      "display-2xl": {
+        "min": {
+          "$type": "dimension",
+          "$value": "52px",
+          "$description": "52 a 130 px: o mínimo, na tela de 320 px"
+        },
+        "max": {
+          "$type": "dimension",
+          "$value": "130px",
+          "$description": "52 a 130 px: o máximo, na tela de 1920 px"
+        }
+      }
+    }
+  },
+  "marca/portfolio": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "{violet-gray.50}",
+        "$description": "tom 50 do papel neutral (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{violet-gray.100}",
+        "$description": "tom 100 do papel neutral (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{violet-gray.200}",
+        "$description": "tom 200 do papel neutral (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{violet-gray.300}",
+        "$description": "tom 300 do papel neutral (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{violet-gray.400}",
+        "$description": "tom 400 do papel neutral (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{violet-gray.500}",
+        "$description": "tom 500 do papel neutral (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{violet-gray.600}",
+        "$description": "tom 600 do papel neutral (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{violet-gray.700}",
+        "$description": "tom 700 do papel neutral (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{violet-gray.800}",
+        "$description": "tom 800 do papel neutral (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{violet-gray.900}",
+        "$description": "tom 900 do papel neutral (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{violet-gray.950}",
+        "$description": "tom 950 do papel neutral (a paleta muda com a marca)"
+      }
+    },
+    "accent": {
+      "50": {
+        "$type": "color",
+        "$value": "{violet.50}",
+        "$description": "tom 50 do papel accent (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{violet.100}",
+        "$description": "tom 100 do papel accent (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{violet.200}",
+        "$description": "tom 200 do papel accent (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{violet.300}",
+        "$description": "tom 300 do papel accent (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{violet.400}",
+        "$description": "tom 400 do papel accent (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{violet.500}",
+        "$description": "tom 500 do papel accent (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{violet.600}",
+        "$description": "tom 600 do papel accent (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{violet.700}",
+        "$description": "tom 700 do papel accent (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{violet.800}",
+        "$description": "tom 800 do papel accent (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{violet.900}",
+        "$description": "tom 900 do papel accent (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{violet.950}",
+        "$description": "tom 950 do papel accent (a paleta muda com a marca)"
+      }
+    },
+    "accent2": {
+      "50": {
+        "$type": "color",
+        "$value": "{blue.50}",
+        "$description": "tom 50 do papel accent2 (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{blue.100}",
+        "$description": "tom 100 do papel accent2 (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{blue.200}",
+        "$description": "tom 200 do papel accent2 (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{blue.300}",
+        "$description": "tom 300 do papel accent2 (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{blue.400}",
+        "$description": "tom 400 do papel accent2 (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{blue.500}",
+        "$description": "tom 500 do papel accent2 (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "tom 600 do papel accent2 (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "tom 700 do papel accent2 (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "tom 800 do papel accent2 (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "tom 900 do papel accent2 (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{blue.950}",
+        "$description": "tom 950 do papel accent2 (a paleta muda com a marca)"
+      }
+    },
+    "success": {
+      "50": {
+        "$type": "color",
+        "$value": "{green.50}",
+        "$description": "tom 50 do papel success (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{green.100}",
+        "$description": "tom 100 do papel success (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{green.200}",
+        "$description": "tom 200 do papel success (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "tom 300 do papel success (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{green.400}",
+        "$description": "tom 400 do papel success (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{green.500}",
+        "$description": "tom 500 do papel success (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{green.600}",
+        "$description": "tom 600 do papel success (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{green.700}",
+        "$description": "tom 700 do papel success (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{green.800}",
+        "$description": "tom 800 do papel success (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{green.900}",
+        "$description": "tom 900 do papel success (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{green.950}",
+        "$description": "tom 950 do papel success (a paleta muda com a marca)"
+      }
+    },
+    "warning": {
+      "50": {
+        "$type": "color",
+        "$value": "{amber.50}",
+        "$description": "tom 50 do papel warning (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{amber.100}",
+        "$description": "tom 100 do papel warning (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{amber.200}",
+        "$description": "tom 200 do papel warning (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{amber.300}",
+        "$description": "tom 300 do papel warning (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{amber.400}",
+        "$description": "tom 400 do papel warning (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{amber.500}",
+        "$description": "tom 500 do papel warning (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{amber.600}",
+        "$description": "tom 600 do papel warning (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{amber.700}",
+        "$description": "tom 700 do papel warning (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{amber.800}",
+        "$description": "tom 800 do papel warning (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{amber.900}",
+        "$description": "tom 900 do papel warning (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{amber.950}",
+        "$description": "tom 950 do papel warning (a paleta muda com a marca)"
+      }
+    },
+    "danger": {
+      "50": {
+        "$type": "color",
+        "$value": "{red.50}",
+        "$description": "tom 50 do papel danger (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{red.100}",
+        "$description": "tom 100 do papel danger (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{red.200}",
+        "$description": "tom 200 do papel danger (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{red.300}",
+        "$description": "tom 300 do papel danger (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "tom 400 do papel danger (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "tom 500 do papel danger (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{red.600}",
+        "$description": "tom 600 do papel danger (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{red.700}",
+        "$description": "tom 700 do papel danger (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{red.800}",
+        "$description": "tom 800 do papel danger (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{red.900}",
+        "$description": "tom 900 do papel danger (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{red.950}",
+        "$description": "tom 950 do papel danger (a paleta muda com a marca)"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "detalhes pequenos, como foco e marcações (muda com a marca)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$description": "campos e dicas (muda com a marca)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "cartões e listas (muda com a marca)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "janelas e painéis (muda com a marca)"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "38.4px",
+        "$description": "molduras grandes (palcos de tela) (muda com a marca)"
+      }
+    },
+    "papel": {
+      "bg-page": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.50}",
+          "$description": "fundo da página, modo claro: o valor de cada marca (use color/bg-page das Semânticas)"
+        }
+      },
+      "bg-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "fundo suave, de seção, modo claro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.900}",
+          "$description": "fundo suave, de seção, modo escuro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        }
+      },
+      "bg-surface-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "superfície suave, item em foco, modo claro: o valor de cada marca (use color/bg-surface-soft das Semânticas)"
+        }
+      },
+      "border-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(21, 21, 30, 0.12)",
+          "$description": "divisórias, modo claro: o valor de cada marca (use color/border-soft das Semânticas)"
+        }
+      },
+      "border-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(21, 21, 30, 0.28)",
+          "$description": "contornos visíveis, modo claro: o valor de cada marca (use color/border-mid das Semânticas)"
+        }
+      },
+      "bg-brand-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(85, 47, 202, 0.1)",
+          "$description": "fundo suave da marca, modo claro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(165, 156, 255, 0.12)",
+          "$description": "fundo suave da marca, modo escuro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        }
+      },
+      "bg-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "cor da marca (botão principal), modo claro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "cor da marca (botão principal), modo escuro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        }
+      },
+      "bg-brand-hover": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.800}",
+          "$description": "cor da marca ao passar o mouse, modo claro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.300}",
+          "$description": "cor da marca ao passar o mouse, modo escuro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        }
+      },
+      "fg-on-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.50}",
+          "$description": "texto sobre a cor da marca, modo claro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.950}",
+          "$description": "texto sobre a cor da marca, modo escuro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        }
+      },
+      "bg-brand-tertiary": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(85, 47, 202, 0.1)",
+          "$description": "terceira cor: realce de selos e marcações, modo claro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(165, 156, 255, 0.12)",
+          "$description": "terceira cor: realce de selos e marcações, modo escuro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        }
+      },
+      "brand-secondary": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent2.600}",
+          "$description": "segunda cor, para formas (nunca texto), modo claro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent2.400}",
+          "$description": "segunda cor, para formas (nunca texto), modo escuro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        }
+      },
+      "bg-glow": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.300}",
+          "$description": "brilho decorativo (nunca texto), modo claro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.500}",
+          "$description": "brilho decorativo (nunca texto), modo escuro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        }
+      },
+      "border-focus": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "contorno de foco, modo claro: o valor de cada marca (use color/border-focus das Semânticas)"
+        }
+      },
+      "gradient-via": {
+        "light": {
+          "$type": "color",
+          "$value": "{pink.600}",
+          "$description": "meio do gradiente, modo claro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{pink.400}",
+          "$description": "meio do gradiente, modo escuro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        }
+      },
+      "gradient-to": {
+        "light": {
+          "$type": "color",
+          "$value": "{blue.700}",
+          "$description": "fim do gradiente, modo claro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{blue.400}",
+          "$description": "fim do gradiente, modo escuro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        }
+      },
+      "bg-band": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "faixa de destaque com texto por cima, modo claro: o valor de cada marca (use color/bg-band das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.900}",
+          "$description": "faixa de destaque com texto por cima, modo escuro: o valor de cada marca (use color/bg-band das Semânticas)"
+        }
+      },
+      "bg-brand-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(85, 47, 202, 0.1)",
+          "$description": "fundo de etiqueta na cor da marca, modo claro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(165, 156, 255, 0.12)",
+          "$description": "fundo de etiqueta na cor da marca, modo escuro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        }
+      },
+      "brand-secondary-strong": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent2.600}",
+          "$description": "segunda cor num controle (3:1), modo claro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent2.400}",
+          "$description": "segunda cor num controle (3:1), modo escuro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        }
+      },
+      "bg-track": {
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.500}",
+          "$description": "trilha vazia de um controle (3:1), modo escuro: o valor de cada marca (use color/bg-track das Semânticas)"
+        }
+      }
+    }
+  },
+  "marca/viagens": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "{magenta-gray.50}",
+        "$description": "tom 50 do papel neutral (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{magenta-gray.100}",
+        "$description": "tom 100 do papel neutral (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{magenta-gray.200}",
+        "$description": "tom 200 do papel neutral (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{magenta-gray.300}",
+        "$description": "tom 300 do papel neutral (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{magenta-gray.400}",
+        "$description": "tom 400 do papel neutral (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{magenta-gray.500}",
+        "$description": "tom 500 do papel neutral (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{magenta-gray.600}",
+        "$description": "tom 600 do papel neutral (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{magenta-gray.700}",
+        "$description": "tom 700 do papel neutral (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{magenta-gray.800}",
+        "$description": "tom 800 do papel neutral (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{magenta-gray.900}",
+        "$description": "tom 900 do papel neutral (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{magenta-gray.950}",
+        "$description": "tom 950 do papel neutral (a paleta muda com a marca)"
+      }
+    },
+    "accent": {
+      "50": {
+        "$type": "color",
+        "$value": "{magenta.50}",
+        "$description": "tom 50 do papel accent (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{magenta.100}",
+        "$description": "tom 100 do papel accent (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{magenta.200}",
+        "$description": "tom 200 do papel accent (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{magenta.300}",
+        "$description": "tom 300 do papel accent (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{magenta.400}",
+        "$description": "tom 400 do papel accent (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{magenta.500}",
+        "$description": "tom 500 do papel accent (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{magenta.600}",
+        "$description": "tom 600 do papel accent (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{magenta.700}",
+        "$description": "tom 700 do papel accent (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{magenta.800}",
+        "$description": "tom 800 do papel accent (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{magenta.900}",
+        "$description": "tom 900 do papel accent (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{magenta.950}",
+        "$description": "tom 950 do papel accent (a paleta muda com a marca)"
+      }
+    },
+    "accent2": {
+      "50": {
+        "$type": "color",
+        "$value": "{coral.50}",
+        "$description": "tom 50 do papel accent2 (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{coral.100}",
+        "$description": "tom 100 do papel accent2 (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{coral.200}",
+        "$description": "tom 200 do papel accent2 (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{coral.300}",
+        "$description": "tom 300 do papel accent2 (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{coral.400}",
+        "$description": "tom 400 do papel accent2 (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{coral.500}",
+        "$description": "tom 500 do papel accent2 (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{coral.600}",
+        "$description": "tom 600 do papel accent2 (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{coral.700}",
+        "$description": "tom 700 do papel accent2 (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{coral.800}",
+        "$description": "tom 800 do papel accent2 (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{coral.900}",
+        "$description": "tom 900 do papel accent2 (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{coral.950}",
+        "$description": "tom 950 do papel accent2 (a paleta muda com a marca)"
+      }
+    },
+    "success": {
+      "50": {
+        "$type": "color",
+        "$value": "{green.50}",
+        "$description": "tom 50 do papel success (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{green.100}",
+        "$description": "tom 100 do papel success (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{green.200}",
+        "$description": "tom 200 do papel success (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "tom 300 do papel success (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{green.400}",
+        "$description": "tom 400 do papel success (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{green.500}",
+        "$description": "tom 500 do papel success (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{green.600}",
+        "$description": "tom 600 do papel success (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{green.700}",
+        "$description": "tom 700 do papel success (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{green.800}",
+        "$description": "tom 800 do papel success (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{green.900}",
+        "$description": "tom 900 do papel success (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{green.950}",
+        "$description": "tom 950 do papel success (a paleta muda com a marca)"
+      }
+    },
+    "warning": {
+      "50": {
+        "$type": "color",
+        "$value": "{amber.50}",
+        "$description": "tom 50 do papel warning (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{amber.100}",
+        "$description": "tom 100 do papel warning (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{amber.200}",
+        "$description": "tom 200 do papel warning (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{amber.300}",
+        "$description": "tom 300 do papel warning (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{amber.400}",
+        "$description": "tom 400 do papel warning (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{amber.500}",
+        "$description": "tom 500 do papel warning (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{amber.600}",
+        "$description": "tom 600 do papel warning (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{amber.700}",
+        "$description": "tom 700 do papel warning (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{amber.800}",
+        "$description": "tom 800 do papel warning (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{amber.900}",
+        "$description": "tom 900 do papel warning (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{amber.950}",
+        "$description": "tom 950 do papel warning (a paleta muda com a marca)"
+      }
+    },
+    "danger": {
+      "50": {
+        "$type": "color",
+        "$value": "{red.50}",
+        "$description": "tom 50 do papel danger (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{red.100}",
+        "$description": "tom 100 do papel danger (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{red.200}",
+        "$description": "tom 200 do papel danger (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{red.300}",
+        "$description": "tom 300 do papel danger (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "tom 400 do papel danger (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "tom 500 do papel danger (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{red.600}",
+        "$description": "tom 600 do papel danger (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{red.700}",
+        "$description": "tom 700 do papel danger (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{red.800}",
+        "$description": "tom 800 do papel danger (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{red.900}",
+        "$description": "tom 900 do papel danger (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{red.950}",
+        "$description": "tom 950 do papel danger (a paleta muda com a marca)"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "detalhes pequenos, como foco e marcações (muda com a marca)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "campos e dicas (muda com a marca)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "cartões e listas (muda com a marca)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "janelas e painéis (muda com a marca)"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "44.8px",
+        "$description": "molduras grandes (palcos de tela) (muda com a marca)"
+      }
+    },
+    "papel": {
+      "bg-page": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.50}",
+          "$description": "fundo da página, modo claro: o valor de cada marca (use color/bg-page das Semânticas)"
+        }
+      },
+      "bg-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "fundo suave, de seção, modo claro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.900}",
+          "$description": "fundo suave, de seção, modo escuro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        }
+      },
+      "bg-surface-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "superfície suave, item em foco, modo claro: o valor de cada marca (use color/bg-surface-soft das Semânticas)"
+        }
+      },
+      "border-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(32, 15, 28, 0.12)",
+          "$description": "divisórias, modo claro: o valor de cada marca (use color/border-soft das Semânticas)"
+        }
+      },
+      "border-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(32, 15, 28, 0.28)",
+          "$description": "contornos visíveis, modo claro: o valor de cada marca (use color/border-mid das Semânticas)"
+        }
+      },
+      "bg-brand-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(151, 0, 109, 0.1)",
+          "$description": "fundo suave da marca, modo claro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(245, 128, 198, 0.12)",
+          "$description": "fundo suave da marca, modo escuro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        }
+      },
+      "bg-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "cor da marca (botão principal), modo claro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "cor da marca (botão principal), modo escuro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        }
+      },
+      "bg-brand-hover": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.800}",
+          "$description": "cor da marca ao passar o mouse, modo claro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.300}",
+          "$description": "cor da marca ao passar o mouse, modo escuro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        }
+      },
+      "fg-on-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.50}",
+          "$description": "texto sobre a cor da marca, modo claro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.950}",
+          "$description": "texto sobre a cor da marca, modo escuro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        }
+      },
+      "bg-brand-tertiary": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(151, 0, 109, 0.1)",
+          "$description": "terceira cor: realce de selos e marcações, modo claro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(245, 128, 198, 0.12)",
+          "$description": "terceira cor: realce de selos e marcações, modo escuro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        }
+      },
+      "brand-secondary": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent2.600}",
+          "$description": "segunda cor, para formas (nunca texto), modo claro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent2.400}",
+          "$description": "segunda cor, para formas (nunca texto), modo escuro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        }
+      },
+      "bg-glow": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.300}",
+          "$description": "brilho decorativo (nunca texto), modo claro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.500}",
+          "$description": "brilho decorativo (nunca texto), modo escuro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        }
+      },
+      "border-focus": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "contorno de foco, modo claro: o valor de cada marca (use color/border-focus das Semânticas)"
+        }
+      },
+      "gradient-via": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "meio do gradiente, modo claro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "meio do gradiente, modo escuro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        }
+      },
+      "gradient-to": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "fim do gradiente, modo claro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "fim do gradiente, modo escuro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        }
+      },
+      "bg-band": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "faixa de destaque com texto por cima, modo claro: o valor de cada marca (use color/bg-band das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.900}",
+          "$description": "faixa de destaque com texto por cima, modo escuro: o valor de cada marca (use color/bg-band das Semânticas)"
+        }
+      },
+      "bg-brand-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(151, 0, 109, 0.1)",
+          "$description": "fundo de etiqueta na cor da marca, modo claro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(245, 128, 198, 0.12)",
+          "$description": "fundo de etiqueta na cor da marca, modo escuro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        }
+      },
+      "brand-secondary-strong": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent2.600}",
+          "$description": "segunda cor num controle (3:1), modo claro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent2.400}",
+          "$description": "segunda cor num controle (3:1), modo escuro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        }
+      },
+      "bg-track": {
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.500}",
+          "$description": "trilha vazia de um controle (3:1), modo escuro: o valor de cada marca (use color/bg-track das Semânticas)"
+        }
+      }
+    }
+  },
+  "marca/pet": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "{pet-ink.50}",
+        "$description": "tom 50 do papel neutral (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{pet-ink.100}",
+        "$description": "tom 100 do papel neutral (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{pet-ink.200}",
+        "$description": "tom 200 do papel neutral (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{pet-ink.300}",
+        "$description": "tom 300 do papel neutral (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{pet-ink.400}",
+        "$description": "tom 400 do papel neutral (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{pet-ink.500}",
+        "$description": "tom 500 do papel neutral (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{pet-ink.600}",
+        "$description": "tom 600 do papel neutral (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{pet-ink.700}",
+        "$description": "tom 700 do papel neutral (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{pet-ink.800}",
+        "$description": "tom 800 do papel neutral (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{pet-ink.900}",
+        "$description": "tom 900 do papel neutral (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{pet-ink.950}",
+        "$description": "tom 950 do papel neutral (a paleta muda com a marca)"
+      }
+    },
+    "accent": {
+      "50": {
+        "$type": "color",
+        "$value": "{coral.50}",
+        "$description": "tom 50 do papel accent (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{coral.100}",
+        "$description": "tom 100 do papel accent (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{coral.200}",
+        "$description": "tom 200 do papel accent (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{coral.300}",
+        "$description": "tom 300 do papel accent (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{coral.400}",
+        "$description": "tom 400 do papel accent (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{coral.500}",
+        "$description": "tom 500 do papel accent (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{coral.600}",
+        "$description": "tom 600 do papel accent (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{coral.700}",
+        "$description": "tom 700 do papel accent (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{coral.800}",
+        "$description": "tom 800 do papel accent (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{coral.900}",
+        "$description": "tom 900 do papel accent (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{coral.950}",
+        "$description": "tom 950 do papel accent (a paleta muda com a marca)"
+      }
+    },
+    "accent2": {
+      "50": {
+        "$type": "color",
+        "$value": "{sky.50}",
+        "$description": "tom 50 do papel accent2 (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{sky.100}",
+        "$description": "tom 100 do papel accent2 (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{sky.200}",
+        "$description": "tom 200 do papel accent2 (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{sky.300}",
+        "$description": "tom 300 do papel accent2 (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{sky.400}",
+        "$description": "tom 400 do papel accent2 (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{sky.500}",
+        "$description": "tom 500 do papel accent2 (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{sky.600}",
+        "$description": "tom 600 do papel accent2 (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{sky.700}",
+        "$description": "tom 700 do papel accent2 (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{sky.800}",
+        "$description": "tom 800 do papel accent2 (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{sky.900}",
+        "$description": "tom 900 do papel accent2 (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{sky.950}",
+        "$description": "tom 950 do papel accent2 (a paleta muda com a marca)"
+      }
+    },
+    "success": {
+      "50": {
+        "$type": "color",
+        "$value": "{green.50}",
+        "$description": "tom 50 do papel success (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{green.100}",
+        "$description": "tom 100 do papel success (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{green.200}",
+        "$description": "tom 200 do papel success (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "tom 300 do papel success (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{green.400}",
+        "$description": "tom 400 do papel success (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{green.500}",
+        "$description": "tom 500 do papel success (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{green.600}",
+        "$description": "tom 600 do papel success (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{green.700}",
+        "$description": "tom 700 do papel success (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{green.800}",
+        "$description": "tom 800 do papel success (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{green.900}",
+        "$description": "tom 900 do papel success (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{green.950}",
+        "$description": "tom 950 do papel success (a paleta muda com a marca)"
+      }
+    },
+    "warning": {
+      "50": {
+        "$type": "color",
+        "$value": "{amber.50}",
+        "$description": "tom 50 do papel warning (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{amber.100}",
+        "$description": "tom 100 do papel warning (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{amber.200}",
+        "$description": "tom 200 do papel warning (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{amber.300}",
+        "$description": "tom 300 do papel warning (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{amber.400}",
+        "$description": "tom 400 do papel warning (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{amber.500}",
+        "$description": "tom 500 do papel warning (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{amber.600}",
+        "$description": "tom 600 do papel warning (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{amber.700}",
+        "$description": "tom 700 do papel warning (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{amber.800}",
+        "$description": "tom 800 do papel warning (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{amber.900}",
+        "$description": "tom 900 do papel warning (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{amber.950}",
+        "$description": "tom 950 do papel warning (a paleta muda com a marca)"
+      }
+    },
+    "danger": {
+      "50": {
+        "$type": "color",
+        "$value": "{red.50}",
+        "$description": "tom 50 do papel danger (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{red.100}",
+        "$description": "tom 100 do papel danger (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{red.200}",
+        "$description": "tom 200 do papel danger (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{red.300}",
+        "$description": "tom 300 do papel danger (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "tom 400 do papel danger (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "tom 500 do papel danger (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{red.600}",
+        "$description": "tom 600 do papel danger (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{red.700}",
+        "$description": "tom 700 do papel danger (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{red.800}",
+        "$description": "tom 800 do papel danger (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{red.900}",
+        "$description": "tom 900 do papel danger (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{red.950}",
+        "$description": "tom 950 do papel danger (a paleta muda com a marca)"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "detalhes pequenos, como foco e marcações (muda com a marca)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "campos e dicas (muda com a marca)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "cartões e listas (muda com a marca)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "janelas e painéis (muda com a marca)"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "44.8px",
+        "$description": "molduras grandes (palcos de tela) (muda com a marca)"
+      }
+    },
+    "papel": {
+      "bg-page": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.0}",
+          "$description": "fundo da página, modo claro: o valor de cada marca (use color/bg-page das Semânticas)"
+        }
+      },
+      "bg-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{sky.50}",
+          "$description": "fundo suave, de seção, modo claro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{sky.950}",
+          "$description": "fundo suave, de seção, modo escuro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        }
+      },
+      "bg-surface-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{sky.50}",
+          "$description": "superfície suave, item em foco, modo claro: o valor de cada marca (use color/bg-surface-soft das Semânticas)"
+        }
+      },
+      "border-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(12, 23, 36, 0.12)",
+          "$description": "divisórias, modo claro: o valor de cada marca (use color/border-soft das Semânticas)"
+        }
+      },
+      "border-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(12, 23, 36, 0.28)",
+          "$description": "contornos visíveis, modo claro: o valor de cada marca (use color/border-mid das Semânticas)"
+        }
+      },
+      "bg-brand-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{lilac.100}",
+          "$description": "fundo suave da marca, modo claro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{lilac.950}",
+          "$description": "fundo suave da marca, modo escuro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        }
+      },
+      "bg-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.600}",
+          "$description": "cor da marca (botão principal), modo claro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.600}",
+          "$description": "cor da marca (botão principal), modo escuro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        }
+      },
+      "bg-brand-hover": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "cor da marca ao passar o mouse, modo claro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "cor da marca ao passar o mouse, modo escuro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        }
+      },
+      "fg-on-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.0}",
+          "$description": "texto sobre a cor da marca, modo claro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.0}",
+          "$description": "texto sobre a cor da marca, modo escuro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        }
+      },
+      "bg-brand-tertiary": {
+        "light": {
+          "$type": "color",
+          "$value": "{lilac.200}",
+          "$description": "terceira cor: realce de selos e marcações, modo claro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{lilac.900}",
+          "$description": "terceira cor: realce de selos e marcações, modo escuro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        }
+      },
+      "brand-secondary": {
+        "light": {
+          "$type": "color",
+          "$value": "{sky.200}",
+          "$description": "segunda cor, para formas (nunca texto), modo claro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{sky.900}",
+          "$description": "segunda cor, para formas (nunca texto), modo escuro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        }
+      },
+      "bg-glow": {
+        "light": {
+          "$type": "color",
+          "$value": "{lilac.200}",
+          "$description": "brilho decorativo (nunca texto), modo claro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{lilac.900}",
+          "$description": "brilho decorativo (nunca texto), modo escuro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        }
+      },
+      "border-focus": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.600}",
+          "$description": "contorno de foco, modo claro: o valor de cada marca (use color/border-focus das Semânticas)"
+        }
+      },
+      "gradient-via": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "meio do gradiente, modo claro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "meio do gradiente, modo escuro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        }
+      },
+      "gradient-to": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "fim do gradiente, modo claro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "fim do gradiente, modo escuro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        }
+      },
+      "bg-band": {
+        "light": {
+          "$type": "color",
+          "$value": "{sky.200}",
+          "$description": "faixa de destaque com texto por cima, modo claro: o valor de cada marca (use color/bg-band das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{sky.900}",
+          "$description": "faixa de destaque com texto por cima, modo escuro: o valor de cada marca (use color/bg-band das Semânticas)"
+        }
+      },
+      "bg-brand-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(213, 51, 40, 0.15)",
+          "$description": "fundo de etiqueta na cor da marca, modo claro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(213, 51, 40, 0.15)",
+          "$description": "fundo de etiqueta na cor da marca, modo escuro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        }
+      },
+      "brand-secondary-strong": {
+        "light": {
+          "$type": "color",
+          "$value": "{sky.700}",
+          "$description": "segunda cor num controle (3:1), modo claro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{sky.400}",
+          "$description": "segunda cor num controle (3:1), modo escuro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        }
+      },
+      "bg-track": {
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.400}",
+          "$description": "trilha vazia de um controle (3:1), modo escuro: o valor de cada marca (use color/bg-track das Semânticas)"
+        }
+      }
+    }
+  },
+  "marca/financas": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "{teal-gray.50}",
+        "$description": "tom 50 do papel neutral (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{teal-gray.100}",
+        "$description": "tom 100 do papel neutral (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{teal-gray.200}",
+        "$description": "tom 200 do papel neutral (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{teal-gray.300}",
+        "$description": "tom 300 do papel neutral (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{teal-gray.400}",
+        "$description": "tom 400 do papel neutral (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{teal-gray.500}",
+        "$description": "tom 500 do papel neutral (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{teal-gray.600}",
+        "$description": "tom 600 do papel neutral (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{teal-gray.700}",
+        "$description": "tom 700 do papel neutral (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{teal-gray.800}",
+        "$description": "tom 800 do papel neutral (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{teal-gray.900}",
+        "$description": "tom 900 do papel neutral (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{teal-gray.950}",
+        "$description": "tom 950 do papel neutral (a paleta muda com a marca)"
+      }
+    },
+    "accent": {
+      "50": {
+        "$type": "color",
+        "$value": "{teal.50}",
+        "$description": "tom 50 do papel accent (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{teal.100}",
+        "$description": "tom 100 do papel accent (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{teal.200}",
+        "$description": "tom 200 do papel accent (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{teal.300}",
+        "$description": "tom 300 do papel accent (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{teal.400}",
+        "$description": "tom 400 do papel accent (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{teal.500}",
+        "$description": "tom 500 do papel accent (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{teal.600}",
+        "$description": "tom 600 do papel accent (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{teal.700}",
+        "$description": "tom 700 do papel accent (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{teal.800}",
+        "$description": "tom 800 do papel accent (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{teal.900}",
+        "$description": "tom 900 do papel accent (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{teal.950}",
+        "$description": "tom 950 do papel accent (a paleta muda com a marca)"
+      }
+    },
+    "accent2": {
+      "50": {
+        "$type": "color",
+        "$value": "{blue.50}",
+        "$description": "tom 50 do papel accent2 (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{blue.100}",
+        "$description": "tom 100 do papel accent2 (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{blue.200}",
+        "$description": "tom 200 do papel accent2 (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{blue.300}",
+        "$description": "tom 300 do papel accent2 (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{blue.400}",
+        "$description": "tom 400 do papel accent2 (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{blue.500}",
+        "$description": "tom 500 do papel accent2 (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "tom 600 do papel accent2 (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "tom 700 do papel accent2 (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "tom 800 do papel accent2 (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{blue.900}",
+        "$description": "tom 900 do papel accent2 (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{blue.950}",
+        "$description": "tom 950 do papel accent2 (a paleta muda com a marca)"
+      }
+    },
+    "success": {
+      "50": {
+        "$type": "color",
+        "$value": "{green.50}",
+        "$description": "tom 50 do papel success (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{green.100}",
+        "$description": "tom 100 do papel success (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{green.200}",
+        "$description": "tom 200 do papel success (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{green.300}",
+        "$description": "tom 300 do papel success (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{green.400}",
+        "$description": "tom 400 do papel success (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{green.500}",
+        "$description": "tom 500 do papel success (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{green.600}",
+        "$description": "tom 600 do papel success (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{green.700}",
+        "$description": "tom 700 do papel success (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{green.800}",
+        "$description": "tom 800 do papel success (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{green.900}",
+        "$description": "tom 900 do papel success (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{green.950}",
+        "$description": "tom 950 do papel success (a paleta muda com a marca)"
+      }
+    },
+    "warning": {
+      "50": {
+        "$type": "color",
+        "$value": "{amber.50}",
+        "$description": "tom 50 do papel warning (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{amber.100}",
+        "$description": "tom 100 do papel warning (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{amber.200}",
+        "$description": "tom 200 do papel warning (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{amber.300}",
+        "$description": "tom 300 do papel warning (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{amber.400}",
+        "$description": "tom 400 do papel warning (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{amber.500}",
+        "$description": "tom 500 do papel warning (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{amber.600}",
+        "$description": "tom 600 do papel warning (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{amber.700}",
+        "$description": "tom 700 do papel warning (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{amber.800}",
+        "$description": "tom 800 do papel warning (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{amber.900}",
+        "$description": "tom 900 do papel warning (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{amber.950}",
+        "$description": "tom 950 do papel warning (a paleta muda com a marca)"
+      }
+    },
+    "danger": {
+      "50": {
+        "$type": "color",
+        "$value": "{red.50}",
+        "$description": "tom 50 do papel danger (a paleta muda com a marca)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{red.100}",
+        "$description": "tom 100 do papel danger (a paleta muda com a marca)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{red.200}",
+        "$description": "tom 200 do papel danger (a paleta muda com a marca)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{red.300}",
+        "$description": "tom 300 do papel danger (a paleta muda com a marca)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "tom 400 do papel danger (a paleta muda com a marca)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "tom 500 do papel danger (a paleta muda com a marca)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{red.600}",
+        "$description": "tom 600 do papel danger (a paleta muda com a marca)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{red.700}",
+        "$description": "tom 700 do papel danger (a paleta muda com a marca)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{red.800}",
+        "$description": "tom 800 do papel danger (a paleta muda com a marca)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{red.900}",
+        "$description": "tom 900 do papel danger (a paleta muda com a marca)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{red.950}",
+        "$description": "tom 950 do papel danger (a paleta muda com a marca)"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "detalhes pequenos, como foco e marcações (muda com a marca)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "campos e dicas (muda com a marca)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$description": "cartões e listas (muda com a marca)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "janelas e painéis (muda com a marca)"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "22.4px",
+        "$description": "molduras grandes (palcos de tela) (muda com a marca)"
+      }
+    },
+    "papel": {
+      "bg-page": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.50}",
+          "$description": "fundo da página, modo claro: o valor de cada marca (use color/bg-page das Semânticas)"
+        }
+      },
+      "bg-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "fundo suave, de seção, modo claro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.900}",
+          "$description": "fundo suave, de seção, modo escuro: o valor de cada marca (use color/bg-soft das Semânticas)"
+        }
+      },
+      "bg-surface-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "superfície suave, item em foco, modo claro: o valor de cada marca (use color/bg-surface-soft das Semânticas)"
+        }
+      },
+      "border-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(11, 25, 20, 0.12)",
+          "$description": "divisórias, modo claro: o valor de cada marca (use color/border-soft das Semânticas)"
+        }
+      },
+      "border-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(11, 25, 20, 0.28)",
+          "$description": "contornos visíveis, modo claro: o valor de cada marca (use color/border-mid das Semânticas)"
+        }
+      },
+      "bg-brand-soft": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(1, 92, 65, 0.1)",
+          "$description": "fundo suave da marca, modo claro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(76, 186, 144, 0.12)",
+          "$description": "fundo suave da marca, modo escuro: o valor de cada marca (use color/bg-brand-soft das Semânticas)"
+        }
+      },
+      "bg-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "cor da marca (botão principal), modo claro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "cor da marca (botão principal), modo escuro: o valor de cada marca (use color/bg-brand das Semânticas)"
+        }
+      },
+      "bg-brand-hover": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.800}",
+          "$description": "cor da marca ao passar o mouse, modo claro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.300}",
+          "$description": "cor da marca ao passar o mouse, modo escuro: o valor de cada marca (use color/bg-brand-hover das Semânticas)"
+        }
+      },
+      "fg-on-brand": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.50}",
+          "$description": "texto sobre a cor da marca, modo claro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.950}",
+          "$description": "texto sobre a cor da marca, modo escuro: o valor de cada marca (use color/fg-on-brand das Semânticas)"
+        }
+      },
+      "bg-brand-tertiary": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(1, 92, 65, 0.1)",
+          "$description": "terceira cor: realce de selos e marcações, modo claro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(76, 186, 144, 0.12)",
+          "$description": "terceira cor: realce de selos e marcações, modo escuro: o valor de cada marca (use color/bg-brand-tertiary das Semânticas)"
+        }
+      },
+      "brand-secondary": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent2.600}",
+          "$description": "segunda cor, para formas (nunca texto), modo claro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent2.400}",
+          "$description": "segunda cor, para formas (nunca texto), modo escuro: o valor de cada marca (use color/brand-secondary das Semânticas)"
+        }
+      },
+      "bg-glow": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.300}",
+          "$description": "brilho decorativo (nunca texto), modo claro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.500}",
+          "$description": "brilho decorativo (nunca texto), modo escuro: o valor de cada marca (use color/bg-glow das Semânticas)"
+        }
+      },
+      "border-focus": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "contorno de foco, modo claro: o valor de cada marca (use color/border-focus das Semânticas)"
+        }
+      },
+      "gradient-via": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "meio do gradiente, modo claro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "meio do gradiente, modo escuro: o valor de cada marca (use color/gradient-via das Semânticas)"
+        }
+      },
+      "gradient-to": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent.700}",
+          "$description": "fim do gradiente, modo claro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent.400}",
+          "$description": "fim do gradiente, modo escuro: o valor de cada marca (use color/gradient-to das Semânticas)"
+        }
+      },
+      "bg-band": {
+        "light": {
+          "$type": "color",
+          "$value": "{neutral.100}",
+          "$description": "faixa de destaque com texto por cima, modo claro: o valor de cada marca (use color/bg-band das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.900}",
+          "$description": "faixa de destaque com texto por cima, modo escuro: o valor de cada marca (use color/bg-band das Semânticas)"
+        }
+      },
+      "bg-brand-mid": {
+        "light": {
+          "$type": "color",
+          "$value": "rgba(1, 92, 65, 0.1)",
+          "$description": "fundo de etiqueta na cor da marca, modo claro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(76, 186, 144, 0.12)",
+          "$description": "fundo de etiqueta na cor da marca, modo escuro: o valor de cada marca (use color/bg-brand-mid das Semânticas)"
+        }
+      },
+      "brand-secondary-strong": {
+        "light": {
+          "$type": "color",
+          "$value": "{accent2.600}",
+          "$description": "segunda cor num controle (3:1), modo claro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{accent2.400}",
+          "$description": "segunda cor num controle (3:1), modo escuro: o valor de cada marca (use color/brand-secondary-strong das Semânticas)"
+        }
+      },
+      "bg-track": {
+        "dark": {
+          "$type": "color",
+          "$value": "{neutral.500}",
+          "$description": "trilha vazia de um controle (3:1), modo escuro: o valor de cada marca (use color/bg-track das Semânticas)"
+        }
+      }
+    }
+  },
+  "semanticas/light": {
+    "color": {
+      "bg-page": {
+        "$type": "color",
+        "$value": "{papel.bg-page.light}",
+        "$description": "fundo da página"
+      },
+      "bg-soft": {
+        "$type": "color",
+        "$value": "{papel.bg-soft.light}",
+        "$description": "fundo suave, de seção"
+      },
+      "bg-surface": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "cartões e campos"
+      },
+      "bg-surface-soft": {
+        "$type": "color",
+        "$value": "{papel.bg-surface-soft.light}",
+        "$description": "superfície suave, item em foco"
+      },
+      "fg-strong": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "texto principal"
+      },
+      "fg-mid": {
+        "$type": "color",
+        "$value": "{neutral.700}",
+        "$description": "texto secundário"
+      },
+      "fg-soft": {
+        "$type": "color",
+        "$value": "{neutral.600}",
+        "$description": "legendas e dicas"
+      },
+      "border-soft": {
+        "$type": "color",
+        "$value": "{papel.border-soft.light}",
+        "$description": "divisórias"
+      },
+      "border-mid": {
+        "$type": "color",
+        "$value": "{papel.border-mid.light}",
+        "$description": "contornos visíveis"
+      },
+      "fg-brand-strong": {
+        "$type": "color",
+        "$value": "{accent.700}",
+        "$description": "cor da marca no tom forte: links e texto"
+      },
+      "fg-brand-strong-hover": {
+        "$type": "color",
+        "$value": "{accent.800}",
+        "$description": "tom forte da marca ao passar o mouse"
+      },
+      "fg-on-brand-strong": {
+        "$type": "color",
+        "$value": "{neutral.50}",
+        "$description": "texto sobre o tom forte da marca"
+      },
+      "bg-brand-soft": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-soft.light}",
+        "$description": "fundo suave da marca"
+      },
+      "bg-brand": {
+        "$type": "color",
+        "$value": "{papel.bg-brand.light}",
+        "$description": "cor da marca (botão principal)"
+      },
+      "bg-brand-hover": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-hover.light}",
+        "$description": "cor da marca ao passar o mouse"
+      },
+      "fg-on-brand": {
+        "$type": "color",
+        "$value": "{papel.fg-on-brand.light}",
+        "$description": "texto sobre a cor da marca"
+      },
+      "bg-brand-tertiary": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-tertiary.light}",
+        "$description": "terceira cor: realce de selos e marcações"
+      },
+      "brand-secondary": {
+        "$type": "color",
+        "$value": "{papel.brand-secondary.light}",
+        "$description": "segunda cor, para formas (nunca texto)"
+      },
+      "bg-glow": {
+        "$type": "color",
+        "$value": "{papel.bg-glow.light}",
+        "$description": "brilho decorativo (nunca texto)"
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "{papel.border-focus.light}",
+        "$description": "contorno de foco"
+      },
+      "fg-success": {
+        "$type": "color",
+        "$value": "{success.600}",
+        "$description": "sucesso: ícone e barra"
+      },
+      "fg-warning": {
+        "$type": "color",
+        "$value": "{warning.600}",
+        "$description": "aviso: ícone e barra"
+      },
+      "fg-danger": {
+        "$type": "color",
+        "$value": "{danger.600}",
+        "$description": "erro: ícone e barra"
+      },
+      "bg-danger": {
+        "$type": "color",
+        "$value": "{danger.700}",
+        "$description": "erro: fundo cheio (botão de perigo), com fg-on-danger"
+      },
+      "bg-danger-hover": {
+        "$type": "color",
+        "$value": "{danger.800}",
+        "$description": "botão de perigo ao passar o mouse"
+      },
+      "fg-on-danger": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "texto sobre o fundo cheio de erro"
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{color.fg-soft}",
+        "$description": "contorno de campo"
+      },
+      "bg-skeleton": {
+        "$type": "color",
+        "$value": "{color.border-mid}",
+        "$description": "bloco do esqueleto de carregamento"
+      },
+      "dots": {
+        "$type": "color",
+        "$value": "{color.border-mid}",
+        "$description": "pontinhos do fundo"
+      },
+      "device": {
+        "$type": "color",
+        "$value": "{violet-gray.950}",
+        "$description": "corpo do celular da moldura"
+      },
+      "device-edge": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.22)",
+        "$description": "contorno do celular da moldura"
+      },
+      "gradient-via": {
+        "$type": "color",
+        "$value": "{papel.gradient-via.light}",
+        "$description": "meio do gradiente"
+      },
+      "gradient-to": {
+        "$type": "color",
+        "$value": "{papel.gradient-to.light}",
+        "$description": "fim do gradiente"
+      },
+      "fg-info": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "informação (azul): ícone e barra"
+      },
+      "bg-band": {
+        "$type": "color",
+        "$value": "{papel.bg-band.light}",
+        "$description": "faixa de destaque com texto por cima"
+      },
+      "bg-brand-mid": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-mid.light}",
+        "$description": "fundo de etiqueta na cor da marca"
+      },
+      "fg-brand": {
+        "$type": "color",
+        "$value": "{color.bg-brand}",
+        "$description": "cor da marca como texto: título grande e ícone (3:1)"
+      },
+      "brand-secondary-strong": {
+        "$type": "color",
+        "$value": "{papel.brand-secondary-strong.light}",
+        "$description": "segunda cor num controle (3:1)"
+      },
+      "bg-track": {
+        "$type": "color",
+        "$value": "{neutral.500}",
+        "$description": "trilha vazia de um controle (3:1)"
+      },
+      "bg-selected": {
+        "$type": "color",
+        "$value": "{color.bg-brand}",
+        "$description": "controle escolhido, como o chip ligado (3:1)"
+      },
+      "bg-selected-hover": {
+        "$type": "color",
+        "$value": "{color.bg-brand-hover}",
+        "$description": "controle escolhido ao passar o mouse"
+      },
+      "fg-on-selected": {
+        "$type": "color",
+        "$value": "{color.fg-on-brand}",
+        "$description": "texto e sinal sobre o controle escolhido"
+      },
+      "bg-brand-strong": {
+        "$type": "color",
+        "$value": "{color.fg-brand-strong}",
+        "$description": "tom forte da marca como fundo, com fg-on-brand-strong"
+      },
+      "border-brand": {
+        "$type": "color",
+        "$value": "{color.bg-brand}",
+        "$description": "borda na cor da marca"
+      },
+      "border-brand-strong": {
+        "$type": "color",
+        "$value": "{color.fg-brand-strong}",
+        "$description": "borda no tom forte da marca"
+      },
+      "bg-success-soft": {
+        "$type": "color",
+        "$value": "{success.50}",
+        "$description": "sucesso: fundo de área"
+      },
+      "bg-success-mid": {
+        "$type": "color",
+        "$value": "{success.200}",
+        "$description": "sucesso: etiqueta, com texto fg-strong"
+      },
+      "fg-success-strong": {
+        "$type": "color",
+        "$value": "{success.800}",
+        "$description": "sucesso: texto e ícone"
+      },
+      "bg-success": {
+        "$type": "color",
+        "$value": "{success.700}",
+        "$description": "sucesso: fundo cheio, com fg-on-success"
+      },
+      "bg-warning-soft": {
+        "$type": "color",
+        "$value": "{warning.50}",
+        "$description": "aviso: fundo de área"
+      },
+      "bg-warning-mid": {
+        "$type": "color",
+        "$value": "{warning.200}",
+        "$description": "aviso: etiqueta, com texto fg-strong"
+      },
+      "fg-warning-strong": {
+        "$type": "color",
+        "$value": "{warning.800}",
+        "$description": "aviso: texto e ícone"
+      },
+      "bg-warning": {
+        "$type": "color",
+        "$value": "{warning.700}",
+        "$description": "aviso: fundo cheio, com fg-on-warning"
+      },
+      "bg-info-soft": {
+        "$type": "color",
+        "$value": "{blue.50}",
+        "$description": "informação: fundo de área"
+      },
+      "bg-info-mid": {
+        "$type": "color",
+        "$value": "{blue.200}",
+        "$description": "informação: etiqueta, com texto fg-strong"
+      },
+      "fg-info-strong": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "informação: texto e ícone"
+      },
+      "bg-info": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "informação: fundo cheio, com fg-on-info"
+      },
+      "bg-danger-soft": {
+        "$type": "color",
+        "$value": "{danger.50}",
+        "$description": "erro: fundo de área"
+      },
+      "bg-danger-mid": {
+        "$type": "color",
+        "$value": "{danger.200}",
+        "$description": "erro: etiqueta, com texto fg-strong"
+      },
+      "fg-danger-strong": {
+        "$type": "color",
+        "$value": "{danger.800}",
+        "$description": "erro: texto e ícone"
+      },
+      "fg-on-success": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "texto sobre o fundo cheio de sucesso"
+      },
+      "fg-on-warning": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "texto sobre o fundo cheio de aviso"
+      },
+      "fg-on-info": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "texto sobre o fundo cheio de informação"
+      },
+      "border-success": {
+        "$type": "color",
+        "$value": "{color.fg-success}",
+        "$description": "borda de sucesso"
+      },
+      "border-warning": {
+        "$type": "color",
+        "$value": "{color.fg-warning}",
+        "$description": "borda de aviso"
+      },
+      "border-info": {
+        "$type": "color",
+        "$value": "{color.fg-info}",
+        "$description": "borda de informação"
+      },
+      "border-danger": {
+        "$type": "color",
+        "$value": "{color.fg-danger}",
+        "$description": "borda de erro"
+      },
+      "bg-accent-sky-soft": {
+        "$type": "color",
+        "$value": "{sky.50}",
+        "$description": "destaque azul-céu: fundo de área"
+      },
+      "bg-accent-sky-mid": {
+        "$type": "color",
+        "$value": "{sky.200}",
+        "$description": "destaque azul-céu: etiqueta e círculo"
+      },
+      "fg-accent-sky": {
+        "$type": "color",
+        "$value": "{sky.500}",
+        "$description": "destaque azul-céu: forma e gráfico, nunca texto"
+      },
+      "fg-accent-sky-strong": {
+        "$type": "color",
+        "$value": "{sky.800}",
+        "$description": "destaque azul-céu: texto e ícone"
+      },
+      "bg-accent-sky": {
+        "$type": "color",
+        "$value": "{sky.700}",
+        "$description": "destaque azul-céu: fundo cheio"
+      },
+      "bg-accent-peach-soft": {
+        "$type": "color",
+        "$value": "{peach.50}",
+        "$description": "destaque pêssego: fundo de área"
+      },
+      "bg-accent-peach-mid": {
+        "$type": "color",
+        "$value": "{peach.200}",
+        "$description": "destaque pêssego: etiqueta e círculo"
+      },
+      "fg-accent-peach": {
+        "$type": "color",
+        "$value": "{peach.500}",
+        "$description": "destaque pêssego: forma e gráfico, nunca texto"
+      },
+      "fg-accent-peach-strong": {
+        "$type": "color",
+        "$value": "{peach.800}",
+        "$description": "destaque pêssego: texto e ícone"
+      },
+      "bg-accent-peach": {
+        "$type": "color",
+        "$value": "{peach.700}",
+        "$description": "destaque pêssego: fundo cheio"
+      },
+      "bg-accent-aqua-soft": {
+        "$type": "color",
+        "$value": "{aqua.50}",
+        "$description": "destaque verde-água: fundo de área"
+      },
+      "bg-accent-aqua-mid": {
+        "$type": "color",
+        "$value": "{aqua.200}",
+        "$description": "destaque verde-água: etiqueta e círculo"
+      },
+      "fg-accent-aqua": {
+        "$type": "color",
+        "$value": "{aqua.500}",
+        "$description": "destaque verde-água: forma e gráfico, nunca texto"
+      },
+      "fg-accent-aqua-strong": {
+        "$type": "color",
+        "$value": "{aqua.800}",
+        "$description": "destaque verde-água: texto e ícone"
+      },
+      "bg-accent-aqua": {
+        "$type": "color",
+        "$value": "{aqua.700}",
+        "$description": "destaque verde-água: fundo cheio"
+      },
+      "bg-accent-fuchsia-soft": {
+        "$type": "color",
+        "$value": "{fuchsia.50}",
+        "$description": "destaque fúcsia: fundo de área"
+      },
+      "bg-accent-fuchsia-mid": {
+        "$type": "color",
+        "$value": "{fuchsia.200}",
+        "$description": "destaque fúcsia: etiqueta e círculo"
+      },
+      "fg-accent-fuchsia": {
+        "$type": "color",
+        "$value": "{fuchsia.500}",
+        "$description": "destaque fúcsia: forma e gráfico, nunca texto"
+      },
+      "fg-accent-fuchsia-strong": {
+        "$type": "color",
+        "$value": "{fuchsia.800}",
+        "$description": "destaque fúcsia: texto e ícone"
+      },
+      "bg-accent-fuchsia": {
+        "$type": "color",
+        "$value": "{fuchsia.700}",
+        "$description": "destaque fúcsia: fundo cheio"
+      },
+      "bg-accent-yellow-soft": {
+        "$type": "color",
+        "$value": "{yellow.50}",
+        "$description": "destaque amarelo: fundo de área"
+      },
+      "bg-accent-yellow-mid": {
+        "$type": "color",
+        "$value": "{yellow.200}",
+        "$description": "destaque amarelo: etiqueta e círculo"
+      },
+      "fg-accent-yellow": {
+        "$type": "color",
+        "$value": "{yellow.500}",
+        "$description": "destaque amarelo: forma e gráfico, nunca texto"
+      },
+      "fg-accent-yellow-strong": {
+        "$type": "color",
+        "$value": "{yellow.800}",
+        "$description": "destaque amarelo: texto e ícone"
+      },
+      "bg-accent-yellow": {
+        "$type": "color",
+        "$value": "{yellow.700}",
+        "$description": "destaque amarelo: fundo cheio"
+      },
+      "bg-accent-indigo-soft": {
+        "$type": "color",
+        "$value": "{indigo.50}",
+        "$description": "destaque índigo: fundo de área"
+      },
+      "bg-accent-indigo-mid": {
+        "$type": "color",
+        "$value": "{indigo.200}",
+        "$description": "destaque índigo: etiqueta e círculo"
+      },
+      "fg-accent-indigo": {
+        "$type": "color",
+        "$value": "{indigo.500}",
+        "$description": "destaque índigo: forma e gráfico, nunca texto"
+      },
+      "fg-accent-indigo-strong": {
+        "$type": "color",
+        "$value": "{indigo.800}",
+        "$description": "destaque índigo: texto e ícone"
+      },
+      "bg-accent-indigo": {
+        "$type": "color",
+        "$value": "{indigo.700}",
+        "$description": "destaque índigo: fundo cheio"
+      },
+      "bg-accent-green-soft": {
+        "$type": "color",
+        "$value": "{green.50}",
+        "$description": "destaque verde: fundo de área"
+      },
+      "bg-accent-green-mid": {
+        "$type": "color",
+        "$value": "{green.200}",
+        "$description": "destaque verde: etiqueta e círculo"
+      },
+      "fg-accent-green": {
+        "$type": "color",
+        "$value": "{green.500}",
+        "$description": "destaque verde: forma e gráfico, nunca texto"
+      },
+      "fg-accent-green-strong": {
+        "$type": "color",
+        "$value": "{green.800}",
+        "$description": "destaque verde: texto e ícone"
+      },
+      "bg-accent-green": {
+        "$type": "color",
+        "$value": "{green.700}",
+        "$description": "destaque verde: fundo cheio"
+      },
+      "bg-accent-rose-soft": {
+        "$type": "color",
+        "$value": "{rose.50}",
+        "$description": "destaque rosé: fundo de área"
+      },
+      "bg-accent-rose-mid": {
+        "$type": "color",
+        "$value": "{rose.200}",
+        "$description": "destaque rosé: etiqueta e círculo"
+      },
+      "fg-accent-rose": {
+        "$type": "color",
+        "$value": "{rose.500}",
+        "$description": "destaque rosé: forma e gráfico, nunca texto"
+      },
+      "fg-accent-rose-strong": {
+        "$type": "color",
+        "$value": "{rose.800}",
+        "$description": "destaque rosé: texto e ícone"
+      },
+      "bg-accent-rose": {
+        "$type": "color",
+        "$value": "{rose.700}",
+        "$description": "destaque rosé: fundo cheio"
+      },
+      "bg-accent-lime-soft": {
+        "$type": "color",
+        "$value": "{lime.50}",
+        "$description": "destaque lima: fundo de área"
+      },
+      "bg-accent-lime-mid": {
+        "$type": "color",
+        "$value": "{lime.200}",
+        "$description": "destaque lima: etiqueta e círculo"
+      },
+      "fg-accent-lime": {
+        "$type": "color",
+        "$value": "{lime.500}",
+        "$description": "destaque lima: forma e gráfico, nunca texto"
+      },
+      "fg-accent-lime-strong": {
+        "$type": "color",
+        "$value": "{lime.800}",
+        "$description": "destaque lima: texto e ícone"
+      },
+      "bg-accent-lime": {
+        "$type": "color",
+        "$value": "{lime.700}",
+        "$description": "destaque lima: fundo cheio"
+      },
+      "bg-accent-lilac-soft": {
+        "$type": "color",
+        "$value": "{lilac.50}",
+        "$description": "destaque lilás: fundo de área"
+      },
+      "bg-accent-lilac-mid": {
+        "$type": "color",
+        "$value": "{lilac.200}",
+        "$description": "destaque lilás: etiqueta e círculo"
+      },
+      "fg-accent-lilac": {
+        "$type": "color",
+        "$value": "{lilac.500}",
+        "$description": "destaque lilás: forma e gráfico, nunca texto"
+      },
+      "fg-accent-lilac-strong": {
+        "$type": "color",
+        "$value": "{lilac.800}",
+        "$description": "destaque lilás: texto e ícone"
+      },
+      "bg-accent-lilac": {
+        "$type": "color",
+        "$value": "{lilac.700}",
+        "$description": "destaque lilás: fundo cheio"
+      },
+      "bg-accent-blue-soft": {
+        "$type": "color",
+        "$value": "{blue.50}",
+        "$description": "destaque azul: fundo de área"
+      },
+      "bg-accent-blue-mid": {
+        "$type": "color",
+        "$value": "{blue.200}",
+        "$description": "destaque azul: etiqueta e círculo"
+      },
+      "fg-accent-blue": {
+        "$type": "color",
+        "$value": "{blue.500}",
+        "$description": "destaque azul: forma e gráfico, nunca texto"
+      },
+      "fg-accent-blue-strong": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "destaque azul: texto e ícone"
+      },
+      "bg-accent-blue": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "destaque azul: fundo cheio"
+      },
+      "bg-accent-coral-soft": {
+        "$type": "color",
+        "$value": "{coral.50}",
+        "$description": "destaque coral: fundo de área"
+      },
+      "bg-accent-coral-mid": {
+        "$type": "color",
+        "$value": "{coral.200}",
+        "$description": "destaque coral: etiqueta e círculo"
+      },
+      "fg-accent-coral": {
+        "$type": "color",
+        "$value": "{coral.500}",
+        "$description": "destaque coral: forma e gráfico, nunca texto"
+      },
+      "fg-accent-coral-strong": {
+        "$type": "color",
+        "$value": "{coral.800}",
+        "$description": "destaque coral: texto e ícone"
+      },
+      "bg-accent-coral": {
+        "$type": "color",
+        "$value": "{coral.700}",
+        "$description": "destaque coral: fundo cheio"
+      },
+      "bg-accent-teal-soft": {
+        "$type": "color",
+        "$value": "{teal.50}",
+        "$description": "destaque verde-azulado: fundo de área"
+      },
+      "bg-accent-teal-mid": {
+        "$type": "color",
+        "$value": "{teal.200}",
+        "$description": "destaque verde-azulado: etiqueta e círculo"
+      },
+      "fg-accent-teal": {
+        "$type": "color",
+        "$value": "{teal.500}",
+        "$description": "destaque verde-azulado: forma e gráfico, nunca texto"
+      },
+      "fg-accent-teal-strong": {
+        "$type": "color",
+        "$value": "{teal.800}",
+        "$description": "destaque verde-azulado: texto e ícone"
+      },
+      "bg-accent-teal": {
+        "$type": "color",
+        "$value": "{teal.700}",
+        "$description": "destaque verde-azulado: fundo cheio"
+      },
+      "bg-accent-magenta-soft": {
+        "$type": "color",
+        "$value": "{magenta.50}",
+        "$description": "destaque magenta: fundo de área"
+      },
+      "bg-accent-magenta-mid": {
+        "$type": "color",
+        "$value": "{magenta.200}",
+        "$description": "destaque magenta: etiqueta e círculo"
+      },
+      "fg-accent-magenta": {
+        "$type": "color",
+        "$value": "{magenta.500}",
+        "$description": "destaque magenta: forma e gráfico, nunca texto"
+      },
+      "fg-accent-magenta-strong": {
+        "$type": "color",
+        "$value": "{magenta.800}",
+        "$description": "destaque magenta: texto e ícone"
+      },
+      "bg-accent-magenta": {
+        "$type": "color",
+        "$value": "{magenta.700}",
+        "$description": "destaque magenta: fundo cheio"
+      },
+      "bg-accent-amber-soft": {
+        "$type": "color",
+        "$value": "{amber.50}",
+        "$description": "destaque âmbar: fundo de área"
+      },
+      "bg-accent-amber-mid": {
+        "$type": "color",
+        "$value": "{amber.200}",
+        "$description": "destaque âmbar: etiqueta e círculo"
+      },
+      "fg-accent-amber": {
+        "$type": "color",
+        "$value": "{amber.500}",
+        "$description": "destaque âmbar: forma e gráfico, nunca texto"
+      },
+      "fg-accent-amber-strong": {
+        "$type": "color",
+        "$value": "{amber.800}",
+        "$description": "destaque âmbar: texto e ícone"
+      },
+      "bg-accent-amber": {
+        "$type": "color",
+        "$value": "{amber.700}",
+        "$description": "destaque âmbar: fundo cheio"
+      },
+      "bg-accent-violet-soft": {
+        "$type": "color",
+        "$value": "{violet.50}",
+        "$description": "destaque violeta: fundo de área"
+      },
+      "bg-accent-violet-mid": {
+        "$type": "color",
+        "$value": "{violet.200}",
+        "$description": "destaque violeta: etiqueta e círculo"
+      },
+      "fg-accent-violet": {
+        "$type": "color",
+        "$value": "{violet.500}",
+        "$description": "destaque violeta: forma e gráfico, nunca texto"
+      },
+      "fg-accent-violet-strong": {
+        "$type": "color",
+        "$value": "{violet.800}",
+        "$description": "destaque violeta: texto e ícone"
+      },
+      "bg-accent-violet": {
+        "$type": "color",
+        "$value": "{violet.700}",
+        "$description": "destaque violeta: fundo cheio"
+      },
+      "bg-accent-red-soft": {
+        "$type": "color",
+        "$value": "{red.50}",
+        "$description": "destaque vermelho: fundo de área"
+      },
+      "bg-accent-red-mid": {
+        "$type": "color",
+        "$value": "{red.200}",
+        "$description": "destaque vermelho: etiqueta e círculo"
+      },
+      "fg-accent-red": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "destaque vermelho: forma e gráfico, nunca texto"
+      },
+      "fg-accent-red-strong": {
+        "$type": "color",
+        "$value": "{red.800}",
+        "$description": "destaque vermelho: texto e ícone"
+      },
+      "bg-accent-red": {
+        "$type": "color",
+        "$value": "{red.700}",
+        "$description": "destaque vermelho: fundo cheio"
+      },
+      "bg-accent-pink-soft": {
+        "$type": "color",
+        "$value": "{pink.50}",
+        "$description": "destaque rosa: fundo de área"
+      },
+      "bg-accent-pink-mid": {
+        "$type": "color",
+        "$value": "{pink.200}",
+        "$description": "destaque rosa: etiqueta e círculo"
+      },
+      "fg-accent-pink": {
+        "$type": "color",
+        "$value": "{pink.500}",
+        "$description": "destaque rosa: forma e gráfico, nunca texto"
+      },
+      "fg-accent-pink-strong": {
+        "$type": "color",
+        "$value": "{pink.800}",
+        "$description": "destaque rosa: texto e ícone"
+      },
+      "bg-accent-pink": {
+        "$type": "color",
+        "$value": "{pink.700}",
+        "$description": "destaque rosa: fundo cheio"
+      },
+      "bg-accent-gold-soft": {
+        "$type": "color",
+        "$value": "{gold.50}",
+        "$description": "destaque dourado: fundo de área"
+      },
+      "bg-accent-gold-mid": {
+        "$type": "color",
+        "$value": "{gold.200}",
+        "$description": "destaque dourado: etiqueta e círculo"
+      },
+      "fg-accent-gold": {
+        "$type": "color",
+        "$value": "{gold.500}",
+        "$description": "destaque dourado: forma e gráfico, nunca texto"
+      },
+      "fg-accent-gold-strong": {
+        "$type": "color",
+        "$value": "{gold.800}",
+        "$description": "destaque dourado: texto e ícone"
+      },
+      "bg-accent-gold": {
+        "$type": "color",
+        "$value": "{gold.700}",
+        "$description": "destaque dourado: fundo cheio"
+      },
+      "bg-accent-gray-soft": {
+        "$type": "color",
+        "$value": "{neutral.100}",
+        "$description": "destaque cinza: fundo de área"
+      },
+      "bg-accent-gray-mid": {
+        "$type": "color",
+        "$value": "{neutral.200}",
+        "$description": "destaque cinza: etiqueta e círculo"
+      },
+      "fg-accent-gray": {
+        "$type": "color",
+        "$value": "{neutral.500}",
+        "$description": "destaque cinza: forma e gráfico, nunca texto"
+      },
+      "fg-accent-gray-strong": {
+        "$type": "color",
+        "$value": "{neutral.800}",
+        "$description": "destaque cinza: texto e ícone"
+      },
+      "bg-accent-gray": {
+        "$type": "color",
+        "$value": "{neutral.700}",
+        "$description": "destaque cinza: fundo cheio"
+      },
+      "fg-on-accent": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "texto sobre o fundo cheio de destaque"
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "{color.fg-accent-sky}",
+        "$description": "gráfico, série 1 (azul-céu)"
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "{color.fg-accent-peach}",
+        "$description": "gráfico, série 2 (pêssego)"
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "{color.fg-accent-aqua}",
+        "$description": "gráfico, série 3 (verde-água)"
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "{color.fg-accent-fuchsia}",
+        "$description": "gráfico, série 4 (fúcsia)"
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "{color.fg-accent-yellow}",
+        "$description": "gráfico, série 5 (amarelo)"
+      },
+      "chart-6": {
+        "$type": "color",
+        "$value": "{color.fg-accent-indigo}",
+        "$description": "gráfico, série 6 (índigo)"
+      },
+      "chart-7": {
+        "$type": "color",
+        "$value": "{color.fg-accent-green}",
+        "$description": "gráfico, série 7 (verde)"
+      },
+      "chart-8": {
+        "$type": "color",
+        "$value": "{color.fg-accent-rose}",
+        "$description": "gráfico, série 8 (rosé)"
+      }
+    }
+  },
+  "semanticas/dark": {
+    "color": {
+      "bg-page": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "fundo da página"
+      },
+      "bg-soft": {
+        "$type": "color",
+        "$value": "{papel.bg-soft.dark}",
+        "$description": "fundo suave, de seção"
+      },
+      "bg-surface": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "cartões e campos"
+      },
+      "bg-surface-soft": {
+        "$type": "color",
+        "$value": "{neutral.800}",
+        "$description": "superfície suave, item em foco"
+      },
+      "fg-strong": {
+        "$type": "color",
+        "$value": "{neutral.100}",
+        "$description": "texto principal"
+      },
+      "fg-mid": {
+        "$type": "color",
+        "$value": "{neutral.300}",
+        "$description": "texto secundário"
+      },
+      "fg-soft": {
+        "$type": "color",
+        "$value": "{neutral.400}",
+        "$description": "legendas e dicas"
+      },
+      "border-soft": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.1)",
+        "$description": "divisórias"
+      },
+      "border-mid": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.22)",
+        "$description": "contornos visíveis"
+      },
+      "fg-brand-strong": {
+        "$type": "color",
+        "$value": "{accent.400}",
+        "$description": "cor da marca no tom forte: links e texto"
+      },
+      "fg-brand-strong-hover": {
+        "$type": "color",
+        "$value": "{accent.300}",
+        "$description": "tom forte da marca ao passar o mouse"
+      },
+      "fg-on-brand-strong": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre o tom forte da marca"
+      },
+      "bg-brand-soft": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-soft.dark}",
+        "$description": "fundo suave da marca"
+      },
+      "bg-brand": {
+        "$type": "color",
+        "$value": "{papel.bg-brand.dark}",
+        "$description": "cor da marca (botão principal)"
+      },
+      "bg-brand-hover": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-hover.dark}",
+        "$description": "cor da marca ao passar o mouse"
+      },
+      "fg-on-brand": {
+        "$type": "color",
+        "$value": "{papel.fg-on-brand.dark}",
+        "$description": "texto sobre a cor da marca"
+      },
+      "bg-brand-tertiary": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-tertiary.dark}",
+        "$description": "terceira cor: realce de selos e marcações"
+      },
+      "brand-secondary": {
+        "$type": "color",
+        "$value": "{papel.brand-secondary.dark}",
+        "$description": "segunda cor, para formas (nunca texto)"
+      },
+      "bg-glow": {
+        "$type": "color",
+        "$value": "{papel.bg-glow.dark}",
+        "$description": "brilho decorativo (nunca texto)"
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "{accent.300}",
+        "$description": "contorno de foco"
+      },
+      "fg-success": {
+        "$type": "color",
+        "$value": "{success.300}",
+        "$description": "sucesso: ícone e barra"
+      },
+      "fg-warning": {
+        "$type": "color",
+        "$value": "{warning.300}",
+        "$description": "aviso: ícone e barra"
+      },
+      "fg-danger": {
+        "$type": "color",
+        "$value": "{danger.400}",
+        "$description": "erro: ícone e barra"
+      },
+      "bg-danger": {
+        "$type": "color",
+        "$value": "{danger.400}",
+        "$description": "erro: fundo cheio (botão de perigo), com fg-on-danger"
+      },
+      "bg-danger-hover": {
+        "$type": "color",
+        "$value": "{danger.300}",
+        "$description": "botão de perigo ao passar o mouse"
+      },
+      "fg-on-danger": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre o fundo cheio de erro"
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{color.fg-soft}",
+        "$description": "contorno de campo"
+      },
+      "bg-skeleton": {
+        "$type": "color",
+        "$value": "{color.border-mid}",
+        "$description": "bloco do esqueleto de carregamento"
+      },
+      "dots": {
+        "$type": "color",
+        "$value": "{color.border-mid}",
+        "$description": "pontinhos do fundo"
+      },
+      "device": {
+        "$type": "color",
+        "$value": "{violet-gray.950}",
+        "$description": "corpo do celular da moldura"
+      },
+      "device-edge": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.22)",
+        "$description": "contorno do celular da moldura"
+      },
+      "gradient-via": {
+        "$type": "color",
+        "$value": "{papel.gradient-via.dark}",
+        "$description": "meio do gradiente"
+      },
+      "gradient-to": {
+        "$type": "color",
+        "$value": "{papel.gradient-to.dark}",
+        "$description": "fim do gradiente"
+      },
+      "fg-info": {
+        "$type": "color",
+        "$value": "{blue.300}",
+        "$description": "informação (azul): ícone e barra"
+      },
+      "bg-band": {
+        "$type": "color",
+        "$value": "{papel.bg-band.dark}",
+        "$description": "faixa de destaque com texto por cima"
+      },
+      "bg-brand-mid": {
+        "$type": "color",
+        "$value": "{papel.bg-brand-mid.dark}",
+        "$description": "fundo de etiqueta na cor da marca"
+      },
+      "fg-brand": {
+        "$type": "color",
+        "$value": "{color.bg-brand}",
+        "$description": "cor da marca como texto: título grande e ícone (3:1)"
+      },
+      "brand-secondary-strong": {
+        "$type": "color",
+        "$value": "{papel.brand-secondary-strong.dark}",
+        "$description": "segunda cor num controle (3:1)"
+      },
+      "bg-track": {
+        "$type": "color",
+        "$value": "{papel.bg-track.dark}",
+        "$description": "trilha vazia de um controle (3:1)"
+      },
+      "bg-selected": {
+        "$type": "color",
+        "$value": "{color.fg-brand-strong}",
+        "$description": "controle escolhido, como o chip ligado (3:1)"
+      },
+      "bg-selected-hover": {
+        "$type": "color",
+        "$value": "{color.fg-brand-strong-hover}",
+        "$description": "controle escolhido ao passar o mouse"
+      },
+      "fg-on-selected": {
+        "$type": "color",
+        "$value": "{color.fg-on-brand-strong}",
+        "$description": "texto e sinal sobre o controle escolhido"
+      },
+      "bg-brand-strong": {
+        "$type": "color",
+        "$value": "{color.fg-brand-strong}",
+        "$description": "tom forte da marca como fundo, com fg-on-brand-strong"
+      },
+      "border-brand": {
+        "$type": "color",
+        "$value": "{color.bg-brand}",
+        "$description": "borda na cor da marca"
+      },
+      "border-brand-strong": {
+        "$type": "color",
+        "$value": "{color.fg-brand-strong}",
+        "$description": "borda no tom forte da marca"
+      },
+      "bg-success-soft": {
+        "$type": "color",
+        "$value": "{success.950}",
+        "$description": "sucesso: fundo de área"
+      },
+      "bg-success-mid": {
+        "$type": "color",
+        "$value": "{success.800}",
+        "$description": "sucesso: etiqueta, com texto fg-strong"
+      },
+      "fg-success-strong": {
+        "$type": "color",
+        "$value": "{success.200}",
+        "$description": "sucesso: texto e ícone"
+      },
+      "bg-success": {
+        "$type": "color",
+        "$value": "{success.400}",
+        "$description": "sucesso: fundo cheio, com fg-on-success"
+      },
+      "bg-warning-soft": {
+        "$type": "color",
+        "$value": "{warning.950}",
+        "$description": "aviso: fundo de área"
+      },
+      "bg-warning-mid": {
+        "$type": "color",
+        "$value": "{warning.800}",
+        "$description": "aviso: etiqueta, com texto fg-strong"
+      },
+      "fg-warning-strong": {
+        "$type": "color",
+        "$value": "{warning.200}",
+        "$description": "aviso: texto e ícone"
+      },
+      "bg-warning": {
+        "$type": "color",
+        "$value": "{warning.400}",
+        "$description": "aviso: fundo cheio, com fg-on-warning"
+      },
+      "bg-info-soft": {
+        "$type": "color",
+        "$value": "{blue.950}",
+        "$description": "informação: fundo de área"
+      },
+      "bg-info-mid": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "informação: etiqueta, com texto fg-strong"
+      },
+      "fg-info-strong": {
+        "$type": "color",
+        "$value": "{blue.200}",
+        "$description": "informação: texto e ícone"
+      },
+      "bg-info": {
+        "$type": "color",
+        "$value": "{blue.400}",
+        "$description": "informação: fundo cheio, com fg-on-info"
+      },
+      "bg-danger-soft": {
+        "$type": "color",
+        "$value": "{danger.950}",
+        "$description": "erro: fundo de área"
+      },
+      "bg-danger-mid": {
+        "$type": "color",
+        "$value": "{danger.800}",
+        "$description": "erro: etiqueta, com texto fg-strong"
+      },
+      "fg-danger-strong": {
+        "$type": "color",
+        "$value": "{danger.200}",
+        "$description": "erro: texto e ícone"
+      },
+      "fg-on-success": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre o fundo cheio de sucesso"
+      },
+      "fg-on-warning": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre o fundo cheio de aviso"
+      },
+      "fg-on-info": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre o fundo cheio de informação"
+      },
+      "border-success": {
+        "$type": "color",
+        "$value": "{color.fg-success}",
+        "$description": "borda de sucesso"
+      },
+      "border-warning": {
+        "$type": "color",
+        "$value": "{color.fg-warning}",
+        "$description": "borda de aviso"
+      },
+      "border-info": {
+        "$type": "color",
+        "$value": "{color.fg-info}",
+        "$description": "borda de informação"
+      },
+      "border-danger": {
+        "$type": "color",
+        "$value": "{color.fg-danger}",
+        "$description": "borda de erro"
+      },
+      "bg-accent-sky-soft": {
+        "$type": "color",
+        "$value": "{sky.950}",
+        "$description": "destaque azul-céu: fundo de área"
+      },
+      "bg-accent-sky-mid": {
+        "$type": "color",
+        "$value": "{sky.800}",
+        "$description": "destaque azul-céu: etiqueta e círculo"
+      },
+      "fg-accent-sky": {
+        "$type": "color",
+        "$value": "{sky.400}",
+        "$description": "destaque azul-céu: forma e gráfico, nunca texto"
+      },
+      "fg-accent-sky-strong": {
+        "$type": "color",
+        "$value": "{sky.200}",
+        "$description": "destaque azul-céu: texto e ícone"
+      },
+      "bg-accent-sky": {
+        "$type": "color",
+        "$value": "{sky.400}",
+        "$description": "destaque azul-céu: fundo cheio"
+      },
+      "bg-accent-peach-soft": {
+        "$type": "color",
+        "$value": "{peach.950}",
+        "$description": "destaque pêssego: fundo de área"
+      },
+      "bg-accent-peach-mid": {
+        "$type": "color",
+        "$value": "{peach.800}",
+        "$description": "destaque pêssego: etiqueta e círculo"
+      },
+      "fg-accent-peach": {
+        "$type": "color",
+        "$value": "{peach.400}",
+        "$description": "destaque pêssego: forma e gráfico, nunca texto"
+      },
+      "fg-accent-peach-strong": {
+        "$type": "color",
+        "$value": "{peach.200}",
+        "$description": "destaque pêssego: texto e ícone"
+      },
+      "bg-accent-peach": {
+        "$type": "color",
+        "$value": "{peach.400}",
+        "$description": "destaque pêssego: fundo cheio"
+      },
+      "bg-accent-aqua-soft": {
+        "$type": "color",
+        "$value": "{aqua.950}",
+        "$description": "destaque verde-água: fundo de área"
+      },
+      "bg-accent-aqua-mid": {
+        "$type": "color",
+        "$value": "{aqua.800}",
+        "$description": "destaque verde-água: etiqueta e círculo"
+      },
+      "fg-accent-aqua": {
+        "$type": "color",
+        "$value": "{aqua.400}",
+        "$description": "destaque verde-água: forma e gráfico, nunca texto"
+      },
+      "fg-accent-aqua-strong": {
+        "$type": "color",
+        "$value": "{aqua.200}",
+        "$description": "destaque verde-água: texto e ícone"
+      },
+      "bg-accent-aqua": {
+        "$type": "color",
+        "$value": "{aqua.400}",
+        "$description": "destaque verde-água: fundo cheio"
+      },
+      "bg-accent-fuchsia-soft": {
+        "$type": "color",
+        "$value": "{fuchsia.950}",
+        "$description": "destaque fúcsia: fundo de área"
+      },
+      "bg-accent-fuchsia-mid": {
+        "$type": "color",
+        "$value": "{fuchsia.800}",
+        "$description": "destaque fúcsia: etiqueta e círculo"
+      },
+      "fg-accent-fuchsia": {
+        "$type": "color",
+        "$value": "{fuchsia.400}",
+        "$description": "destaque fúcsia: forma e gráfico, nunca texto"
+      },
+      "fg-accent-fuchsia-strong": {
+        "$type": "color",
+        "$value": "{fuchsia.200}",
+        "$description": "destaque fúcsia: texto e ícone"
+      },
+      "bg-accent-fuchsia": {
+        "$type": "color",
+        "$value": "{fuchsia.400}",
+        "$description": "destaque fúcsia: fundo cheio"
+      },
+      "bg-accent-yellow-soft": {
+        "$type": "color",
+        "$value": "{yellow.950}",
+        "$description": "destaque amarelo: fundo de área"
+      },
+      "bg-accent-yellow-mid": {
+        "$type": "color",
+        "$value": "{yellow.800}",
+        "$description": "destaque amarelo: etiqueta e círculo"
+      },
+      "fg-accent-yellow": {
+        "$type": "color",
+        "$value": "{yellow.400}",
+        "$description": "destaque amarelo: forma e gráfico, nunca texto"
+      },
+      "fg-accent-yellow-strong": {
+        "$type": "color",
+        "$value": "{yellow.200}",
+        "$description": "destaque amarelo: texto e ícone"
+      },
+      "bg-accent-yellow": {
+        "$type": "color",
+        "$value": "{yellow.400}",
+        "$description": "destaque amarelo: fundo cheio"
+      },
+      "bg-accent-indigo-soft": {
+        "$type": "color",
+        "$value": "{indigo.950}",
+        "$description": "destaque índigo: fundo de área"
+      },
+      "bg-accent-indigo-mid": {
+        "$type": "color",
+        "$value": "{indigo.800}",
+        "$description": "destaque índigo: etiqueta e círculo"
+      },
+      "fg-accent-indigo": {
+        "$type": "color",
+        "$value": "{indigo.400}",
+        "$description": "destaque índigo: forma e gráfico, nunca texto"
+      },
+      "fg-accent-indigo-strong": {
+        "$type": "color",
+        "$value": "{indigo.200}",
+        "$description": "destaque índigo: texto e ícone"
+      },
+      "bg-accent-indigo": {
+        "$type": "color",
+        "$value": "{indigo.400}",
+        "$description": "destaque índigo: fundo cheio"
+      },
+      "bg-accent-green-soft": {
+        "$type": "color",
+        "$value": "{green.950}",
+        "$description": "destaque verde: fundo de área"
+      },
+      "bg-accent-green-mid": {
+        "$type": "color",
+        "$value": "{green.800}",
+        "$description": "destaque verde: etiqueta e círculo"
+      },
+      "fg-accent-green": {
+        "$type": "color",
+        "$value": "{green.400}",
+        "$description": "destaque verde: forma e gráfico, nunca texto"
+      },
+      "fg-accent-green-strong": {
+        "$type": "color",
+        "$value": "{green.200}",
+        "$description": "destaque verde: texto e ícone"
+      },
+      "bg-accent-green": {
+        "$type": "color",
+        "$value": "{green.400}",
+        "$description": "destaque verde: fundo cheio"
+      },
+      "bg-accent-rose-soft": {
+        "$type": "color",
+        "$value": "{rose.950}",
+        "$description": "destaque rosé: fundo de área"
+      },
+      "bg-accent-rose-mid": {
+        "$type": "color",
+        "$value": "{rose.800}",
+        "$description": "destaque rosé: etiqueta e círculo"
+      },
+      "fg-accent-rose": {
+        "$type": "color",
+        "$value": "{rose.400}",
+        "$description": "destaque rosé: forma e gráfico, nunca texto"
+      },
+      "fg-accent-rose-strong": {
+        "$type": "color",
+        "$value": "{rose.200}",
+        "$description": "destaque rosé: texto e ícone"
+      },
+      "bg-accent-rose": {
+        "$type": "color",
+        "$value": "{rose.400}",
+        "$description": "destaque rosé: fundo cheio"
+      },
+      "bg-accent-lime-soft": {
+        "$type": "color",
+        "$value": "{lime.950}",
+        "$description": "destaque lima: fundo de área"
+      },
+      "bg-accent-lime-mid": {
+        "$type": "color",
+        "$value": "{lime.800}",
+        "$description": "destaque lima: etiqueta e círculo"
+      },
+      "fg-accent-lime": {
+        "$type": "color",
+        "$value": "{lime.400}",
+        "$description": "destaque lima: forma e gráfico, nunca texto"
+      },
+      "fg-accent-lime-strong": {
+        "$type": "color",
+        "$value": "{lime.200}",
+        "$description": "destaque lima: texto e ícone"
+      },
+      "bg-accent-lime": {
+        "$type": "color",
+        "$value": "{lime.400}",
+        "$description": "destaque lima: fundo cheio"
+      },
+      "bg-accent-lilac-soft": {
+        "$type": "color",
+        "$value": "{lilac.950}",
+        "$description": "destaque lilás: fundo de área"
+      },
+      "bg-accent-lilac-mid": {
+        "$type": "color",
+        "$value": "{lilac.800}",
+        "$description": "destaque lilás: etiqueta e círculo"
+      },
+      "fg-accent-lilac": {
+        "$type": "color",
+        "$value": "{lilac.400}",
+        "$description": "destaque lilás: forma e gráfico, nunca texto"
+      },
+      "fg-accent-lilac-strong": {
+        "$type": "color",
+        "$value": "{lilac.200}",
+        "$description": "destaque lilás: texto e ícone"
+      },
+      "bg-accent-lilac": {
+        "$type": "color",
+        "$value": "{lilac.400}",
+        "$description": "destaque lilás: fundo cheio"
+      },
+      "bg-accent-blue-soft": {
+        "$type": "color",
+        "$value": "{blue.950}",
+        "$description": "destaque azul: fundo de área"
+      },
+      "bg-accent-blue-mid": {
+        "$type": "color",
+        "$value": "{blue.800}",
+        "$description": "destaque azul: etiqueta e círculo"
+      },
+      "fg-accent-blue": {
+        "$type": "color",
+        "$value": "{blue.400}",
+        "$description": "destaque azul: forma e gráfico, nunca texto"
+      },
+      "fg-accent-blue-strong": {
+        "$type": "color",
+        "$value": "{blue.200}",
+        "$description": "destaque azul: texto e ícone"
+      },
+      "bg-accent-blue": {
+        "$type": "color",
+        "$value": "{blue.400}",
+        "$description": "destaque azul: fundo cheio"
+      },
+      "bg-accent-coral-soft": {
+        "$type": "color",
+        "$value": "{coral.950}",
+        "$description": "destaque coral: fundo de área"
+      },
+      "bg-accent-coral-mid": {
+        "$type": "color",
+        "$value": "{coral.800}",
+        "$description": "destaque coral: etiqueta e círculo"
+      },
+      "fg-accent-coral": {
+        "$type": "color",
+        "$value": "{coral.400}",
+        "$description": "destaque coral: forma e gráfico, nunca texto"
+      },
+      "fg-accent-coral-strong": {
+        "$type": "color",
+        "$value": "{coral.200}",
+        "$description": "destaque coral: texto e ícone"
+      },
+      "bg-accent-coral": {
+        "$type": "color",
+        "$value": "{coral.400}",
+        "$description": "destaque coral: fundo cheio"
+      },
+      "bg-accent-teal-soft": {
+        "$type": "color",
+        "$value": "{teal.950}",
+        "$description": "destaque verde-azulado: fundo de área"
+      },
+      "bg-accent-teal-mid": {
+        "$type": "color",
+        "$value": "{teal.800}",
+        "$description": "destaque verde-azulado: etiqueta e círculo"
+      },
+      "fg-accent-teal": {
+        "$type": "color",
+        "$value": "{teal.400}",
+        "$description": "destaque verde-azulado: forma e gráfico, nunca texto"
+      },
+      "fg-accent-teal-strong": {
+        "$type": "color",
+        "$value": "{teal.200}",
+        "$description": "destaque verde-azulado: texto e ícone"
+      },
+      "bg-accent-teal": {
+        "$type": "color",
+        "$value": "{teal.400}",
+        "$description": "destaque verde-azulado: fundo cheio"
+      },
+      "bg-accent-magenta-soft": {
+        "$type": "color",
+        "$value": "{magenta.950}",
+        "$description": "destaque magenta: fundo de área"
+      },
+      "bg-accent-magenta-mid": {
+        "$type": "color",
+        "$value": "{magenta.800}",
+        "$description": "destaque magenta: etiqueta e círculo"
+      },
+      "fg-accent-magenta": {
+        "$type": "color",
+        "$value": "{magenta.400}",
+        "$description": "destaque magenta: forma e gráfico, nunca texto"
+      },
+      "fg-accent-magenta-strong": {
+        "$type": "color",
+        "$value": "{magenta.200}",
+        "$description": "destaque magenta: texto e ícone"
+      },
+      "bg-accent-magenta": {
+        "$type": "color",
+        "$value": "{magenta.400}",
+        "$description": "destaque magenta: fundo cheio"
+      },
+      "bg-accent-amber-soft": {
+        "$type": "color",
+        "$value": "{amber.950}",
+        "$description": "destaque âmbar: fundo de área"
+      },
+      "bg-accent-amber-mid": {
+        "$type": "color",
+        "$value": "{amber.800}",
+        "$description": "destaque âmbar: etiqueta e círculo"
+      },
+      "fg-accent-amber": {
+        "$type": "color",
+        "$value": "{amber.400}",
+        "$description": "destaque âmbar: forma e gráfico, nunca texto"
+      },
+      "fg-accent-amber-strong": {
+        "$type": "color",
+        "$value": "{amber.200}",
+        "$description": "destaque âmbar: texto e ícone"
+      },
+      "bg-accent-amber": {
+        "$type": "color",
+        "$value": "{amber.400}",
+        "$description": "destaque âmbar: fundo cheio"
+      },
+      "bg-accent-violet-soft": {
+        "$type": "color",
+        "$value": "{violet.950}",
+        "$description": "destaque violeta: fundo de área"
+      },
+      "bg-accent-violet-mid": {
+        "$type": "color",
+        "$value": "{violet.800}",
+        "$description": "destaque violeta: etiqueta e círculo"
+      },
+      "fg-accent-violet": {
+        "$type": "color",
+        "$value": "{violet.400}",
+        "$description": "destaque violeta: forma e gráfico, nunca texto"
+      },
+      "fg-accent-violet-strong": {
+        "$type": "color",
+        "$value": "{violet.200}",
+        "$description": "destaque violeta: texto e ícone"
+      },
+      "bg-accent-violet": {
+        "$type": "color",
+        "$value": "{violet.400}",
+        "$description": "destaque violeta: fundo cheio"
+      },
+      "bg-accent-red-soft": {
+        "$type": "color",
+        "$value": "{red.950}",
+        "$description": "destaque vermelho: fundo de área"
+      },
+      "bg-accent-red-mid": {
+        "$type": "color",
+        "$value": "{red.800}",
+        "$description": "destaque vermelho: etiqueta e círculo"
+      },
+      "fg-accent-red": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "destaque vermelho: forma e gráfico, nunca texto"
+      },
+      "fg-accent-red-strong": {
+        "$type": "color",
+        "$value": "{red.200}",
+        "$description": "destaque vermelho: texto e ícone"
+      },
+      "bg-accent-red": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "destaque vermelho: fundo cheio"
+      },
+      "bg-accent-pink-soft": {
+        "$type": "color",
+        "$value": "{pink.950}",
+        "$description": "destaque rosa: fundo de área"
+      },
+      "bg-accent-pink-mid": {
+        "$type": "color",
+        "$value": "{pink.800}",
+        "$description": "destaque rosa: etiqueta e círculo"
+      },
+      "fg-accent-pink": {
+        "$type": "color",
+        "$value": "{pink.400}",
+        "$description": "destaque rosa: forma e gráfico, nunca texto"
+      },
+      "fg-accent-pink-strong": {
+        "$type": "color",
+        "$value": "{pink.200}",
+        "$description": "destaque rosa: texto e ícone"
+      },
+      "bg-accent-pink": {
+        "$type": "color",
+        "$value": "{pink.400}",
+        "$description": "destaque rosa: fundo cheio"
+      },
+      "bg-accent-gold-soft": {
+        "$type": "color",
+        "$value": "{gold.950}",
+        "$description": "destaque dourado: fundo de área"
+      },
+      "bg-accent-gold-mid": {
+        "$type": "color",
+        "$value": "{gold.800}",
+        "$description": "destaque dourado: etiqueta e círculo"
+      },
+      "fg-accent-gold": {
+        "$type": "color",
+        "$value": "{gold.400}",
+        "$description": "destaque dourado: forma e gráfico, nunca texto"
+      },
+      "fg-accent-gold-strong": {
+        "$type": "color",
+        "$value": "{gold.200}",
+        "$description": "destaque dourado: texto e ícone"
+      },
+      "bg-accent-gold": {
+        "$type": "color",
+        "$value": "{gold.400}",
+        "$description": "destaque dourado: fundo cheio"
+      },
+      "bg-accent-gray-soft": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "destaque cinza: fundo de área"
+      },
+      "bg-accent-gray-mid": {
+        "$type": "color",
+        "$value": "{neutral.800}",
+        "$description": "destaque cinza: etiqueta e círculo"
+      },
+      "fg-accent-gray": {
+        "$type": "color",
+        "$value": "{neutral.400}",
+        "$description": "destaque cinza: forma e gráfico, nunca texto"
+      },
+      "fg-accent-gray-strong": {
+        "$type": "color",
+        "$value": "{neutral.200}",
+        "$description": "destaque cinza: texto e ícone"
+      },
+      "bg-accent-gray": {
+        "$type": "color",
+        "$value": "{neutral.400}",
+        "$description": "destaque cinza: fundo cheio"
+      },
+      "fg-on-accent": {
+        "$type": "color",
+        "$value": "{neutral.950}",
+        "$description": "texto sobre o fundo cheio de destaque"
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "{color.fg-accent-sky}",
+        "$description": "gráfico, série 1 (azul-céu)"
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "{color.fg-accent-peach}",
+        "$description": "gráfico, série 2 (pêssego)"
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "{color.fg-accent-aqua}",
+        "$description": "gráfico, série 3 (verde-água)"
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "{color.fg-accent-fuchsia}",
+        "$description": "gráfico, série 4 (fúcsia)"
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "{color.fg-accent-yellow}",
+        "$description": "gráfico, série 5 (amarelo)"
+      },
+      "chart-6": {
+        "$type": "color",
+        "$value": "{color.fg-accent-indigo}",
+        "$description": "gráfico, série 6 (índigo)"
+      },
+      "chart-7": {
+        "$type": "color",
+        "$value": "{color.fg-accent-green}",
+        "$description": "gráfico, série 7 (verde)"
+      },
+      "chart-8": {
+        "$type": "color",
+        "$value": "{color.fg-accent-rose}",
+        "$description": "gráfico, série 8 (rosé)"
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "primitivas",
+      "name": "Primitivas",
+      "group": "Primitivas",
+      "selectedTokenSets": {
+        "primitivas": "enabled"
+      }
+    },
+    {
+      "id": "marca-portfolio",
+      "name": "portfolio",
+      "group": "Marca",
+      "selectedTokenSets": {
+        "primitivas": "source",
+        "marca/portfolio": "enabled"
+      }
+    },
+    {
+      "id": "marca-viagens",
+      "name": "viagens",
+      "group": "Marca",
+      "selectedTokenSets": {
+        "primitivas": "source",
+        "marca/viagens": "enabled"
+      }
+    },
+    {
+      "id": "marca-pet",
+      "name": "pet",
+      "group": "Marca",
+      "selectedTokenSets": {
+        "primitivas": "source",
+        "marca/pet": "enabled"
+      }
+    },
+    {
+      "id": "marca-financas",
+      "name": "financas",
+      "group": "Marca",
+      "selectedTokenSets": {
+        "primitivas": "source",
+        "marca/financas": "enabled"
+      }
+    },
+    {
+      "id": "semanticas-light",
+      "name": "light",
+      "group": "Semânticas",
+      "selectedTokenSets": {
+        "primitivas": "source",
+        "marca/portfolio": "source",
+        "semanticas/light": "enabled"
+      }
+    },
+    {
+      "id": "semanticas-dark",
+      "name": "dark",
+      "group": "Semânticas",
+      "selectedTokenSets": {
+        "primitivas": "source",
+        "marca/portfolio": "source",
+        "semanticas/dark": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "primitivas",
+      "marca/portfolio",
+      "marca/viagens",
+      "marca/pet",
+      "marca/financas",
+      "semanticas/light",
+      "semanticas/dark"
+    ]
+  }
+}

@@ -1,0 +1,629 @@
+/*
+ * CAMADA SEMÂNTICA: os papéis das cores (bg-page, fg-strong, bg-brand…), o mesmo
+ * mapa para todas as marcas. O TEMA (data-theme) escolhe as paletas; o MODO (data-mode)
+ * escolhe o tom da régua que cada papel usa.
+ * ARQUIVO GERADO por `pnpm --filter hyperion-ds tokens:build` a partir de
+ * src/tokens/. Não edite à mão: a mudança se perde na próxima geração.
+ */
+
+/* Paletas padrão dos 6 papéis (as do tema portfolio). Um tema que não
+   preenche um papel herda daqui. :where() deixa o peso zero, para qualquer
+   tema passar por cima. */
+:where(:root) {
+  --ds-neutral-50: var(--ds-violet-gray-50);
+  --ds-neutral-100: var(--ds-violet-gray-100);
+  --ds-neutral-200: var(--ds-violet-gray-200);
+  --ds-neutral-300: var(--ds-violet-gray-300);
+  --ds-neutral-400: var(--ds-violet-gray-400);
+  --ds-neutral-500: var(--ds-violet-gray-500);
+  --ds-neutral-600: var(--ds-violet-gray-600);
+  --ds-neutral-700: var(--ds-violet-gray-700);
+  --ds-neutral-800: var(--ds-violet-gray-800);
+  --ds-neutral-900: var(--ds-violet-gray-900);
+  --ds-neutral-950: var(--ds-violet-gray-950);
+  --ds-accent-50: var(--ds-violet-50);
+  --ds-accent-100: var(--ds-violet-100);
+  --ds-accent-200: var(--ds-violet-200);
+  --ds-accent-300: var(--ds-violet-300);
+  --ds-accent-400: var(--ds-violet-400);
+  --ds-accent-500: var(--ds-violet-500);
+  --ds-accent-600: var(--ds-violet-600);
+  --ds-accent-700: var(--ds-violet-700);
+  --ds-accent-800: var(--ds-violet-800);
+  --ds-accent-900: var(--ds-violet-900);
+  --ds-accent-950: var(--ds-violet-950);
+  --ds-accent2-50: var(--ds-blue-50);
+  --ds-accent2-100: var(--ds-blue-100);
+  --ds-accent2-200: var(--ds-blue-200);
+  --ds-accent2-300: var(--ds-blue-300);
+  --ds-accent2-400: var(--ds-blue-400);
+  --ds-accent2-500: var(--ds-blue-500);
+  --ds-accent2-600: var(--ds-blue-600);
+  --ds-accent2-700: var(--ds-blue-700);
+  --ds-accent2-800: var(--ds-blue-800);
+  --ds-accent2-900: var(--ds-blue-900);
+  --ds-accent2-950: var(--ds-blue-950);
+  --ds-success-50: var(--ds-green-50);
+  --ds-success-100: var(--ds-green-100);
+  --ds-success-200: var(--ds-green-200);
+  --ds-success-300: var(--ds-green-300);
+  --ds-success-400: var(--ds-green-400);
+  --ds-success-500: var(--ds-green-500);
+  --ds-success-600: var(--ds-green-600);
+  --ds-success-700: var(--ds-green-700);
+  --ds-success-800: var(--ds-green-800);
+  --ds-success-900: var(--ds-green-900);
+  --ds-success-950: var(--ds-green-950);
+  --ds-warning-50: var(--ds-amber-50);
+  --ds-warning-100: var(--ds-amber-100);
+  --ds-warning-200: var(--ds-amber-200);
+  --ds-warning-300: var(--ds-amber-300);
+  --ds-warning-400: var(--ds-amber-400);
+  --ds-warning-500: var(--ds-amber-500);
+  --ds-warning-600: var(--ds-amber-600);
+  --ds-warning-700: var(--ds-amber-700);
+  --ds-warning-800: var(--ds-amber-800);
+  --ds-warning-900: var(--ds-amber-900);
+  --ds-warning-950: var(--ds-amber-950);
+  --ds-danger-50: var(--ds-red-50);
+  --ds-danger-100: var(--ds-red-100);
+  --ds-danger-200: var(--ds-red-200);
+  --ds-danger-300: var(--ds-red-300);
+  --ds-danger-400: var(--ds-red-400);
+  --ds-danger-500: var(--ds-red-500);
+  --ds-danger-600: var(--ds-red-600);
+  --ds-danger-700: var(--ds-red-700);
+  --ds-danger-800: var(--ds-red-800);
+  --ds-danger-900: var(--ds-red-900);
+  --ds-danger-950: var(--ds-red-950);
+}
+
+/* ---------- MODO CLARO ---------- */
+:root,
+[data-theme] {
+  color-scheme: light;
+
+  --ds-color-bg-page: var(--ds-neutral-50); /* fundo da página */
+  --ds-color-bg-soft: var(--ds-neutral-100); /* fundo suave, de seção */
+  --ds-color-bg-surface: var(--ds-neutral-0); /* cartões e campos */
+  --ds-color-bg-surface-soft: var(--ds-neutral-100); /* superfície suave, item em foco */
+  --ds-color-fg-strong: var(--ds-neutral-900); /* texto principal */
+  --ds-color-fg-mid: var(--ds-neutral-700); /* texto secundário */
+  --ds-color-fg-soft: var(--ds-neutral-600); /* legendas e dicas */
+  --ds-color-border-soft: color-mix(
+    in oklch,
+    var(--ds-neutral-900) 12%,
+    transparent
+  ); /* divisórias */
+  --ds-color-border-mid: color-mix(
+    in oklch,
+    var(--ds-neutral-900) 28%,
+    transparent
+  ); /* contornos visíveis */
+  --ds-color-fg-brand-strong: var(--ds-accent-700); /* cor da marca no tom forte: links e texto */
+  --ds-color-fg-brand-strong-hover: var(--ds-accent-800); /* tom forte da marca ao passar o mouse */
+  --ds-color-fg-on-brand-strong: var(--ds-neutral-50); /* texto sobre o tom forte da marca */
+  --ds-color-bg-brand-soft: color-mix(
+    in oklch,
+    var(--ds-accent-700) 10%,
+    transparent
+  ); /* fundo suave da marca */
+  --ds-color-bg-brand: var(--ds-color-fg-brand-strong); /* cor da marca (botão principal) */
+  --ds-color-bg-brand-hover: var(
+    --ds-color-fg-brand-strong-hover
+  ); /* cor da marca ao passar o mouse */
+  --ds-color-fg-on-brand: var(--ds-color-fg-on-brand-strong); /* texto sobre a cor da marca */
+  --ds-color-bg-brand-tertiary: var(
+    --ds-color-bg-brand-soft
+  ); /* terceira cor: realce de selos e marcações */
+  --ds-color-brand-secondary: var(--ds-accent2-600); /* segunda cor, para formas (nunca texto) */
+  --ds-color-bg-glow: var(--ds-accent-300); /* brilho decorativo (nunca texto) */
+  --ds-color-border-focus: var(--ds-accent-700); /* contorno de foco */
+  --ds-color-fg-success: var(--ds-success-600); /* sucesso: ícone e barra */
+  --ds-color-fg-warning: var(--ds-warning-600); /* aviso: ícone e barra */
+  --ds-color-fg-danger: var(--ds-danger-600); /* erro: ícone e barra */
+  --ds-color-bg-danger: var(
+    --ds-danger-700
+  ); /* erro: fundo cheio (botão de perigo), com fg-on-danger */
+  --ds-color-bg-danger-hover: var(--ds-danger-800); /* botão de perigo ao passar o mouse */
+  --ds-color-fg-on-danger: var(--ds-neutral-0); /* texto sobre o fundo cheio de erro */
+  --ds-color-border-strong: var(--ds-color-fg-soft); /* contorno de campo */
+  --ds-color-bg-skeleton: var(--ds-color-border-mid); /* bloco do esqueleto de carregamento */
+  --ds-color-dots: var(--ds-color-border-mid); /* pontinhos do fundo */
+  --ds-color-device: var(--ds-violet-gray-950); /* corpo do celular da moldura */
+  --ds-color-device-edge: color-mix(
+    in oklch,
+    var(--ds-neutral-0) 22%,
+    transparent
+  ); /* contorno do celular da moldura */
+  --ds-color-gradient-via: var(--ds-color-fg-brand-strong); /* meio do gradiente */
+  --ds-color-gradient-to: var(--ds-color-fg-brand-strong); /* fim do gradiente */
+  --ds-color-fg-info: var(--ds-blue-600); /* informação (azul): ícone e barra */
+  --ds-color-bg-band: var(--ds-color-bg-soft); /* faixa de destaque com texto por cima */
+  --ds-color-bg-brand-mid: var(--ds-color-bg-brand-soft); /* fundo de etiqueta na cor da marca */
+  --ds-color-fg-brand: var(
+    --ds-color-bg-brand
+  ); /* cor da marca como texto: título grande e ícone (3:1) */
+  --ds-color-brand-secondary-strong: var(
+    --ds-color-brand-secondary
+  ); /* segunda cor num controle (3:1) */
+  --ds-color-bg-track: var(--ds-neutral-500); /* trilha vazia de um controle (3:1) */
+  --ds-color-bg-selected: var(
+    --ds-color-bg-brand
+  ); /* controle escolhido, como o chip ligado (3:1) */
+  --ds-color-bg-selected-hover: var(
+    --ds-color-bg-brand-hover
+  ); /* controle escolhido ao passar o mouse */
+  --ds-color-fg-on-selected: var(
+    --ds-color-fg-on-brand
+  ); /* texto e sinal sobre o controle escolhido */
+  --ds-color-bg-brand-strong: var(
+    --ds-color-fg-brand-strong
+  ); /* tom forte da marca como fundo, com fg-on-brand-strong */
+  --ds-color-border-brand: var(--ds-color-bg-brand); /* borda na cor da marca */
+  --ds-color-border-brand-strong: var(--ds-color-fg-brand-strong); /* borda no tom forte da marca */
+  --ds-color-bg-success-soft: var(--ds-success-50); /* sucesso: fundo de área */
+  --ds-color-bg-success-mid: var(--ds-success-200); /* sucesso: etiqueta, com texto fg-strong */
+  --ds-color-fg-success-strong: var(--ds-success-800); /* sucesso: texto e ícone */
+  --ds-color-bg-success: var(--ds-success-700); /* sucesso: fundo cheio, com fg-on-success */
+  --ds-color-bg-warning-soft: var(--ds-warning-50); /* aviso: fundo de área */
+  --ds-color-bg-warning-mid: var(--ds-warning-200); /* aviso: etiqueta, com texto fg-strong */
+  --ds-color-fg-warning-strong: var(--ds-warning-800); /* aviso: texto e ícone */
+  --ds-color-bg-warning: var(--ds-warning-700); /* aviso: fundo cheio, com fg-on-warning */
+  --ds-color-bg-info-soft: var(--ds-blue-50); /* informação: fundo de área */
+  --ds-color-bg-info-mid: var(--ds-blue-200); /* informação: etiqueta, com texto fg-strong */
+  --ds-color-fg-info-strong: var(--ds-blue-800); /* informação: texto e ícone */
+  --ds-color-bg-info: var(--ds-blue-700); /* informação: fundo cheio, com fg-on-info */
+  --ds-color-bg-danger-soft: var(--ds-danger-50); /* erro: fundo de área */
+  --ds-color-bg-danger-mid: var(--ds-danger-200); /* erro: etiqueta, com texto fg-strong */
+  --ds-color-fg-danger-strong: var(--ds-danger-800); /* erro: texto e ícone */
+  --ds-color-fg-on-success: var(--ds-neutral-0); /* texto sobre o fundo cheio de sucesso */
+  --ds-color-fg-on-warning: var(--ds-neutral-0); /* texto sobre o fundo cheio de aviso */
+  --ds-color-fg-on-info: var(--ds-neutral-0); /* texto sobre o fundo cheio de informação */
+  --ds-color-border-success: var(--ds-color-fg-success); /* borda de sucesso */
+  --ds-color-border-warning: var(--ds-color-fg-warning); /* borda de aviso */
+  --ds-color-border-info: var(--ds-color-fg-info); /* borda de informação */
+  --ds-color-border-danger: var(--ds-color-fg-danger); /* borda de erro */
+  --ds-color-bg-accent-sky-soft: var(--ds-sky-50); /* destaque azul-céu: fundo de área */
+  --ds-color-bg-accent-sky-mid: var(--ds-sky-200); /* destaque azul-céu: etiqueta e círculo */
+  --ds-color-fg-accent-sky: var(--ds-sky-500); /* destaque azul-céu: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-sky-strong: var(--ds-sky-800); /* destaque azul-céu: texto e ícone */
+  --ds-color-bg-accent-sky: var(--ds-sky-700); /* destaque azul-céu: fundo cheio */
+  --ds-color-bg-accent-peach-soft: var(--ds-peach-50); /* destaque pêssego: fundo de área */
+  --ds-color-bg-accent-peach-mid: var(--ds-peach-200); /* destaque pêssego: etiqueta e círculo */
+  --ds-color-fg-accent-peach: var(
+    --ds-peach-500
+  ); /* destaque pêssego: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-peach-strong: var(--ds-peach-800); /* destaque pêssego: texto e ícone */
+  --ds-color-bg-accent-peach: var(--ds-peach-700); /* destaque pêssego: fundo cheio */
+  --ds-color-bg-accent-aqua-soft: var(--ds-aqua-50); /* destaque verde-água: fundo de área */
+  --ds-color-bg-accent-aqua-mid: var(--ds-aqua-200); /* destaque verde-água: etiqueta e círculo */
+  --ds-color-fg-accent-aqua: var(
+    --ds-aqua-500
+  ); /* destaque verde-água: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-aqua-strong: var(--ds-aqua-800); /* destaque verde-água: texto e ícone */
+  --ds-color-bg-accent-aqua: var(--ds-aqua-700); /* destaque verde-água: fundo cheio */
+  --ds-color-bg-accent-fuchsia-soft: var(--ds-fuchsia-50); /* destaque fúcsia: fundo de área */
+  --ds-color-bg-accent-fuchsia-mid: var(--ds-fuchsia-200); /* destaque fúcsia: etiqueta e círculo */
+  --ds-color-fg-accent-fuchsia: var(
+    --ds-fuchsia-500
+  ); /* destaque fúcsia: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-fuchsia-strong: var(--ds-fuchsia-800); /* destaque fúcsia: texto e ícone */
+  --ds-color-bg-accent-fuchsia: var(--ds-fuchsia-700); /* destaque fúcsia: fundo cheio */
+  --ds-color-bg-accent-yellow-soft: var(--ds-yellow-50); /* destaque amarelo: fundo de área */
+  --ds-color-bg-accent-yellow-mid: var(--ds-yellow-200); /* destaque amarelo: etiqueta e círculo */
+  --ds-color-fg-accent-yellow: var(
+    --ds-yellow-500
+  ); /* destaque amarelo: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-yellow-strong: var(--ds-yellow-800); /* destaque amarelo: texto e ícone */
+  --ds-color-bg-accent-yellow: var(--ds-yellow-700); /* destaque amarelo: fundo cheio */
+  --ds-color-bg-accent-indigo-soft: var(--ds-indigo-50); /* destaque índigo: fundo de área */
+  --ds-color-bg-accent-indigo-mid: var(--ds-indigo-200); /* destaque índigo: etiqueta e círculo */
+  --ds-color-fg-accent-indigo: var(
+    --ds-indigo-500
+  ); /* destaque índigo: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-indigo-strong: var(--ds-indigo-800); /* destaque índigo: texto e ícone */
+  --ds-color-bg-accent-indigo: var(--ds-indigo-700); /* destaque índigo: fundo cheio */
+  --ds-color-bg-accent-green-soft: var(--ds-green-50); /* destaque verde: fundo de área */
+  --ds-color-bg-accent-green-mid: var(--ds-green-200); /* destaque verde: etiqueta e círculo */
+  --ds-color-fg-accent-green: var(
+    --ds-green-500
+  ); /* destaque verde: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-green-strong: var(--ds-green-800); /* destaque verde: texto e ícone */
+  --ds-color-bg-accent-green: var(--ds-green-700); /* destaque verde: fundo cheio */
+  --ds-color-bg-accent-rose-soft: var(--ds-rose-50); /* destaque rosé: fundo de área */
+  --ds-color-bg-accent-rose-mid: var(--ds-rose-200); /* destaque rosé: etiqueta e círculo */
+  --ds-color-fg-accent-rose: var(--ds-rose-500); /* destaque rosé: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-rose-strong: var(--ds-rose-800); /* destaque rosé: texto e ícone */
+  --ds-color-bg-accent-rose: var(--ds-rose-700); /* destaque rosé: fundo cheio */
+  --ds-color-bg-accent-lime-soft: var(--ds-lime-50); /* destaque lima: fundo de área */
+  --ds-color-bg-accent-lime-mid: var(--ds-lime-200); /* destaque lima: etiqueta e círculo */
+  --ds-color-fg-accent-lime: var(--ds-lime-500); /* destaque lima: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-lime-strong: var(--ds-lime-800); /* destaque lima: texto e ícone */
+  --ds-color-bg-accent-lime: var(--ds-lime-700); /* destaque lima: fundo cheio */
+  --ds-color-bg-accent-lilac-soft: var(--ds-lilac-50); /* destaque lilás: fundo de área */
+  --ds-color-bg-accent-lilac-mid: var(--ds-lilac-200); /* destaque lilás: etiqueta e círculo */
+  --ds-color-fg-accent-lilac: var(
+    --ds-lilac-500
+  ); /* destaque lilás: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-lilac-strong: var(--ds-lilac-800); /* destaque lilás: texto e ícone */
+  --ds-color-bg-accent-lilac: var(--ds-lilac-700); /* destaque lilás: fundo cheio */
+  --ds-color-bg-accent-blue-soft: var(--ds-blue-50); /* destaque azul: fundo de área */
+  --ds-color-bg-accent-blue-mid: var(--ds-blue-200); /* destaque azul: etiqueta e círculo */
+  --ds-color-fg-accent-blue: var(--ds-blue-500); /* destaque azul: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-blue-strong: var(--ds-blue-800); /* destaque azul: texto e ícone */
+  --ds-color-bg-accent-blue: var(--ds-blue-700); /* destaque azul: fundo cheio */
+  --ds-color-bg-accent-coral-soft: var(--ds-coral-50); /* destaque coral: fundo de área */
+  --ds-color-bg-accent-coral-mid: var(--ds-coral-200); /* destaque coral: etiqueta e círculo */
+  --ds-color-fg-accent-coral: var(
+    --ds-coral-500
+  ); /* destaque coral: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-coral-strong: var(--ds-coral-800); /* destaque coral: texto e ícone */
+  --ds-color-bg-accent-coral: var(--ds-coral-700); /* destaque coral: fundo cheio */
+  --ds-color-bg-accent-teal-soft: var(--ds-teal-50); /* destaque verde-azulado: fundo de área */
+  --ds-color-bg-accent-teal-mid: var(
+    --ds-teal-200
+  ); /* destaque verde-azulado: etiqueta e círculo */
+  --ds-color-fg-accent-teal: var(
+    --ds-teal-500
+  ); /* destaque verde-azulado: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-teal-strong: var(--ds-teal-800); /* destaque verde-azulado: texto e ícone */
+  --ds-color-bg-accent-teal: var(--ds-teal-700); /* destaque verde-azulado: fundo cheio */
+  --ds-color-bg-accent-magenta-soft: var(--ds-magenta-50); /* destaque magenta: fundo de área */
+  --ds-color-bg-accent-magenta-mid: var(
+    --ds-magenta-200
+  ); /* destaque magenta: etiqueta e círculo */
+  --ds-color-fg-accent-magenta: var(
+    --ds-magenta-500
+  ); /* destaque magenta: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-magenta-strong: var(--ds-magenta-800); /* destaque magenta: texto e ícone */
+  --ds-color-bg-accent-magenta: var(--ds-magenta-700); /* destaque magenta: fundo cheio */
+  --ds-color-bg-accent-amber-soft: var(--ds-amber-50); /* destaque âmbar: fundo de área */
+  --ds-color-bg-accent-amber-mid: var(--ds-amber-200); /* destaque âmbar: etiqueta e círculo */
+  --ds-color-fg-accent-amber: var(
+    --ds-amber-500
+  ); /* destaque âmbar: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-amber-strong: var(--ds-amber-800); /* destaque âmbar: texto e ícone */
+  --ds-color-bg-accent-amber: var(--ds-amber-700); /* destaque âmbar: fundo cheio */
+  --ds-color-bg-accent-violet-soft: var(--ds-violet-50); /* destaque violeta: fundo de área */
+  --ds-color-bg-accent-violet-mid: var(--ds-violet-200); /* destaque violeta: etiqueta e círculo */
+  --ds-color-fg-accent-violet: var(
+    --ds-violet-500
+  ); /* destaque violeta: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-violet-strong: var(--ds-violet-800); /* destaque violeta: texto e ícone */
+  --ds-color-bg-accent-violet: var(--ds-violet-700); /* destaque violeta: fundo cheio */
+  --ds-color-bg-accent-red-soft: var(--ds-red-50); /* destaque vermelho: fundo de área */
+  --ds-color-bg-accent-red-mid: var(--ds-red-200); /* destaque vermelho: etiqueta e círculo */
+  --ds-color-fg-accent-red: var(--ds-red-500); /* destaque vermelho: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-red-strong: var(--ds-red-800); /* destaque vermelho: texto e ícone */
+  --ds-color-bg-accent-red: var(--ds-red-700); /* destaque vermelho: fundo cheio */
+  --ds-color-bg-accent-pink-soft: var(--ds-pink-50); /* destaque rosa: fundo de área */
+  --ds-color-bg-accent-pink-mid: var(--ds-pink-200); /* destaque rosa: etiqueta e círculo */
+  --ds-color-fg-accent-pink: var(--ds-pink-500); /* destaque rosa: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-pink-strong: var(--ds-pink-800); /* destaque rosa: texto e ícone */
+  --ds-color-bg-accent-pink: var(--ds-pink-700); /* destaque rosa: fundo cheio */
+  --ds-color-bg-accent-gold-soft: var(--ds-gold-50); /* destaque dourado: fundo de área */
+  --ds-color-bg-accent-gold-mid: var(--ds-gold-200); /* destaque dourado: etiqueta e círculo */
+  --ds-color-fg-accent-gold: var(
+    --ds-gold-500
+  ); /* destaque dourado: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-gold-strong: var(--ds-gold-800); /* destaque dourado: texto e ícone */
+  --ds-color-bg-accent-gold: var(--ds-gold-700); /* destaque dourado: fundo cheio */
+  --ds-color-bg-accent-gray-soft: var(--ds-neutral-100); /* destaque cinza: fundo de área */
+  --ds-color-bg-accent-gray-mid: var(--ds-neutral-200); /* destaque cinza: etiqueta e círculo */
+  --ds-color-fg-accent-gray: var(
+    --ds-neutral-500
+  ); /* destaque cinza: forma e gráfico, nunca texto */
+  --ds-color-fg-accent-gray-strong: var(--ds-neutral-800); /* destaque cinza: texto e ícone */
+  --ds-color-bg-accent-gray: var(--ds-neutral-700); /* destaque cinza: fundo cheio */
+  --ds-color-fg-on-accent: var(--ds-neutral-0); /* texto sobre o fundo cheio de destaque */
+  --ds-color-chart-1: var(--ds-color-fg-accent-sky); /* gráfico, série 1 (azul-céu) */
+  --ds-color-chart-2: var(--ds-color-fg-accent-peach); /* gráfico, série 2 (pêssego) */
+  --ds-color-chart-3: var(--ds-color-fg-accent-aqua); /* gráfico, série 3 (verde-água) */
+  --ds-color-chart-4: var(--ds-color-fg-accent-fuchsia); /* gráfico, série 4 (fúcsia) */
+  --ds-color-chart-5: var(--ds-color-fg-accent-yellow); /* gráfico, série 5 (amarelo) */
+  --ds-color-chart-6: var(--ds-color-fg-accent-indigo); /* gráfico, série 6 (índigo) */
+  --ds-color-chart-7: var(--ds-color-fg-accent-green); /* gráfico, série 7 (verde) */
+  --ds-color-chart-8: var(--ds-color-fg-accent-rose); /* gráfico, série 8 (rosé) */
+}
+
+/* ---------- NOMES DE ANTES DA 0.8.0 ----------
+   Apelidos dos nomes de hoje, até a 1.0. O border-strong não está aqui: ele
+   mudou de sentido (era a borda do meio, hoje border-mid). */
+:root,
+[data-theme] {
+  --ds-color-bg: var(--ds-color-bg-page);
+  --ds-color-bg-subtle: var(--ds-color-bg-soft);
+  --ds-color-surface: var(--ds-color-bg-surface);
+  --ds-color-surface-raised: var(--ds-color-bg-surface-soft);
+  --ds-color-band: var(--ds-color-bg-band);
+  --ds-color-fg: var(--ds-color-fg-strong);
+  --ds-color-fg-muted: var(--ds-color-fg-mid);
+  --ds-color-fg-subtle: var(--ds-color-fg-soft);
+  --ds-color-border: var(--ds-color-border-soft);
+  --ds-color-border-control: var(--ds-color-border-strong);
+  --ds-color-accent: var(--ds-color-fg-brand-strong);
+  --ds-color-accent-hover: var(--ds-color-fg-brand-strong-hover);
+  --ds-color-accent-fg: var(--ds-color-fg-on-brand-strong);
+  --ds-color-accent-subtle: var(--ds-color-bg-brand-soft);
+  --ds-color-brand: var(--ds-color-bg-brand);
+  --ds-color-brand-hover: var(--ds-color-bg-brand-hover);
+  --ds-color-brand-fg: var(--ds-color-fg-on-brand);
+  --ds-color-brand-subtle: var(--ds-color-bg-brand-mid);
+  --ds-color-brand-strong: var(--ds-color-fg-brand);
+  --ds-color-highlight: var(--ds-color-bg-brand-tertiary);
+  --ds-color-accent-2: var(--ds-color-brand-secondary);
+  --ds-color-accent-2-strong: var(--ds-color-brand-secondary-strong);
+  --ds-color-selected: var(--ds-color-bg-selected);
+  --ds-color-selected-hover: var(--ds-color-bg-selected-hover);
+  --ds-color-selected-fg: var(--ds-color-fg-on-selected);
+  --ds-color-success: var(--ds-color-fg-success);
+  --ds-color-success-bg: var(--ds-color-bg-success-soft);
+  --ds-color-success-subtle: var(--ds-color-bg-success-mid);
+  --ds-color-success-strong: var(--ds-color-fg-success-strong);
+  --ds-color-success-solid: var(--ds-color-bg-success);
+  --ds-color-warning: var(--ds-color-fg-warning);
+  --ds-color-warning-bg: var(--ds-color-bg-warning-soft);
+  --ds-color-warning-subtle: var(--ds-color-bg-warning-mid);
+  --ds-color-warning-strong: var(--ds-color-fg-warning-strong);
+  --ds-color-warning-solid: var(--ds-color-bg-warning);
+  --ds-color-info: var(--ds-color-fg-info);
+  --ds-color-info-bg: var(--ds-color-bg-info-soft);
+  --ds-color-info-subtle: var(--ds-color-bg-info-mid);
+  --ds-color-info-strong: var(--ds-color-fg-info-strong);
+  --ds-color-info-solid: var(--ds-color-bg-info);
+  --ds-color-danger: var(--ds-color-fg-danger);
+  --ds-color-danger-bg: var(--ds-color-bg-danger-soft);
+  --ds-color-danger-subtle: var(--ds-color-bg-danger-mid);
+  --ds-color-danger-strong: var(--ds-color-fg-danger-strong);
+  --ds-color-danger-solid: var(--ds-color-bg-danger);
+  --ds-color-danger-solid-hover: var(--ds-color-bg-danger-hover);
+  --ds-color-danger-solid-fg: var(--ds-color-fg-on-danger);
+  --ds-color-status-solid-fg: var(--ds-color-fg-on-success);
+  --ds-color-support-solid-fg: var(--ds-color-fg-on-accent);
+  --ds-color-glow: var(--ds-color-bg-glow);
+  --ds-color-skeleton: var(--ds-color-bg-skeleton);
+  --ds-color-track: var(--ds-color-bg-track);
+  --ds-color-ring: var(--ds-color-border-focus);
+  --ds-color-support-blue: var(--ds-color-fg-accent-sky);
+  --ds-color-support-blue-bg: var(--ds-color-bg-accent-sky-soft);
+  --ds-color-support-blue-subtle: var(--ds-color-bg-accent-sky-mid);
+  --ds-color-support-blue-strong: var(--ds-color-fg-accent-sky-strong);
+  --ds-color-support-blue-solid: var(--ds-color-bg-accent-sky);
+  --ds-color-support-orange: var(--ds-color-fg-accent-peach);
+  --ds-color-support-orange-bg: var(--ds-color-bg-accent-peach-soft);
+  --ds-color-support-orange-subtle: var(--ds-color-bg-accent-peach-mid);
+  --ds-color-support-orange-strong: var(--ds-color-fg-accent-peach-strong);
+  --ds-color-support-orange-solid: var(--ds-color-bg-accent-peach);
+  --ds-color-support-aqua: var(--ds-color-fg-accent-aqua);
+  --ds-color-support-aqua-bg: var(--ds-color-bg-accent-aqua-soft);
+  --ds-color-support-aqua-subtle: var(--ds-color-bg-accent-aqua-mid);
+  --ds-color-support-aqua-strong: var(--ds-color-fg-accent-aqua-strong);
+  --ds-color-support-aqua-solid: var(--ds-color-bg-accent-aqua);
+  --ds-color-support-magenta: var(--ds-color-fg-accent-fuchsia);
+  --ds-color-support-magenta-bg: var(--ds-color-bg-accent-fuchsia-soft);
+  --ds-color-support-magenta-subtle: var(--ds-color-bg-accent-fuchsia-mid);
+  --ds-color-support-magenta-strong: var(--ds-color-fg-accent-fuchsia-strong);
+  --ds-color-support-magenta-solid: var(--ds-color-bg-accent-fuchsia);
+  --ds-color-support-yellow: var(--ds-color-fg-accent-yellow);
+  --ds-color-support-yellow-bg: var(--ds-color-bg-accent-yellow-soft);
+  --ds-color-support-yellow-subtle: var(--ds-color-bg-accent-yellow-mid);
+  --ds-color-support-yellow-strong: var(--ds-color-fg-accent-yellow-strong);
+  --ds-color-support-yellow-solid: var(--ds-color-bg-accent-yellow);
+  --ds-color-support-indigo: var(--ds-color-fg-accent-indigo);
+  --ds-color-support-indigo-bg: var(--ds-color-bg-accent-indigo-soft);
+  --ds-color-support-indigo-subtle: var(--ds-color-bg-accent-indigo-mid);
+  --ds-color-support-indigo-strong: var(--ds-color-fg-accent-indigo-strong);
+  --ds-color-support-indigo-solid: var(--ds-color-bg-accent-indigo);
+  --ds-color-support-green: var(--ds-color-fg-accent-green);
+  --ds-color-support-green-bg: var(--ds-color-bg-accent-green-soft);
+  --ds-color-support-green-subtle: var(--ds-color-bg-accent-green-mid);
+  --ds-color-support-green-strong: var(--ds-color-fg-accent-green-strong);
+  --ds-color-support-green-solid: var(--ds-color-bg-accent-green);
+  --ds-color-support-pink: var(--ds-color-fg-accent-rose);
+  --ds-color-support-pink-bg: var(--ds-color-bg-accent-rose-soft);
+  --ds-color-support-pink-subtle: var(--ds-color-bg-accent-rose-mid);
+  --ds-color-support-pink-strong: var(--ds-color-fg-accent-rose-strong);
+  --ds-color-support-pink-solid: var(--ds-color-bg-accent-rose);
+  --ds-color-support-lime: var(--ds-color-fg-accent-lime);
+  --ds-color-support-lime-bg: var(--ds-color-bg-accent-lime-soft);
+  --ds-color-support-lime-subtle: var(--ds-color-bg-accent-lime-mid);
+  --ds-color-support-lime-strong: var(--ds-color-fg-accent-lime-strong);
+  --ds-color-support-lime-solid: var(--ds-color-bg-accent-lime);
+  --ds-color-support-lilac: var(--ds-color-fg-accent-lilac);
+  --ds-color-support-lilac-bg: var(--ds-color-bg-accent-lilac-soft);
+  --ds-color-support-lilac-subtle: var(--ds-color-bg-accent-lilac-mid);
+  --ds-color-support-lilac-strong: var(--ds-color-fg-accent-lilac-strong);
+  --ds-color-support-lilac-solid: var(--ds-color-bg-accent-lilac);
+  --ds-color-support-gray: var(--ds-color-fg-accent-gray);
+  --ds-color-support-gray-bg: var(--ds-color-bg-accent-gray-soft);
+  --ds-color-support-gray-subtle: var(--ds-color-bg-accent-gray-mid);
+  --ds-color-support-gray-strong: var(--ds-color-fg-accent-gray-strong);
+  --ds-color-support-gray-solid: var(--ds-color-bg-accent-gray);
+}
+
+/* ---------- MODO ESCURO ----------
+   No <html>, no próprio elemento com o tema ou dentro de um bloco escuro.
+   Um bloco com data-mode="light" dentro de página escura fica claro (:not). */
+:root[data-mode="dark"],
+[data-theme][data-mode="dark"],
+[data-mode="dark"] [data-theme]:not([data-mode="light"], [data-mode="dark"] [data-mode="light"] *) {
+  color-scheme: dark;
+
+  --ds-color-bg-page: var(--ds-neutral-950);
+  --ds-color-bg-soft: var(--ds-neutral-900);
+  --ds-color-bg-surface: var(--ds-neutral-900);
+  --ds-color-bg-surface-soft: var(--ds-neutral-800);
+  --ds-color-fg-strong: var(--ds-neutral-100);
+  --ds-color-fg-mid: var(--ds-neutral-300);
+  --ds-color-fg-soft: var(--ds-neutral-400);
+  --ds-color-border-soft: color-mix(in oklch, var(--ds-neutral-0) 10%, transparent);
+  --ds-color-border-mid: color-mix(in oklch, var(--ds-neutral-0) 22%, transparent);
+  --ds-color-fg-brand-strong: var(--ds-accent-400);
+  --ds-color-fg-brand-strong-hover: var(--ds-accent-300);
+  --ds-color-fg-on-brand-strong: var(--ds-neutral-950);
+  --ds-color-bg-brand-soft: color-mix(in oklch, var(--ds-accent-400) 12%, transparent);
+  --ds-color-bg-brand: var(--ds-color-fg-brand-strong);
+  --ds-color-bg-brand-hover: var(--ds-color-fg-brand-strong-hover);
+  --ds-color-fg-on-brand: var(--ds-color-fg-on-brand-strong);
+  --ds-color-bg-brand-tertiary: var(--ds-color-bg-brand-soft);
+  --ds-color-brand-secondary: var(--ds-accent2-400);
+  --ds-color-bg-glow: var(--ds-accent-500);
+  --ds-color-border-focus: var(--ds-accent-300);
+  --ds-color-fg-success: var(--ds-success-300);
+  --ds-color-fg-warning: var(--ds-warning-300);
+  --ds-color-fg-danger: var(--ds-danger-400);
+  --ds-color-bg-danger: var(--ds-danger-400);
+  --ds-color-bg-danger-hover: var(--ds-danger-300);
+  --ds-color-fg-on-danger: var(--ds-neutral-950);
+  --ds-color-border-strong: var(--ds-color-fg-soft);
+  --ds-color-bg-skeleton: var(--ds-color-border-mid);
+  --ds-color-dots: var(--ds-color-border-mid);
+  --ds-color-device: var(--ds-violet-gray-950);
+  --ds-color-device-edge: color-mix(in oklch, var(--ds-neutral-0) 22%, transparent);
+  --ds-color-gradient-via: var(--ds-color-fg-brand-strong);
+  --ds-color-gradient-to: var(--ds-color-fg-brand-strong);
+  --ds-color-fg-info: var(--ds-blue-300);
+  --ds-color-bg-band: var(--ds-color-bg-soft);
+  --ds-color-bg-brand-mid: var(--ds-color-bg-brand-soft);
+  --ds-color-fg-brand: var(--ds-color-bg-brand);
+  --ds-color-brand-secondary-strong: var(--ds-color-brand-secondary);
+  --ds-color-bg-track: var(--ds-neutral-500);
+  --ds-color-bg-selected: var(--ds-color-bg-brand);
+  --ds-color-bg-selected-hover: var(--ds-color-bg-brand-hover);
+  --ds-color-fg-on-selected: var(--ds-color-fg-on-brand);
+  --ds-color-bg-brand-strong: var(--ds-color-fg-brand-strong);
+  --ds-color-border-brand: var(--ds-color-bg-brand);
+  --ds-color-border-brand-strong: var(--ds-color-fg-brand-strong);
+  --ds-color-bg-success-soft: var(--ds-success-950);
+  --ds-color-bg-success-mid: var(--ds-success-800);
+  --ds-color-fg-success-strong: var(--ds-success-200);
+  --ds-color-bg-success: var(--ds-success-400);
+  --ds-color-bg-warning-soft: var(--ds-warning-950);
+  --ds-color-bg-warning-mid: var(--ds-warning-800);
+  --ds-color-fg-warning-strong: var(--ds-warning-200);
+  --ds-color-bg-warning: var(--ds-warning-400);
+  --ds-color-bg-info-soft: var(--ds-blue-950);
+  --ds-color-bg-info-mid: var(--ds-blue-800);
+  --ds-color-fg-info-strong: var(--ds-blue-200);
+  --ds-color-bg-info: var(--ds-blue-400);
+  --ds-color-bg-danger-soft: var(--ds-danger-950);
+  --ds-color-bg-danger-mid: var(--ds-danger-800);
+  --ds-color-fg-danger-strong: var(--ds-danger-200);
+  --ds-color-fg-on-success: var(--ds-neutral-950);
+  --ds-color-fg-on-warning: var(--ds-neutral-950);
+  --ds-color-fg-on-info: var(--ds-neutral-950);
+  --ds-color-border-success: var(--ds-color-fg-success);
+  --ds-color-border-warning: var(--ds-color-fg-warning);
+  --ds-color-border-info: var(--ds-color-fg-info);
+  --ds-color-border-danger: var(--ds-color-fg-danger);
+  --ds-color-bg-accent-sky-soft: var(--ds-sky-950);
+  --ds-color-bg-accent-sky-mid: var(--ds-sky-800);
+  --ds-color-fg-accent-sky: var(--ds-sky-400);
+  --ds-color-fg-accent-sky-strong: var(--ds-sky-200);
+  --ds-color-bg-accent-sky: var(--ds-sky-400);
+  --ds-color-bg-accent-peach-soft: var(--ds-peach-950);
+  --ds-color-bg-accent-peach-mid: var(--ds-peach-800);
+  --ds-color-fg-accent-peach: var(--ds-peach-400);
+  --ds-color-fg-accent-peach-strong: var(--ds-peach-200);
+  --ds-color-bg-accent-peach: var(--ds-peach-400);
+  --ds-color-bg-accent-aqua-soft: var(--ds-aqua-950);
+  --ds-color-bg-accent-aqua-mid: var(--ds-aqua-800);
+  --ds-color-fg-accent-aqua: var(--ds-aqua-400);
+  --ds-color-fg-accent-aqua-strong: var(--ds-aqua-200);
+  --ds-color-bg-accent-aqua: var(--ds-aqua-400);
+  --ds-color-bg-accent-fuchsia-soft: var(--ds-fuchsia-950);
+  --ds-color-bg-accent-fuchsia-mid: var(--ds-fuchsia-800);
+  --ds-color-fg-accent-fuchsia: var(--ds-fuchsia-400);
+  --ds-color-fg-accent-fuchsia-strong: var(--ds-fuchsia-200);
+  --ds-color-bg-accent-fuchsia: var(--ds-fuchsia-400);
+  --ds-color-bg-accent-yellow-soft: var(--ds-yellow-950);
+  --ds-color-bg-accent-yellow-mid: var(--ds-yellow-800);
+  --ds-color-fg-accent-yellow: var(--ds-yellow-400);
+  --ds-color-fg-accent-yellow-strong: var(--ds-yellow-200);
+  --ds-color-bg-accent-yellow: var(--ds-yellow-400);
+  --ds-color-bg-accent-indigo-soft: var(--ds-indigo-950);
+  --ds-color-bg-accent-indigo-mid: var(--ds-indigo-800);
+  --ds-color-fg-accent-indigo: var(--ds-indigo-400);
+  --ds-color-fg-accent-indigo-strong: var(--ds-indigo-200);
+  --ds-color-bg-accent-indigo: var(--ds-indigo-400);
+  --ds-color-bg-accent-green-soft: var(--ds-green-950);
+  --ds-color-bg-accent-green-mid: var(--ds-green-800);
+  --ds-color-fg-accent-green: var(--ds-green-400);
+  --ds-color-fg-accent-green-strong: var(--ds-green-200);
+  --ds-color-bg-accent-green: var(--ds-green-400);
+  --ds-color-bg-accent-rose-soft: var(--ds-rose-950);
+  --ds-color-bg-accent-rose-mid: var(--ds-rose-800);
+  --ds-color-fg-accent-rose: var(--ds-rose-400);
+  --ds-color-fg-accent-rose-strong: var(--ds-rose-200);
+  --ds-color-bg-accent-rose: var(--ds-rose-400);
+  --ds-color-bg-accent-lime-soft: var(--ds-lime-950);
+  --ds-color-bg-accent-lime-mid: var(--ds-lime-800);
+  --ds-color-fg-accent-lime: var(--ds-lime-400);
+  --ds-color-fg-accent-lime-strong: var(--ds-lime-200);
+  --ds-color-bg-accent-lime: var(--ds-lime-400);
+  --ds-color-bg-accent-lilac-soft: var(--ds-lilac-950);
+  --ds-color-bg-accent-lilac-mid: var(--ds-lilac-800);
+  --ds-color-fg-accent-lilac: var(--ds-lilac-400);
+  --ds-color-fg-accent-lilac-strong: var(--ds-lilac-200);
+  --ds-color-bg-accent-lilac: var(--ds-lilac-400);
+  --ds-color-bg-accent-blue-soft: var(--ds-blue-950);
+  --ds-color-bg-accent-blue-mid: var(--ds-blue-800);
+  --ds-color-fg-accent-blue: var(--ds-blue-400);
+  --ds-color-fg-accent-blue-strong: var(--ds-blue-200);
+  --ds-color-bg-accent-blue: var(--ds-blue-400);
+  --ds-color-bg-accent-coral-soft: var(--ds-coral-950);
+  --ds-color-bg-accent-coral-mid: var(--ds-coral-800);
+  --ds-color-fg-accent-coral: var(--ds-coral-400);
+  --ds-color-fg-accent-coral-strong: var(--ds-coral-200);
+  --ds-color-bg-accent-coral: var(--ds-coral-400);
+  --ds-color-bg-accent-teal-soft: var(--ds-teal-950);
+  --ds-color-bg-accent-teal-mid: var(--ds-teal-800);
+  --ds-color-fg-accent-teal: var(--ds-teal-400);
+  --ds-color-fg-accent-teal-strong: var(--ds-teal-200);
+  --ds-color-bg-accent-teal: var(--ds-teal-400);
+  --ds-color-bg-accent-magenta-soft: var(--ds-magenta-950);
+  --ds-color-bg-accent-magenta-mid: var(--ds-magenta-800);
+  --ds-color-fg-accent-magenta: var(--ds-magenta-400);
+  --ds-color-fg-accent-magenta-strong: var(--ds-magenta-200);
+  --ds-color-bg-accent-magenta: var(--ds-magenta-400);
+  --ds-color-bg-accent-amber-soft: var(--ds-amber-950);
+  --ds-color-bg-accent-amber-mid: var(--ds-amber-800);
+  --ds-color-fg-accent-amber: var(--ds-amber-400);
+  --ds-color-fg-accent-amber-strong: var(--ds-amber-200);
+  --ds-color-bg-accent-amber: var(--ds-amber-400);
+  --ds-color-bg-accent-violet-soft: var(--ds-violet-950);
+  --ds-color-bg-accent-violet-mid: var(--ds-violet-800);
+  --ds-color-fg-accent-violet: var(--ds-violet-400);
+  --ds-color-fg-accent-violet-strong: var(--ds-violet-200);
+  --ds-color-bg-accent-violet: var(--ds-violet-400);
+  --ds-color-bg-accent-red-soft: var(--ds-red-950);
+  --ds-color-bg-accent-red-mid: var(--ds-red-800);
+  --ds-color-fg-accent-red: var(--ds-red-400);
+  --ds-color-fg-accent-red-strong: var(--ds-red-200);
+  --ds-color-bg-accent-red: var(--ds-red-400);
+  --ds-color-bg-accent-pink-soft: var(--ds-pink-950);
+  --ds-color-bg-accent-pink-mid: var(--ds-pink-800);
+  --ds-color-fg-accent-pink: var(--ds-pink-400);
+  --ds-color-fg-accent-pink-strong: var(--ds-pink-200);
+  --ds-color-bg-accent-pink: var(--ds-pink-400);
+  --ds-color-bg-accent-gold-soft: var(--ds-gold-950);
+  --ds-color-bg-accent-gold-mid: var(--ds-gold-800);
+  --ds-color-fg-accent-gold: var(--ds-gold-400);
+  --ds-color-fg-accent-gold-strong: var(--ds-gold-200);
+  --ds-color-bg-accent-gold: var(--ds-gold-400);
+  --ds-color-bg-accent-gray-soft: var(--ds-neutral-900);
+  --ds-color-bg-accent-gray-mid: var(--ds-neutral-800);
+  --ds-color-fg-accent-gray: var(--ds-neutral-400);
+  --ds-color-fg-accent-gray-strong: var(--ds-neutral-200);
+  --ds-color-bg-accent-gray: var(--ds-neutral-400);
+  --ds-color-fg-on-accent: var(--ds-neutral-950);
+  --ds-color-chart-1: var(--ds-color-fg-accent-sky);
+  --ds-color-chart-2: var(--ds-color-fg-accent-peach);
+  --ds-color-chart-3: var(--ds-color-fg-accent-aqua);
+  --ds-color-chart-4: var(--ds-color-fg-accent-fuchsia);
+  --ds-color-chart-5: var(--ds-color-fg-accent-yellow);
+  --ds-color-chart-6: var(--ds-color-fg-accent-indigo);
+  --ds-color-chart-7: var(--ds-color-fg-accent-green);
+  --ds-color-chart-8: var(--ds-color-fg-accent-rose);
+}

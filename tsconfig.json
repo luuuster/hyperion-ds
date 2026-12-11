@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // os testes e os scripts dos tokens usam o Node (ler arquivos)
+    "types": ["node"],
+    // Regras rígidas que muitos times ligam (as do @tsconfig/strictest). O
+    // pacote passa nelas para não quebrar o projeto de quem o instala
+    // (auditoria de 2026-12-01)
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}

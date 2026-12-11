@@ -1,0 +1,87 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/dist",
+      "!**/public",
+      "!.claude",
+      "!.agents",
+      "!skills-lock.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always",
+      "bracketSpacing": true
+    }
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": {
+        "noNestedComponentDefinitions": "error",
+        "noUnusedImports": { "level": "error", "fix": "safe" },
+        "noNextAsyncClientComponent": "error",
+        "noReactPropAssignments": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noNonScalableViewport": "error",
+        "noTailwindConflictingClasses": "error",
+        "noTailwindLegacyUtilities": "error",
+        "useTailwindSortedClasses": { "level": "error", "fix": "safe" },
+        "useTailwindVariablesShorthand": "error"
+      },
+      "style": {
+        "noEnum": "error",
+        "noNamespace": "error",
+        "noNestedTernary": "error",
+        "noNonNullAssertion": "error",
+        "noParameterAssign": "error",
+        "useCollapsedIf": "error",
+        "useErrorCause": "error",
+        "useForOf": "error",
+        "useThrowNewError": "error",
+        "useThrowOnlyError": "error"
+      },
+      "suspicious": {
+        "noAlert": "error",
+        "noConsole": { "level": "error", "options": { "allow": ["warn", "error"] } },
+        "noEvolvingTypes": "error",
+        "noExplicitAny": "error",
+        "noImplicitAnyLet": "error",
+        "noReactForwardRef": "error",
+        "noVar": "error",
+        "useErrorMessage": "error"
+      }
+    },
+    "domains": { "next": "recommended", "react": "recommended" }
+  },
+  "tailwind": { "stylesheet": "src/styles/index.css" },
+  "overrides": [
+    {
+      "includes": ["**/scripts/**", "**/tests/**", "**/__tests__/**"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    }
+  ],
+  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

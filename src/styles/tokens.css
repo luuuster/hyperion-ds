@@ -1,0 +1,191 @@
+/*
+ * TOKENS BASE (valem para TODOS os temas)
+ * -----------------------------------------------------------------------------
+ * Escalas que não mudam de marca para marca: tipografia fluida, raios,
+ * movimento, camadas e medidas. As CORES não ficam aqui: moram na fonte única
+ * src/tokens/ e são geradas em camadas (pnpm --filter hyperion-ds tokens:build):
+ *   primitives.css   as paletas de 50 a 950 (nomes de aparência só ali)
+ *   semantic.css     os papéis (--ds-color-bg-page, --ds-color-fg-brand-strong…), claro e escuro
+ *   themes/<id>.css  cada marca: que paleta entra em cada papel, cantos, sombras
+ * O contrato das 26 cores (e das opcionais) está em src/tokens/semantic.ts.
+ */
+
+:root {
+  /* Tipografia — as fontes reais são carregadas por cada app (next/font)
+     e ligadas a estas variáveis. Aqui ficam só os substitutos seguros. */
+  --ds-font-display: ui-sans-serif, system-ui, sans-serif;
+  --ds-font-body: ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+
+  /* Elevação: as sombras sm, md e lg vêm do foundations.css (gerado); o
+     brilho sob o botão principal (--ds-shadow-brand) fica no bloco logo
+     depois deste */
+
+  /* Altura máxima de uma área que rola por dentro (código longo): cabe na tela
+     mesmo com o celular deitado ou com zoom alto */
+  --ds-scroll-max: min(32rem, 60svh);
+
+  /* O véu escuro atrás das janelas (--ds-scrim) vem do foundations.css (gerado) */
+  /* Canto dos botões: pílula por padrão; um tema pode trocar (ex.: 8 px)
+     pelo --ds-button-radius (logo abaixo, no bloco de cada marca). O nome
+     antigo, --ds-radius-button, ainda vale até a versão 1.0: quem troca ele
+     troca o botão também (relatório de 2026-11-30, item 98) */
+  --ds-radius-button: var(--ds-radius-pill);
+  /* Moldura de celular (DeviceFrame): o canto do corpo, a borda escura em volta
+     da tela e o canto da tela, que acompanha o do corpo descontada a borda.
+     Fixos em todos os temas: é a forma de um celular, não a personalidade da
+     marca. */
+  --ds-device-radius: 2.75rem;
+  --ds-device-bezel: 0.625rem;
+  --ds-device-screen-radius: calc(var(--ds-device-radius) - var(--ds-device-bezel));
+  /* nomes antigos, até a versão 1.0: servem para ler o valor (a moldura é a
+     mesma em toda marca, ninguém troca) */
+  --ds-radius-device: var(--ds-device-radius);
+  --ds-radius-device-screen: var(--ds-device-screen-radius);
+  /* Altura máxima do painel que sobe de baixo (Drawer side="bottom"): a
+     página continua à vista em cima. Documentado em src/tokens/components.ts */
+  --ds-drawer-max-height: 85dvh;
+  /* Espaço entre as palavras da faixa rolante */
+  --ds-marquee-gap: 4rem;
+  /* Espaço da faixa parada (movimento reduzido): encolhe com a largura da
+     tela, entre 1,5rem e o espaço cheio. Nunca menos de 1,5rem, porque é só
+     o espaço que separa um item do outro (a bolinha saiu em 2026-11-28) */
+  --ds-marquee-gap-still: clamp(1.5rem, 2.5vw, var(--ds-marquee-gap));
+  /* Cortina de abertura: os tempos moram em src/tokens/foundations.ts
+     (introTimings, com a conta do hold); aqui fica só o tamanho do símbolo.
+     O app lê os tempos de lá (introTotalMs, introReplayMs). */
+  /* O símbolo na cortina: 64 px até 1440 px de largura de tela e, acima
+     disso, cresce na mesma proporção que tem em 1440 (4,44% da largura: 85 px
+     em 1920, 114 px em 2560), para não ficar minúsculo nos monitores grandes.
+     Numa tela muito alta (monitor em pé, acima de uns 1280 px de altura), ele
+     cresce também com a altura (5%). Os fios são desenhados nas medidas do
+     símbolo e crescem junto, então começam fora da tela em qualquer tamanho,
+     no mesmo ritmo (pedidos do Franklin, 2026-11-29). */
+  --ds-intro-mark-size: max(4rem, 4.44vw, 5vh);
+  /* Até onde o brilho do esqueleto apaga (1 = não apaga). Pouco, para o bloco
+     nunca sumir da tela. */
+  --ds-skeleton-dim: 0.6;
+  /* Grade de pontinhos de fundo (bg-dots): distância entre os pontos e raio de cada um */
+  --ds-dots-gap: 1.5rem;
+  --ds-dots-size: 1px;
+  /* Brilho desfocado do Backdrop: tamanho do brilho que segue o cursor, do
+     brilho parado (maior) e o desfoque. Desfoque grande e só em opacidade e
+     posição: o brilho se move sem travar a página. */
+  --ds-glow-size: 42rem;
+  --ds-glow-size-lg: 48rem;
+  --ds-glow-blur: 8rem;
+
+  /* Camadas: o que fica por cima do quê. Sempre por estes nomes, nunca um
+     número solto, para duas peças não disputarem o mesmo andar. */
+  --ds-layer-behind: -1; /* enfeite atrás do conteúdo, dentro de um bloco com isolate (Backdrop) */
+  --ds-layer-raised: 1; /* por cima do vizinho, dentro do mesmo bloco (o favorito sobre o link que cobre o cartão) */
+  --ds-layer-header: 40; /* cabeçalho fixo */
+  --ds-layer-float: 45; /* botão flutuante */
+  --ds-layer-overlay: 50; /* janela, menu, lista de opções, dica */
+  --ds-layer-toast: 60; /* avisos rápidos: por cima até de uma janela aberta */
+  --ds-layer-intro: 100; /* cortina de abertura */
+
+  /* Largura máxima do conteúdo e respiro lateral */
+  --ds-container: 80rem;
+  --ds-container-wide: 104rem;
+  /* Imagens e diagramas largos dentro de uma faixa larga (as telas e os
+     desenhos dos estudos de caso): mais estreito que o conteúdo, para a
+     imagem não ficar maior que a tela de quem lê */
+  --ds-container-media: 72rem;
+  /* Bloco centrado estreito: o título e a frase de uma seção, a fileira de
+     números do topo, uma lista de perguntas. Mais largo que o texto corrido,
+     mais estreito que as imagens */
+  --ds-container-narrow: 56rem;
+  /* Largura máxima de linha: títulos e texto corrido. O texto corrido vai até
+     80 caracteres (pedido do Franklin, 2026-11-26: com 62 sobrava um vazio sem
+     sentido à direita e o texto ficava em muitas linhas curtas) */
+  --ds-measure-heading: 20ch;
+  --ds-measure-text: 80ch;
+  /* Título de capítulo (Chapter) e títulos de chamada do mesmo tamanho. 18ch
+     deixa os títulos curtos em duas linhas nas telas largas (pedido do
+     Franklin, 2026-11-27: com 26ch "Primeiro o sistema, depois os produtos."
+     virava uma linha só, comprida demais) */
+  --ds-measure-chapter: 18ch;
+  /* Frase grande de apoio (título de projeto em uma ou duas linhas) */
+  --ds-measure-title: 34ch;
+  /* Altura da área visual de um palco de projeto */
+  --ds-stage-height: clamp(22rem, 14rem + 20vw, 34rem);
+  /* Faixa de telas (componente Reel): altura dos cartões e as quatro larguras.
+     Os cartões nunca passam da largura da tela do celular. */
+  --ds-reel-height: clamp(20rem, 12rem + 26vw, 40rem);
+  --ds-reel-sm: min(72vw, 20rem);
+  --ds-reel-md: min(80vw, 30rem);
+  --ds-reel-lg: min(86vw, 44rem);
+  --ds-reel-xl: min(90vw, 60rem);
+  --ds-reel-gap: clamp(0.75rem, 0.5rem + 0.6vw, 1.25rem);
+  /* Altura dos cartões quando a faixa divide uma tela cheia com um título
+     (por exemplo um projeto que trava no topo, motion-stack-cover): o que
+     sobra da tela depois do cabeçalho e de cerca de 25rem de texto, botões e
+     respiro embaixo (o próximo bloco só cobre os botões depois desse respiro).
+     Era 27rem; 25rem deixa os cartões maiores e o título de duas linhas ainda
+     cabe em 1280 x 800 (pedido do Franklin, 2026-11-27) */
+  --ds-reel-stage: max(
+    16rem,
+    min(var(--ds-reel-height), calc(100svh - var(--ds-header-height) - 25rem))
+  );
+  /* O mesmo, para o último bloco da pilha (nada sobe por cima dele, então ele
+     pode passar da altura da tela): reserva só 18rem para o texto e os botões,
+     e os cartões descem mais (pedido do Franklin, 2026-11-27, no AdotaPet:
+     "maior para baixo") */
+  --ds-reel-stage-open: max(
+    16rem,
+    min(var(--ds-reel-height), calc(100svh - var(--ds-header-height) - 18rem))
+  );
+  /* Onde começa o conteúdo de um Container "wide": serve para alinhar uma faixa
+     de ponta a ponta (prop inset do Reel) com o texto da página */
+  --ds-inset-wide: max(
+    var(--ds-gutter),
+    calc((100% - var(--ds-container-wide)) / 2 + var(--ds-gutter))
+  );
+  /* Altura de um palco de tela cheia: a tela inteira menos o cabeçalho fixo */
+  --ds-stage-full: calc(100svh - var(--ds-header-height));
+  /* Espaço reservado para elementos flutuantes na base da tela */
+  --ds-float-clearance: 6rem;
+  /* Altura do cabeçalho fixo (âncoras não ficam escondidas atrás dele). Um
+     trecho com cabeçalho de outra altura pode trocar o valor só ali (no
+     portfolio, o AdotaPet, em app/globals.css): a classe top-below-header
+     acompanha. As medidas calculadas aqui no :root a partir dele (o palco
+     de tela cheia e os cartões da faixa) e a folga do <html> continuam com
+     a altura do cabeçalho da página. O padrão é neutro, um cabeçalho de uma
+     linha (4rem): cada produto põe a altura do dele no próprio CSS (o
+     portfolio põe 7,5rem em app/globals.css; relatório de 2026-11-30, item 94). */
+  --ds-header-height: 4rem;
+  /* Respiro lateral e distância entre seções: a mesma curva das letras fluidas
+     (tokens/foundations.ts), do mínimo em 320 px ao máximo só em 1920 px. Antes
+     chegavam ao máximo perto de 1150 e 1370 px, e o notebook com escala de 125%
+     mostrava os espaços de um monitor grande (pedido do Franklin, 2026-12-02). */
+  --ds-gutter: clamp(1.25rem, 0.9rem + 1.75vw, 3rem);
+  --ds-section: clamp(4.5rem, 3.6rem + 4.5vw, 9rem);
+}
+
+/* Brilho sob o botão principal. Por padrão, a sombra média; uma marca pode
+   colorir com a cor dela (o Pet faz isso). Fica também em [data-theme] e em
+   [data-mode]: um token feito de outro (var) é calculado onde é declarado, e
+   só no :root um trecho escuro dentro de página clara herdava a sombra do
+   claro (auditoria de 2026-12-01). :where() deixa o peso zero, para o tema
+   passar por cima. Um trecho com data-mode e sem data-theme, dentro de uma
+   marca com brilho próprio, volta à sombra comum: por isso a regra do
+   sistema pede o data-theme junto com o data-mode num trecho. */
+:where(:root, [data-theme], [data-mode]) {
+  --ds-shadow-brand: var(--ds-shadow-md);
+}
+
+/* O canto do botão em cada marca: em :root e em cada [data-theme], para a
+   marca que ainda troca o nome antigo (--ds-radius-button) num trecho da
+   página também mudar o botão ali. A marca troca o nome novo direto; o
+   :where() tem peso zero, então ela vence em qualquer ordem dos arquivos. */
+:where(:root, [data-theme]) {
+  --ds-button-radius: var(--ds-radius-button);
+}
+
+/* Ilha clara (data-mode="light" dentro de uma página escura): controles
+   nativos claros */
+[data-mode="dark"] [data-mode="light"] {
+  color-scheme: light;
+  /* as sombras do claro vêm do foundations.css (gerado) */
+}

@@ -1,0 +1,157 @@
+{
+  "name": "hyperion-ds",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Design system em React 19 e Tailwind CSS 4, com marcas trocáveis por tema e WCAG 2.2 AA (React 19 and Tailwind CSS 4 design system, with theme-swappable brands and WCAG 2.2 AA).",
+  "license": "MIT",
+  "author": "Franklin Alves",
+  "homepage": "https://franklindesigner.com/pt/design-system",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luuuster/hyperion-ds.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luuuster/hyperion-ds/issues"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "design-tokens",
+    "accessibility",
+    "wcag"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "!src/__tests__",
+    "tokens.json",
+    "figma",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "A11Y.md",
+    "A11Y.en.md"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/index.css",
+    "./themes/*.css": "./src/styles/themes/*.css",
+    "./tokens": "./src/tokens/index.ts",
+    "./components/*-styles": null,
+    "./components/*": "./src/components/*.tsx",
+    "./components/overlay-parts": null,
+    "./components/reel-engine": null,
+    "./components/reel-drag": null,
+    "./components/header-menu": null,
+    "./locale": "./src/locale.ts",
+    "./motion": "./src/motion/index.ts",
+    "./package.json": "./package.json",
+    "./tokens.json": "./tokens.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./dist/styles/index.css",
+      "./themes/*.css": "./dist/styles/themes/*.css",
+      "./tokens": {
+        "types": "./dist/tokens/index.d.ts",
+        "default": "./dist/tokens/index.js"
+      },
+      "./components/*-styles": null,
+      "./components/*": {
+        "types": "./dist/components/*.d.ts",
+        "default": "./dist/components/*.js"
+      },
+      "./components/overlay-parts": null,
+      "./components/reel-engine": null,
+      "./components/reel-drag": null,
+      "./components/header-menu": null,
+      "./locale": {
+        "types": "./dist/locale.d.ts",
+        "default": "./dist/locale.js"
+      },
+      "./motion": {
+        "types": "./dist/motion/index.d.ts",
+        "default": "./dist/motion/index.js"
+      },
+      "./package.json": "./package.json",
+      "./tokens.json": "./tokens.json"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "create-component": "node scripts/create-component.mjs",
+    "test:contrast": "node --disable-warning=ExperimentalWarning scripts/check-contrast.mjs",
+    "test": "vitest run",
+    "tokens:build": "node --disable-warning=ExperimentalWarning scripts/build-tokens.mjs",
+    "tokens:check": "node --disable-warning=ExperimentalWarning scripts/build-tokens.mjs --check",
+    "tokens:diff": "node --disable-warning=ExperimentalWarning scripts/tokens-diff.mjs",
+    "tokens:json": "pnpm tokens:build",
+    "icons:build": "node --disable-warning=ExperimentalWarning scripts/build-icons.mjs",
+    "lint": "biome check --error-on-warnings",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:contrast && pnpm tokens:check"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react-day-picker": "^10.0.2",
+    "tailwind-merge": "^3.7.1"
+  },
+  "peerDependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.28",
+    "lucide-react": "^1.81.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "tailwindcss": "^4.1"
+  },
+  "peerDependenciesMeta": {
+    "@gsap/react": {
+      "optional": true
+    },
+    "gsap": {
+      "optional": true
+    },
+    "lenis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@accesslint/core": "0.21.0",
+    "@biomejs/biome": "2.6.9",
+    "@gsap/react": "2.1.2",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "gsap": "3.15.1",
+    "jsdom": "31.0.1",
+    "lenis": "1.3.28",
+    "lucide-react": "1.81.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
