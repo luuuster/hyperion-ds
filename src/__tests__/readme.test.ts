@@ -1,7 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { componentNames } from "../components-list";
 import { modeScript } from "../lib/mode";
+import { themeIds } from "../tokens/themes";
 
 // O README vai dentro do pacote e é o primeiro texto que uma pessoa de fora
 // lê. O teste de instalação de 2026-12-09 achou o passo do Vite pedindo o
@@ -81,5 +83,29 @@ describe.each([
   it("mostra o Button passado pelo render nos gatilhos do menu e da janela", () => {
     expect(section).toContain("<MenuTrigger render={<Button");
     expect(section).toContain("<DialogTrigger render={<Button");
+  });
+});
+
+// O topo do leia-me (versão 0.9.1) escreve os números e mostra a grade das
+// quatro marcas. Os números saem do código, para o leia-me não ficar velho
+// quando entrar um componente ou uma marca, e as imagens precisam existir
+// na pasta media/, na língua do leia-me, uma clara e uma escura
+const tops = [
+  ["README.md", "pt", "componentes", "marcas prontas"],
+  ["README.en.md", "en", "components", "ready-made brands"],
+] as const;
+
+describe.each(tops)("o topo do %s", (file, lang, components, brands) => {
+  const text = readFileSync(join(root, file), "utf8");
+
+  it("conta os componentes e as marcas do pacote", () => {
+    expect(text).toContain(`**${componentNames.length} ${components}**`);
+    expect(text).toContain(`**${themeIds.length} ${brands}**`);
+  });
+
+  it("mostra a grade clara e a escura da língua do leia-me, e as duas existem", () => {
+    const images = [...text.matchAll(/\/media\/([\w-]+\.png)/g)].map((m) => m[1] ?? "");
+    expect(images.toSorted()).toEqual([`marcas-dark-${lang}.png`, `marcas-light-${lang}.png`]);
+    for (const image of images) expect(existsSync(join(root, "media", image)), image).toBe(true);
   });
 });

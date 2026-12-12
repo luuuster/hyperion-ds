@@ -7,6 +7,20 @@ Como os números contam: correção sobe o terceiro número; componente, token o
 tema novo sobe o segundo; mudança que exige ajuste de quem usa sobe o primeiro.
 Enquanto o primeiro número for zero, nomes e propriedades ainda podem mudar.
 
+## 0.9.1
+
+Esta versão traz só o leia-me novo, o texto que abre o pacote no npm e no
+GitHub. Os componentes, os tokens e as marcas são os mesmos da 0.9.0, e
+quem já usa não precisa mudar nada.
+
+- **Documentação:** o leia-me ficou mais curto e mais visual. Ele abre com
+  o mesmo cartão nas quatro marcas prontas e ensina a começar em três
+  passos. No GitHub, a imagem segue o modo claro ou escuro de quem lê.
+  Fontes, modo escuro, Vite e os outros assuntos ficam no Guia completo,
+  em partes que abrem com um clique.
+- **Pacote:** as imagens do leia-me moram na pasta `media/` do GitHub e
+  ficam fora do pacote que o npm instala.
+
 ## 0.9.0
 
 É a primeira versão no npm, e agora você instala o Hyperion com
