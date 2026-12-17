@@ -20,6 +20,21 @@ import { enUS, ptBR } from "../locale";
 import { componentTokens } from "../tokens/components.ts";
 
 describe("Button", () => {
+  it("o ghost parado pinta pelo token button-quiet-fg, e o on-image troca esse token pelo texto forte", () => {
+    render(<Button variant="ghost">Buscar</Button>);
+    const className = screen.getByRole("button", { name: "Buscar" }).className;
+    expect(className).toContain("text-button-quiet-fg");
+    expect(className).not.toContain("text-fg-mid");
+    // fora do on-image, o mesmo cinza de antes; dentro, o texto forte (em cima de uma foto)
+    const tokens = readFileSync(join(__dirname, "../styles/components.css"), "utf8");
+    expect(tokens).toContain("--ds-button-quiet-fg: var(--ds-color-fg-mid);");
+    const css = readFileSync(join(__dirname, "../styles/index.css"), "utf8");
+    const onImage = css.slice(css.indexOf("@utility on-image {"));
+    expect(onImage.slice(0, onImage.indexOf("}"))).toContain(
+      "--ds-button-quiet-fg: var(--ds-color-fg-strong);",
+    );
+  });
+
   it('é um botão do tipo "button" por padrão, para não enviar formulários sem querer', () => {
     render(<Button>Salvar</Button>);
     expect(screen.getByRole("button", { name: "Salvar" })).toHaveAttribute("type", "button");
@@ -832,5 +847,40 @@ describe("Badge", () => {
     expect(padrao).toHaveClass("px-3", "text-xs");
     expect(grande).toHaveClass("px-3", "py-1.5", "text-label-sm", "font-bold");
     expect(contador).not.toHaveClass("px-3");
+  });
+
+  it("as cores de estado usam o fundo suave, o texto principal e o ícone na cor do estado", () => {
+    render(
+      <Badge color="danger">
+        <svg aria-hidden="true" />
+        Recusada
+      </Badge>,
+    );
+    const badge = screen.getByText("Recusada");
+    expect(badge).toHaveClass(
+      "bg-danger-soft",
+      "text-fg-strong",
+      "[&_svg]:text-fg-danger",
+      "border-transparent",
+    );
+    // a cor de estado vence o texto e o contorno da variante, como a de destaque
+    expect(badge).not.toHaveClass("text-fg-mid", "border-mid");
+    expect(badgeVariants({ color: "success" }).split(" ")).toContain("bg-success-soft");
+  });
+
+  it("quebra a linha quando o texto não cabe; o contador fica numa linha só", () => {
+    const { container } = render(
+      <>
+        <Badge>Aguardando o banco</Badge>
+        <Badge variant="count">12</Badge>
+      </>,
+    );
+    const [etiqueta, contador] = Array.from(container.querySelectorAll("span"));
+    // antes, whitespace-nowrap fazia a etiqueta passar da borda com a letra em 200%
+    expect(etiqueta).not.toHaveClass("whitespace-nowrap");
+    expect(etiqueta).toHaveClass("max-w-full", "wrap-anywhere", "shrink-0");
+    // o ícone desce antes de a palavra quebrar no meio, como no Button
+    expect(etiqueta).toHaveClass("flex-wrap");
+    expect(contador).toHaveClass("whitespace-nowrap");
   });
 });

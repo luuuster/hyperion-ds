@@ -27,7 +27,7 @@ import { buttonVariants } from "./button-styles.ts";
  * cheio, como o coração de quem já favoritou. No alto contraste do Windows,
  * o ligado usa a cor de seleção do sistema.
  *
- * Formas, tamanhos e o botão só com ícone são os do Button. Só com ícone,
+ * Formas, tamanhos, o botão só com ícone e a largura toda são os do Button. Só com ícone,
  * precisa de `aria-label`.
  *
  *   <ToggleButton iconOnly aria-label="Favoritar" fillIcon>
@@ -73,6 +73,12 @@ export type ToggleButtonProps = Omit<
     size?: "xs" | "sm" | "md" | "lg" | undefined;
     /** Só com ícone: quadrado. Pede `aria-label`. */
     iconOnly?: boolean | undefined;
+    /**
+     * Ocupa a largura toda do lugar onde está, como o Button: o "Me avise
+     * quando voltar" embaixo de um produto esgotado, num celular. Não combina
+     * com `iconOnly`.
+     */
+    fullWidth?: boolean | undefined;
     /** Classes extras. Em conflito, a sua classe vence. */
     className?: string | undefined;
   };
@@ -85,6 +91,7 @@ export function ToggleButton({
   variant = "secondary",
   size = "md",
   iconOnly = false,
+  fullWidth = false,
   fillIcon,
   className,
   ...props
@@ -92,7 +99,7 @@ export function ToggleButton({
   return (
     <Toggle
       className={cn(
-        buttonVariants({ variant, size, iconOnly }),
+        buttonVariants({ variant, size, iconOnly, fullWidth }),
         toggleButtonVariants({ variant, fillIcon }),
         className,
       )}

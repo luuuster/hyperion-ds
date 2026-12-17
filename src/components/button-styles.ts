@@ -46,7 +46,7 @@ export const buttonVariants = cva(
         primary: "bg-button-primary text-button-primary-fg hover:bg-button-primary-hover",
         secondary:
           "border border-button-secondary-border text-fg-strong hover:border-button-secondary-border-hover hover:bg-button-quiet-hover",
-        ghost: "text-fg-mid hover:bg-button-quiet-hover hover:text-fg-strong",
+        ghost: "text-button-quiet-fg hover:bg-button-quiet-hover hover:text-fg-strong",
         /** Cores invertidas: destaque máximo sem usar a cor da marca. */
         inverse: "bg-fg-strong text-bg-page hover:bg-fg-mid",
         /** Ação que apaga ou não tem volta. Use com um texto que diga o que será apagado. */

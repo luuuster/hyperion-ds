@@ -104,6 +104,12 @@ export const componentTokens: Record<string, ComponentTokenGroup> = {
         "outline button border on hover",
       ),
       color(
+        "button-quiet-fg",
+        "fg-mid",
+        "texto e ícone do botão sem fundo (ghost), parado",
+        "ghost button text and icon at rest",
+      ),
+      color(
         "button-quiet-bg-hover",
         "bg-surface-soft",
         "fundo dos botões de contorno e sem fundo (ghost) ao passar o mouse",
@@ -279,6 +285,7 @@ export const componentTokens: Record<string, ComponentTokenGroup> = {
       "Slider",
       "Tabs",
       "Select",
+      "BottomNavigation",
     ],
     docs: [
       "components/toggle-chip",
@@ -289,13 +296,14 @@ export const componentTokens: Record<string, ComponentTokenGroup> = {
       "components/carousel",
       "components/slider",
       "components/tabs",
+      "components/bottom-navigation",
     ],
     tokens: [
       color(
         "control-selected-bg",
         "bg-selected",
-        "o escolhido: chip ligado, caixa marcada, página atual, passo feito, bolinha atual",
-        "the selected state: chip on, box checked, current page, done step, current dot",
+        "o escolhido: chip ligado, caixa marcada, página atual, passo feito, bolinha atual, destino aberto da barra de baixo",
+        "the selected state: chip on, box checked, current page, done step, current dot, open destination of the bottom navigation",
       ),
       color(
         "control-selected-bg-hover",
@@ -306,8 +314,8 @@ export const componentTokens: Record<string, ComponentTokenGroup> = {
       color(
         "control-selected-fg",
         "fg-on-selected",
-        "texto e sinal sobre o escolhido (o visto da caixa e do chip, o número da página)",
-        "text and mark on the selected state (the checkbox and chip check mark, the page number)",
+        "texto e sinal sobre o escolhido (o visto da caixa e do chip, o número da página, o ícone do destino aberto)",
+        "text and mark on the selected state (the checkbox and chip check mark, the page number, the open destination icon)",
       ),
     ],
   },

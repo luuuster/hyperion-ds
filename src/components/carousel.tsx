@@ -16,6 +16,11 @@ import {
 } from "react";
 import { cn } from "../lib/cn.ts";
 import { useInBrowser } from "../lib/use-in-browser.ts";
+import {
+  createVelocityTracker,
+  projectMomentum,
+  type VelocityTracker,
+} from "../motion/momentum.ts";
 import { isMotionAllowed } from "../motion/preference.ts";
 import { Button } from "./button.tsx";
 import { carouselVariants } from "./carousel-styles.ts";
@@ -55,6 +60,12 @@ export type CarouselProps = Omit<ComponentProps<"div">, "children"> & {
 const DRAG_THRESHOLD = 6;
 /** Onde não há o evento de fim da rolagem (Safari antigo): quanto tempo sem rolar conta como parada, em ms. */
 const SETTLE_DELAY = 150;
+/**
+ * A freada do peteleco, para o projectMomentum: 0,995 para antes da rolagem
+ * normal (0,998), como a página Movimento recomenda para uma troca curta.
+ * Assim só um gesto rápido passa o cartão; soltar devagar fica no mais perto.
+ */
+const FLICK_DECELERATION = 0.995;
 
 /** Troca {n} e {total} num texto. */
 const fill = (text: string, n: number, total: number) =>
@@ -136,8 +147,17 @@ export function Carousel({
   // as cópias das pontas já tiraram os links e botões delas do Tab: daí em
   // diante elas deixam de ser inert e respondem ao clique e ao toque
   const [copiesReady, setCopiesReady] = useState(false);
-  // o arraste começa parado e só "pega" a fileira depois que o mouse anda
-  const drag = useRef<{ x: number; left: number; id: number; moving: boolean } | null>(null);
+  // o arraste começa parado e só "pega" a fileira depois que o mouse anda;
+  // o rastreador mede a velocidade de soltar (a conta de todo arrasto do Hyperion)
+  const drag = useRef<{
+    x: number;
+    left: number;
+    id: number;
+    moving: boolean;
+    /** o cartão no centro quando o gesto começou */
+    from: number;
+    tracker: VelocityTracker;
+  } | null>(null);
   // a posição do cartão no centro, contando as cópias
   const position = useRef(home + active);
   // destino de uma troca pelos botões: enquanto a rolagem suave anda, o
@@ -153,25 +173,28 @@ export function Carousel({
     [],
   );
 
-  // leva o cartão ao centro (suave, se o movimento é permitido)
+  // leva o cartão ao centro (suave, se o movimento é permitido) e diz se a
+  // fileira precisou andar para isso; na ponta da rolagem, ela não anda mais
   const scrollToIndex = useCallback(
     (index: number, smooth: boolean) => {
       const el = slideAt(index);
       const box = track.current;
-      if (!el || !box) return;
-      box.scrollTo({
-        left: el.offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2,
-        behavior: smooth && isMotionAllowed() ? "smooth" : "instant",
-      });
+      if (!el || !box) return false;
+      const left = el.offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2;
+      const end = Math.min(Math.max(left, 0), box.scrollWidth - box.clientWidth);
+      const moves = Math.abs(end - box.scrollLeft) >= 1;
+      box.scrollTo({ left, behavior: smooth && isMotionAllowed() ? "smooth" : "instant" });
+      return moves;
     },
     [slideAt],
   );
 
-  // o cartão mais perto do centro da fileira é o atual
-  const nearest = useCallback(() => {
+  // o cartão mais perto do centro da fileira é o atual; com shift, o mais
+  // perto de um ponto adiante (aonde o impulso de um peteleco levaria)
+  const nearest = useCallback((shift = 0) => {
     const box = track.current;
     if (!box) return 0;
-    const center = box.scrollLeft + box.clientWidth / 2;
+    const center = box.scrollLeft + box.clientWidth / 2 + shift;
     let best = 0;
     let distance = Number.POSITIVE_INFINITY;
     box.querySelectorAll<HTMLElement>("[data-slide]").forEach((el, i) => {
@@ -213,6 +236,8 @@ export function Carousel({
     // muda na tela). Chamar duas vezes não faz mal: a segunda já está no lugar
     const settle = () => {
       if (touching || drag.current?.moving) return;
+      // o encaixe desligado no fim de um arraste volta aqui, com a fileira no lugar
+      box.style.scrollSnapType = "";
       target.current = null;
       const now = nearest();
       const real = home + (now % total);
@@ -350,17 +375,29 @@ export function Carousel({
     const box = track.current;
     if (!box || event.pointerType !== "mouse" || event.button !== 0) return;
     target.current = null;
-    drag.current = { x: event.clientX, left: box.scrollLeft, id: event.pointerId, moving: false };
+    const tracker = createVelocityTracker();
+    // a fileira anda ao contrário do mouse: anota a posição dela, e não a do mouse
+    tracker.add(-event.clientX, event.timeStamp);
+    drag.current = {
+      x: event.clientX,
+      left: box.scrollLeft,
+      id: event.pointerId,
+      moving: false,
+      from: nearest(),
+      tracker,
+    };
   };
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const box = track.current;
     const state = drag.current;
     if (!box || !state) return;
-    // soltou o botão fora da fileira: o arraste acaba aqui, sem grudar no mouse
+    // soltou o botão fora da fileira, ou o Ctrl+clique do Mac abriu o menu,
+    // que engole o pointerup: o arraste acaba aqui, sem grudar no mouse
     if ((event.buttons & 1) === 0) {
-      onPointerUp();
+      endDrag(event);
       return;
     }
+    state.tracker.add(-event.clientX, event.timeStamp);
     const dx = event.clientX - state.x;
     if (!state.moving) {
       if (Math.abs(dx) < DRAG_THRESHOLD) return;
@@ -372,17 +409,40 @@ export function Carousel({
     }
     box.scrollLeft = state.left - dx;
   };
-  const onPointerUp = () => {
+  // Fim do arraste. Um peteleco (soltar com o mouse ainda andando) leva ao
+  // cartão vizinho daquele onde o gesto começou, na direção do gesto, mesmo
+  // que o mouse tenha andado pouco, e nunca além dele (decisão do Franklin,
+  // 2026-12-17: "um cartão por peteleco"). Quem já arrastou para mais longe
+  // fica no cartão mais perto, como quem solta devagar. Sem soltar de
+  // verdade (o navegador desistiu, a captura se perdeu, o Ctrl+clique) não
+  // há impulso: vale o mais perto.
+  const endDrag = (event: PointerEvent<HTMLElement>) => {
     const box = track.current;
     const state = drag.current;
     drag.current = null;
     if (!box || !state?.moving) return;
-    box.style.scrollSnapType = "";
     box.removeAttribute("data-dragging");
-    const index = nearest();
+    const here = nearest();
+    const velocity = event.type === "pointerup" ? state.tracker.velocity(event.timeStamp) : 0;
+    const there = nearest(projectMomentum(velocity, FLICK_DECELERATION));
+    const index =
+      there > here
+        ? Math.max(here, Math.min(there, state.from + 1))
+        : Math.min(here, Math.max(there, state.from - 1));
     position.current = index;
-    scrollToIndex(index, true);
+    // indo para um destino, como nos botões: o atual só muda quando chegar
+    target.current = index;
+    // o encaixe volta quando a fileira chegar, no settle: de volta no meio da
+    // rolagem suave, ele puxava a fileira para o cartão mais perto, e ela ia
+    // e voltava (medido no Chrome). Sem nada a andar, ele volta já
+    if (!scrollToIndex(index, true)) box.style.scrollSnapType = "";
     setActive(index % total);
+  };
+  // Só a perda da captura da própria fileira encerra o arraste: um filho
+  // pode perder a dele quando a fileira pega a captura (no toque, o
+  // navegador prende o dedo ao elemento tocado)
+  const onLostCapture = (event: PointerEvent<HTMLElement>) => {
+    if (event.target === event.currentTarget) endDrag(event);
   };
 
   // Tira do Tab o que dá foco dentro das cópias (a cada troca de cartões, que
@@ -431,8 +491,9 @@ export function Carousel({
           pointerFocus.current = false;
         }}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={onLostCapture}
         // o navegador não "pega" a foto ou o link ao arrastar com o mouse
         onDragStart={(event) => event.preventDefault()}
       >

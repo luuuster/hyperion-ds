@@ -9,7 +9,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import { useFieldValue } from "../lib/form-reset.ts";
-import { FieldDescription, useFieldIds } from "./field-parts.tsx";
+import { FieldDescription, FieldError, useFieldIds } from "./field-parts.tsx";
 import { Icon } from "./icon.tsx";
 import { toggleChipGroupVariants, toggleChipVariants } from "./toggle-chip-styles.ts";
 
@@ -58,10 +58,7 @@ export function ToggleChip({
         onClick?.(event);
         if (!event.defaultPrevented) onPressedChange?.(!pressed);
       }}
-      // o espaço do visto fica só aqui, e não no toggleChipVariants: a escolha
-      // única usa as mesmas classes e não tem visto. O gap é o do Button sm,
-      // que junta o mesmo ícone de 20 px com o mesmo texto
-      className={cn(toggleChipVariants(), "gap-2", className)}
+      className={cn(toggleChipVariants(), className)}
       {...props}
     >
       {/* O visto do ligado: escondido do leitor de tela (o aria-pressed já
@@ -112,20 +109,29 @@ type ChipGroupBaseProps = VariantProps<typeof toggleChipGroupVariants> & {
   className?: string | undefined;
 };
 
-/** O nome em cima ou ao lado, os chips e a ajuda embaixo: igual nos dois grupos. */
+/**
+ * O nome em cima ou ao lado, os chips, a ajuda e o erro embaixo: igual nos
+ * dois grupos (só a escolha única recebe erro).
+ */
 function ChipGroupFrame({
   labelId,
   descriptionId,
+  errorId,
   label,
   description,
+  error,
+  errorLive,
   layout,
   weight,
   children,
 }: {
   labelId: string;
   descriptionId: string | undefined;
+  errorId?: string | undefined;
   label: ReactNode;
   description: ReactNode;
+  error?: ReactNode | undefined;
+  errorLive?: boolean | undefined;
   layout: ChipGroupBaseProps["layout"];
   weight: ChipGroupBaseProps["weight"];
   children: ReactNode;
@@ -141,6 +147,16 @@ function ChipGroupFrame({
         <FieldDescription id={descriptionId} className={cn(layout === "inline" && "basis-full")}>
           {description}
         </FieldDescription>
+      ) : null}
+      {error ? (
+        // em linha, o erro também ocupa uma linha própria embaixo dos chips
+        <FieldError
+          id={errorId}
+          live={errorLive}
+          className={cn(layout === "inline" && "basis-full")}
+        >
+          {error}
+        </FieldError>
       ) : null}
     </>
   );
@@ -223,6 +239,16 @@ export type ToggleChipChoiceProps<T extends string> = ChipGroupBaseProps & {
   form?: string | undefined;
   /** Desativa o grupo inteiro. */
   disabled?: boolean | undefined;
+  /**
+   * O que falta, quando a pessoa tenta seguir sem escolher ("Escolha um
+   * tamanho"). Aparece embaixo dos chips, é lido junto com o nome do grupo
+   * (aria-describedby) e marca o grupo como inválido (aria-invalid), como no
+   * RadioGroup. Os chips ficam com a borda de sempre: com a borda de erro em
+   * todos, eles pareciam fora de uso (Franklin, Dia 11, 2026-12-17).
+   */
+  error?: ReactNode | undefined;
+  /** false: o erro não se anuncia sozinho ao aparecer (veja o FieldError). Padrão: true. */
+  errorLive?: boolean | undefined;
 };
 
 /**
@@ -236,6 +262,9 @@ export type ToggleChipChoiceProps<T extends string> = ChipGroupBaseProps & {
  * tela ouve "rádio, marcado, 2 de 3". Tocar de novo na escolhida não
  * desmarca: para voltar a "Todos", toque em "Todos". Feito com o RadioGroup
  * da Base UI.
+ *
+ * Com `error`, o grupo diz o que falta com a mensagem embaixo, ligada ao
+ * grupo, como no RadioGroup; os chips ficam com a borda de sempre.
  *
  *   <ToggleChipChoice
  *     label="Espécie"
@@ -252,6 +281,8 @@ export function ToggleChipChoice<T extends string>({
   name,
   form,
   disabled,
+  error,
+  errorLive,
   label,
   description,
   layout,
@@ -259,7 +290,10 @@ export function ToggleChipChoice<T extends string>({
   id,
   className,
 }: ToggleChipChoiceProps<T>) {
-  const { labelId, descriptionId } = useFieldIds(id, { description });
+  const { labelId, descriptionId, errorId, describedBy, invalid } = useFieldIds(id, {
+    description,
+    error,
+  });
   // o grupo guarda a escolha (ou segue a de quem usa) e volta à de partida
   // quando o formulário é limpo, como o RadioGroup (antes, o chip escolhido
   // continuava marcado na tela depois da limpeza; revisão de 2026-12-02)
@@ -281,8 +315,11 @@ export function ToggleChipChoice<T extends string>({
       <ChipGroupFrame
         labelId={labelId}
         descriptionId={descriptionId}
+        errorId={errorId}
         label={label}
         description={description}
+        error={error}
+        errorLive={errorLive}
         layout={layout}
         weight={weight}
       >
@@ -295,7 +332,8 @@ export function ToggleChipChoice<T extends string>({
           disabled={disabled}
           onValueChange={pick}
           aria-labelledby={labelId}
-          aria-describedby={descriptionId}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
           className="flex flex-wrap gap-2"
         >
           {options.map((option) => (

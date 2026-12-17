@@ -12,11 +12,14 @@ import { cva } from "class-variance-authority";
  * ligar: o ToggleChip, um botão com aria-pressed, e a escolha única
  * (ToggleChipChoice), um rádio com data-checked. Ligado, ele veste a cor do
  * escolhido (control-selected), a mesma da caixa marcada e da página atual.
- * O canto é o do botão: uma marca de botões retos tem chips retos.
+ * O canto é o do botão: uma marca de botões retos tem chips retos. O gap é o
+ * do Button sm: junta o visto do ToggleChip ao texto e, num rótulo com
+ * número ("Favoritos 3"), a palavra ao número.
  */
 export const toggleChipVariants = cva([
-  "inline-flex min-h-target cursor-pointer items-center rounded-button border px-4 text-label-sm",
-  "border-mid bg-surface text-fg-strong hover:border-field-border-hover",
+  "border-mid inline-flex min-h-target cursor-pointer items-center gap-2 rounded-button border px-4 text-label-sm",
+  "hover:border-field-border-hover",
+  "bg-surface text-fg-strong",
   "active:scale-press transition-[background-color,border-color,color,scale] duration-fast ease-out",
   // ligado como botão de alternância (ToggleChip)
   "aria-pressed:forced-selected aria-pressed:border-control-selected aria-pressed:bg-control-selected aria-pressed:text-control-selected-fg",

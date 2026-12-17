@@ -276,6 +276,39 @@ export const PAIR_USES: PairUse[] = [
     on: ["bg-brand-soft"],
   },
 
+  // A ETIQUETA DE ESTADO (Badge color="success" e as outras três)
+  {
+    who: "Badge com cor de estado: o texto e o ícone sobre o fundo suave",
+    proof: [
+      [
+        "components/badge.tsx",
+        "bg-success-soft border-transparent text-fg-strong [&_svg]:text-fg-success",
+      ],
+      [
+        "components/badge.tsx",
+        "bg-warning-soft border-transparent text-fg-strong [&_svg]:text-fg-warning",
+      ],
+      [
+        "components/badge.tsx",
+        "bg-danger-soft border-transparent text-fg-strong [&_svg]:text-fg-danger",
+      ],
+      [
+        "components/badge.tsx",
+        "bg-info-soft border-transparent text-fg-strong [&_svg]:text-fg-info",
+      ],
+    ],
+    colors: ["fg-strong"],
+    on: ["bg-success-soft", "bg-warning-soft", "bg-danger-soft", "bg-info-soft"],
+  },
+  ...(["success", "warning", "danger", "info"] as const).map(
+    (tone): PairUse => ({
+      who: `Badge color="${tone}": o ícone na cor do estado`,
+      proof: [["components/badge.tsx", `[&_svg]:text-fg-${tone}`]],
+      colors: [`fg-${tone}`],
+      on: [`bg-${tone}-soft`],
+    }),
+  ),
+
   // O REALCE E O FUNDO SUAVE DA MARCA
   {
     who: "Badge highlight",
@@ -325,6 +358,15 @@ export const PAIR_USES: PairUse[] = [
     ],
     colors: ["fg-on-brand"],
     on: ["bg-brand", "bg-brand-hover"],
+  },
+  {
+    who: "Button ghost parado: o texto e o ícone no cinza do meio",
+    proof: [
+      ["components/button-styles.ts", 'ghost: "text-button-quiet-fg'],
+      ["styles/components.css", "--ds-button-quiet-fg: var(--ds-color-fg-mid);"],
+    ],
+    colors: ["fg-mid"],
+    on: ["bg-page", "bg-surface"],
   },
   {
     who: "Button danger: o texto",

@@ -9,6 +9,12 @@ export * from "./components/avatar-styles.ts";
 export { BackLink, type BackLinkProps, backLinkVariants } from "./components/back-link.tsx";
 export { Backdrop, type BackdropProps, type BrandId } from "./components/backdrop.tsx";
 export { Badge, type BadgeProps, badgeVariants } from "./components/badge.tsx";
+export {
+  BottomNavigation,
+  type BottomNavigationItem,
+  type BottomNavigationProps,
+  bottomNavigationVariants,
+} from "./components/bottom-navigation.tsx";
 export * from "./components/breadcrumb.tsx";
 export { Button, type ButtonProps } from "./components/button.tsx";
 export { buttonVariants } from "./components/button-styles.ts";
@@ -109,6 +115,7 @@ export {
   isIconName,
 } from "./components/icon.tsx";
 export { InfoTip, type InfoTipProps } from "./components/info-tip.tsx";
+export { Kbd, type KbdProps, kbdVariants } from "./components/kbd.tsx";
 export { linkVariants, TextLink, type TextLinkProps } from "./components/link.tsx";
 export { Marquee, type MarqueeItem, type MarqueeProps } from "./components/marquee.tsx";
 export {
@@ -142,7 +149,12 @@ export * from "./components/reel-styles.ts";
 export { Select, type SelectOption, type SelectProps } from "./components/select.tsx";
 export { Skeleton, type SkeletonProps, skeletonVariants } from "./components/skeleton.tsx";
 export { SkipLink, type SkipLinkProps } from "./components/skip-link.tsx";
-export { Slider, type SliderProps, type SliderTone } from "./components/slider.tsx";
+export {
+  Slider,
+  type SliderProps,
+  type SliderSize,
+  type SliderTone,
+} from "./components/slider.tsx";
 export { Spinner, type SpinnerProps, spinnerVariants } from "./components/spinner.tsx";
 export * from "./components/stepper.tsx";
 export * from "./components/table.tsx";

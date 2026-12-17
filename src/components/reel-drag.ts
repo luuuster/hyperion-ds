@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createVelocityTracker } from "../motion/momentum.ts";
 import type { ReelEngine } from "./reel-engine.ts";
 
 /**
@@ -20,7 +21,8 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
     const s = state.current;
     let startX = 0;
     let lastX = 0;
-    let lastTime = 0;
+    // a velocidade de soltar, a mesma conta de todo arrasto do Hyperion
+    let tracker = createVelocityTracker();
     let pointer: number | null = null;
     let moved = false;
 
@@ -39,7 +41,9 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
       if (event.button !== 0 || !s.looping) return;
       pointer = event.pointerId;
       startX = lastX = event.clientX;
-      lastTime = performance.now();
+      // a faixa anda ao contrário do dedo: anota a posição dela, e não a do dedo
+      tracker = createVelocityTracker();
+      tracker.add(-event.clientX, event.timeStamp);
       moved = false;
       s.tween = null;
       s.velocity = 0;
@@ -47,6 +51,11 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
     const onMove = (event: PointerEvent) => {
       moveHint(event);
       if (pointer !== event.pointerId) return;
+      // o botão já está solto: no Mac, o Ctrl+clique abre o menu, que engole o pointerup
+      if (event.pointerType === "mouse" && (event.buttons & 1) === 0) {
+        end(event, false);
+        return;
+      }
       const dx = event.clientX - lastX;
       if (!moved && Math.abs(event.clientX - startX) > 4) {
         moved = true;
@@ -55,23 +64,23 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
         root.setAttribute("data-dragging", "");
         wake();
       }
+      tracker.add(-event.clientX, event.timeStamp);
       if (!moved) return;
-      const now = performance.now();
-      const elapsed = Math.max(now - lastTime, 1) / 1000;
       s.offset -= dx;
-      s.velocity = -dx / elapsed;
       lastX = event.clientX;
-      lastTime = now;
       apply();
     };
-    const onUp = (event: PointerEvent) => {
+    // Fim do arrasto. Só o soltar de verdade joga a faixa; o navegador que
+    // desiste do gesto, a captura perdida e o Ctrl+clique param onde estão.
+    const end = (event: PointerEvent, thrown: boolean) => {
       if (pointer !== event.pointerId) return;
       pointer = null;
       if (!moved) return;
       s.dragging = false;
       root.removeAttribute("data-dragging");
-      // Movimento reduzido: para onde soltou, sem deslizar
-      if (!s.allowed || performance.now() - lastTime > 80) s.velocity = 0;
+      // px por segundo (zero se o dedo parou antes de soltar). Movimento
+      // reduzido: para onde soltou, sem deslizar
+      s.velocity = thrown && s.allowed ? tracker.velocity(event.timeStamp) : 0;
       // Quem arrastou escolheu o que ver: a faixa não volta a andar sozinha
       // (no celular não há "mouse em cima" para segurar). "Continuar" retoma.
       if (s.allowed) pauseByHand();
@@ -108,8 +117,18 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
 
     root.addEventListener("pointerdown", onDown);
     root.addEventListener("pointermove", onMove);
+    const onUp = (event: PointerEvent) => end(event, true);
+    const onStop = (event: PointerEvent) => end(event, false);
+    // Só a perda da captura da própria faixa encerra o arrasto. No toque, o
+    // navegador prende o dedo ao pedaço do cartão tocado; quando a faixa pega
+    // a captura, esse pedaço a perde, e o aviso sobe até aqui no começo do
+    // arrasto (a faixa parava depois de uns 13 px)
+    const onLost = (event: PointerEvent) => {
+      if (event.target === root) end(event, false);
+    };
     root.addEventListener("pointerup", onUp);
-    root.addEventListener("pointercancel", onUp);
+    root.addEventListener("pointercancel", onStop);
+    root.addEventListener("lostpointercapture", onLost);
     root.addEventListener("pointerenter", onEnter);
     root.addEventListener("pointerleave", onLeave);
     root.addEventListener("wheel", onWheel, { passive: false });
@@ -117,7 +136,8 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
       root.removeEventListener("pointerdown", onDown);
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerup", onUp);
-      root.removeEventListener("pointercancel", onUp);
+      root.removeEventListener("pointercancel", onStop);
+      root.removeEventListener("lostpointercapture", onLost);
       root.removeEventListener("pointerenter", onEnter);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("wheel", onWheel);

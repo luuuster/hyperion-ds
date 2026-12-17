@@ -218,3 +218,60 @@ describe("Slider com o atributo form", () => {
     );
   });
 });
+
+// size="sm" (2026-12-12): a barra fina, de player de música, que o Dia 8 dos
+// 365 dias desenhava por fora, encolhendo a alça com scale
+describe("Slider: tamanhos", () => {
+  const parts = (thumb: HTMLElement) => {
+    const handle = thumb.closest('[class~="rounded-pill"][class~="bg-surface"]');
+    const track = handle?.parentElement;
+    const control = track?.parentElement;
+    return { handle, track, control };
+  };
+
+  it("md é o padrão: alça de 28 px e trilha de 6 px", () => {
+    render(<Slider defaultValue={30} max={60} thumbLabels="Volume" valueText={years} />);
+    const { handle, track } = parts(screen.getByRole("slider", { name: "Volume" }));
+    expect(handle).toHaveClass("size-7", "border-thick", "data-dragging:scale-grab");
+    expect(track).toHaveClass("h-1.5");
+  });
+
+  it("sm: alça de 16 px que cresce com o mouse (se não estiver desativada) e ao arrastar, trilha de 4 px", () => {
+    render(<Slider size="sm" defaultValue={30} max={60} thumbLabels="Volume" valueText={years} />);
+    const { handle, track } = parts(screen.getByRole("slider", { name: "Volume" }));
+    expect(handle).toHaveClass(
+      "size-4",
+      "border-thick",
+      "group-not-data-disabled/slider:group-hover/slider:scale-hint",
+      "data-dragging:scale-hint",
+    );
+    expect(handle).not.toHaveClass("group-hover/slider:scale-hint");
+    expect(handle).not.toHaveClass("size-7");
+    expect(track).toHaveClass("h-1");
+    expect(track).not.toHaveClass("h-1.5");
+  });
+
+  it("sm guarda os 44 px de toque e recua só meia alça pequena nas pontas", () => {
+    render(<Slider size="sm" defaultValue={30} max={60} thumbLabels="Volume" valueText={years} />);
+    const { control } = parts(screen.getByRole("slider", { name: "Volume" }));
+    expect(control).toHaveClass("h-target", "px-2", "group/slider");
+    expect(control).not.toHaveClass("px-3.5");
+  });
+
+  it("sm com o tom brand-secondary fica com a borda fina (a larga não cabe)", () => {
+    render(
+      <Slider
+        size="sm"
+        tone="accent-2"
+        defaultValue={30}
+        max={60}
+        thumbLabels="Volume"
+        valueText={years}
+      />,
+    );
+    const { handle, track } = parts(screen.getByRole("slider", { name: "Volume" }));
+    expect(handle).toHaveClass("border-thick", "border-brand-secondary-strong");
+    expect(handle).not.toHaveClass("border-bar");
+    expect(track).not.toHaveClass("h-2");
+  });
+});

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Carousel } from "../components/carousel";
 
@@ -37,6 +37,19 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
+
+// o jsdom não tem PointerEvent: um MouseEvent com o tipo de ponteiro e a
+// hora do evento (o React troca uma hora 0 pela do relógio; por isso os
+// petelecos começam em 1000)
+function pointer(type: string, clientX: number, timeStamp = 0, buttons = 1) {
+  const event = new MouseEvent(type, { bubbles: true, clientX, buttons, button: 0 });
+  Object.defineProperties(event, {
+    pointerType: { value: "mouse" },
+    pointerId: { value: 1 },
+    timeStamp: { value: timeStamp },
+  });
+  return event;
+}
 
 /** Medidas falsas: cada cartão com 100 px, um ao lado do outro, e a fileira mostra um. */
 function geometry() {
@@ -254,19 +267,119 @@ describe("Carousel", () => {
       </Carousel>,
     );
     const region = screen.getByRole("region");
-    // o jsdom não tem PointerEvent: um MouseEvent com o tipo de ponteiro
-    const pointer = (type: string, clientX: number, buttons: number) => {
-      const event = new MouseEvent(type, { bubbles: true, clientX, buttons, button: 0 });
-      Object.defineProperties(event, { pointerType: { value: "mouse" }, pointerId: { value: 1 } });
-      return event;
-    };
-    fireEvent(region, pointer("pointerdown", 0, 1));
-    fireEvent(region, pointer("pointermove", 3, 1));
+    fireEvent(region, pointer("pointerdown", 0));
+    fireEvent(region, pointer("pointermove", 3));
     expect(capture).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Ver o pet" }));
     expect(onClick).toHaveBeenCalledOnce();
     // passou de 6 px com o botão apertado: agora é arraste
-    fireEvent(region, pointer("pointermove", 20, 1));
+    fireEvent(region, pointer("pointermove", 20));
     expect(capture).toHaveBeenCalledOnce();
+  });
+
+  describe("peteleco com o mouse", () => {
+    /** Arrasta pelos pontos [x, hora] e devolve a fileira, sem soltar. */
+    function drag(points: [number, number][]) {
+      Element.prototype.setPointerCapture = vi.fn();
+      geometry();
+      renderCarousel();
+      const region = screen.getByRole("region");
+      // o Segundo da cópia do meio no centro (com as cópias, ele é o quinto
+      // cartão, que começa em 400 px)
+      region.scrollLeft = 400;
+      scrolled.length = 0;
+      const [first, ...rest] = points;
+      if (!first) throw new Error("O arraste precisa de um ponto");
+      fireEvent(region, pointer("pointerdown", first[0], first[1]));
+      for (const [x, t] of rest) fireEvent(region, pointer("pointermove", x, t));
+      return region;
+    }
+    // 30 px para a esquerda em 30 ms: a 1000 px/s, a fileira anda só 30 px
+    const quick: [number, number][] = [
+      [0, 1000],
+      [-10, 1010],
+      [-20, 1020],
+      [-30, 1030],
+    ];
+    // 3500 px/s: o impulso levaria a fileira uns 700 px adiante
+    const fast = (distance: number): [number, number][] =>
+      [0, 1, 2, 3, 4].map((step) => [(-distance * step) / 4, 1000 + step * 10]);
+
+    it("um peteleco curto passa para o cartão seguinte, e não volta para o mesmo", () => {
+      const region = drag(quick);
+      fireEvent(region, pointer("pointerup", -30, 1035, 0));
+      // o Terceiro (o cartão 6, que começa em 500 px) vai para o centro
+      expect(scrolled.at(-1)?.left).toBe(500);
+      expect(region).not.toHaveAttribute("data-dragging");
+    });
+
+    it("para o outro lado, passa para o cartão de antes", () => {
+      const region = drag(quick.map(([x, t]) => [-x, t]));
+      fireEvent(region, pointer("pointerup", 30, 1035, 0));
+      expect(scrolled.at(-1)?.left).toBe(300);
+    });
+
+    it("parado antes de soltar não é peteleco: fica no cartão mais perto", () => {
+      const region = drag(quick);
+      fireEvent(region, pointer("pointerup", -30, 1300, 0));
+      expect(scrolled.at(-1)?.left).toBe(400);
+    });
+
+    it("soltar devagar, ainda andando, também fica no cartão mais perto", () => {
+      // 10 px a 100 px/s: com a freada da rolagem normal (0,998), o impulso
+      // passaria o cartão; com a do peteleco (0,995), não
+      const region = drag([
+        [0, 1000],
+        [-3, 1030],
+        [-6, 1060],
+        [-8, 1080],
+        [-10, 1100],
+      ]);
+      fireEvent(region, pointer("pointerup", -10, 1101, 0));
+      expect(scrolled.at(-1)?.left).toBe(400);
+    });
+
+    it("um peteleco forte vai só ao vizinho do cartão onde o gesto começou", () => {
+      // solta com o Terceiro já perto do centro: o vizinho do Segundo, e não o Quarto
+      const region = drag(fast(140));
+      fireEvent(region, pointer("pointerup", -140, 1041, 0));
+      expect(scrolled.at(-1)?.left).toBe(500);
+    });
+
+    it("quem arrastou para além do vizinho fica no cartão mais perto, sem voltar", () => {
+      // 240 px: solta com o Quarto (600 px) no centro
+      const region = drag(fast(240));
+      fireEvent(region, pointer("pointerup", -240, 1041, 0));
+      expect(scrolled.at(-1)?.left).toBe(600);
+    });
+
+    it("o navegador que desiste, a captura perdida e o Ctrl+clique terminam sem impulso", () => {
+      const cancel = drag(quick);
+      fireEvent(cancel, pointer("pointercancel", -30, 1035, 0));
+      expect(scrolled.at(-1)?.left).toBe(400);
+      expect(cancel).not.toHaveAttribute("data-dragging");
+      cleanup();
+
+      const lost = drag(quick);
+      fireEvent(lost, pointer("lostpointercapture", -30, 1035, 0));
+      expect(scrolled.at(-1)?.left).toBe(400);
+      expect(lost).not.toHaveAttribute("data-dragging");
+      cleanup();
+
+      // no Mac, o Ctrl+clique abre o menu, que engole o pointerup: o próximo
+      // movimento chega com o botão solto
+      const menu = drag(quick);
+      fireEvent(menu, pointer("pointermove", -32, 1036, 0));
+      expect(scrolled.at(-1)?.left).toBe(400);
+      expect(menu).not.toHaveAttribute("data-dragging");
+    });
+
+    it("a captura que um cartão perde, quando a fileira pega a dela, não termina o arraste", () => {
+      const region = drag(quick);
+      const card = region.querySelector("[data-slide]");
+      if (!card) throw new Error("A fileira não tem cartões");
+      fireEvent(card, pointer("lostpointercapture", -30, 1031));
+      expect(region).toHaveAttribute("data-dragging");
+    });
   });
 });

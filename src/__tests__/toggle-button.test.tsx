@@ -80,4 +80,15 @@ describe("ToggleButton", () => {
     expect(className).toContain("aria-pressed:text-control-selected-fg");
     expect(className).toContain("aria-pressed:forced-selected");
   });
+
+  it("fullWidth ocupa a largura toda, como o Button", () => {
+    render(
+      <>
+        <ToggleButton fullWidth>Me avise</ToggleButton>
+        <ToggleButton>Salvar</ToggleButton>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Me avise" })).toHaveClass("w-full");
+    expect(screen.getByRole("button", { name: "Salvar" })).not.toHaveClass("w-full");
+  });
 });

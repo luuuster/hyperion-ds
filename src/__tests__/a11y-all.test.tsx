@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { House, Search, User } from "lucide-react";
 import type { ReactElement } from "react";
 import { ptBR } from "react-day-picker/locale";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -11,6 +12,7 @@ import {
   Backdrop,
   BackLink,
   Badge,
+  BottomNavigation,
   Breadcrumb,
   Button,
   Calendar,
@@ -37,6 +39,7 @@ import {
   Icon,
   InfoTip,
   Input,
+  Kbd,
   Marquee,
   Menu,
   MenuContent,
@@ -220,6 +223,16 @@ const examples: Record<ComponentName, () => ReactElement> = {
       sizeErrorText="{name} é grande demais."
     />
   ),
+  BottomNavigation: () => (
+    <BottomNavigation
+      aria-label="Navegação do app"
+      items={[
+        { label: "Início", icon: House, href: "/", current: true },
+        { label: "Buscar", icon: Search, href: "/buscar" },
+        { label: "Perfil", icon: User, onClick: () => {} },
+      ]}
+    />
+  ),
   Header: () => (
     <Header
       logo={<a href="/">Minha marca</a>}
@@ -234,6 +247,11 @@ const examples: Record<ComponentName, () => ReactElement> = {
     />
   ),
   Heading: () => <Heading as="h1">Projetos</Heading>,
+  Kbd: () => (
+    <p>
+      Aperte <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> ou <Kbd label="seta para cima">↑</Kbd>.
+    </p>
+  ),
   Icon: () => <Icon name="check" />,
   InfoTip: () => <InfoTip label="Sobre o CPF">Usamos o CPF só para emitir a nota.</InfoTip>,
   Input: () => (

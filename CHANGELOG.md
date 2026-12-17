@@ -7,6 +7,99 @@ Como os números contam: correção sobe o terceiro número; componente, token o
 tema novo sobe o segundo; mudança que exige ajuste de quem usa sobe o primeiro.
 Enquanto o primeiro número for zero, nomes e propriedades ainda podem mudar.
 
+## 0.11.0
+
+A loja de corrida do Dia 11 dos 365 dias de interface precisou de peças
+que o Hyperion ainda não tinha, e elas entraram nesta versão. Quem usa a
+0.10 não precisa ajustar nada.
+
+- **Novo:** a `Badge` ganhou as cores de estado, `color="success"`,
+  `"warning"`, `"danger"` e `"info"`, para o resultado de um pedido ou de
+  um pagamento ("Aprovado", "Recusado"). O fundo é o tom suave da cor do
+  estado, o texto é o principal e o ícone de dentro fica na cor do estado,
+  como no `Alert`. As etapas do caminho ("Em análise") seguem com
+  `variant="accent"`, e as cores de destaque continuam só para categorias.
+- **Novo:** o `ToggleChipChoice` ganhou `error` e `errorLive`, como o
+  `RadioGroup`. Quando a pessoa tenta seguir sem escolher, a mensagem
+  aparece embaixo dos chips e é lida junto com o nome do grupo. Os chips
+  ficam com a borda de sempre, para não parecerem fora de uso.
+- **Novo:** o `ToggleButton` ganhou `fullWidth`, como o `Button`, para
+  ocupar a largura toda do lugar onde está.
+- **Novo:** `createVelocityTracker` e `projectMomentum`, em
+  `hyperion-ds/motion`, fazem a conta do impulso de um arrasto. O primeiro
+  diz a velocidade do dedo no fim do arrasto, contando só os últimos
+  50 ms, e dá zero se o dedo parou antes de soltar. O segundo diz quanto
+  essa velocidade ainda levaria a peça, freando como a rolagem do iPhone.
+  Eles não animam nada: o seu código escolhe aonde a peça vai e como ela
+  anda.
+- **Mudança:** o `Reel` e o `Carousel` medem a velocidade de soltar com
+  o `createVelocityTracker`. Arrastando o `Carousel` com o mouse, um
+  peteleco passa para o cartão vizinho daquele onde o gesto começou, na
+  direção do gesto, mesmo que o mouse tenha andado pouco. O peteleco
+  nunca leva além desse vizinho, e arrastar devagar continua parando no
+  cartão mais perto. No `Reel`, a velocidade agora é a média dos últimos
+  50 ms, e não só o último movimento, então o deslize depois de um
+  peteleco pode mudar um pouco de tamanho. A faixa só desliza se a mão
+  ainda estava andando ao soltar: parada por mais de 120 ms, ela fica
+  onde está (antes eram 80 ms).
+- **Correção:** a `Badge` agora desce para a linha de baixo quando o texto
+  não cabe. Antes, com a letra do navegador em 200%, ela passava da borda.
+  Com espaço, ela continua numa linha só, e o contador (`count`) não muda.
+- **Correção:** os chips do `ToggleChipChoice` ganharam o mesmo espaço
+  entre as partes do texto que o `ToggleChip` já tinha. Um chip com
+  palavra e número ("Favoritos 3") não cola mais os dois. Se você pôs uma
+  margem entre os dois, pode tirar: com ela, o espaço fica dobrado.
+- **Correção:** o arrasto do `Reel` agora termina também quando o
+  navegador desiste do gesto (`pointercancel`), quando a captura do
+  ponteiro se perde e no Ctrl+clique do Mac. Antes, depois do
+  Ctrl+clique, a faixa seguia o mouse com o botão solto, e o
+  `pointercancel` jogava a faixa como num peteleco. O `Carousel` também
+  termina o arrasto quando a captura se perde.
+- **Tokens novos:** `button-quiet-fg`, a cor do botão `ghost` parado
+  (padrão `fg-mid`). Dentro da classe `on-image`, ele fica na cor do texto
+  forte: em cima de uma foto onde o véu é mais leve, o cinza do meio ficava
+  abaixo de 3:1. Fora da `on-image`, nada muda.
+
+## 0.10.0
+
+Três peças que os 365 dias de interface desenhavam por fora agora fazem
+parte do Hyperion, e duas correções deixam o `Tooltip` e o `Avatar` certos
+em sites feitos em Next. Quem usa a 0.9 não precisa ajustar nada.
+
+- **Novo:** `Kbd`, a tecla desenhada, para mostrar um atalho de teclado,
+  como o Ctrl + K de uma busca. Ela vira a etiqueta `<kbd>` do HTML e tem
+  duas formas. A `outline`, com borda, fica no meio de um texto, e a
+  `soft`, só com a borda apagada na cor do texto em volta, fica dentro de
+  um botão. Com `label`, o leitor de tela ouve o nome da tecla ("seta para
+  cima") no lugar do símbolo.
+- **Novo:** `BottomNavigation`, a barra de baixo de um app no celular, com
+  três a cinco destinos. Cada destino mostra o ícone e o nome, sempre à
+  vista, e o aberto ganha uma pílula na cor do escolhido atrás do ícone e
+  o `aria-current="page"`. Com `href`, cada destino é um link (e `linkAs`
+  aceita o do Next); sem ele, é um botão.
+- **Novo:** o `Slider` ganhou o tamanho `size="sm"`, a barra fina de um
+  player de música. A trilha tem 4 px, e a alça tem 16 px e cresce com o
+  mouse em cima e ao arrastar. A área de toque continua com 44 px. Sem o
+  `size`, a barra fica como sempre foi.
+- **Correção:** o `Tooltip` não quebra mais um site feito em Next. Numa
+  página que roda no servidor, o botão dentro da dica às vezes chegava
+  ainda carregando, sem as propriedades dele, e a montagem do site (o
+  `next build`) ou a abertura da página parava com o erro
+  `Cannot read properties of undefined (reading 'aria-label')`. Acontecia
+  ou não conforme a ordem em que as partes do site carregavam. Agora a dica
+  espera o botão chegar e só então lê o nome dele. O código de quem usa
+  continua igual.
+- **Correção:** o `Avatar` agora lê o texto alternativo (o `alt`) da foto
+  também em sites feitos em Next. Quando a foto vem de outro componente,
+  como o `next/image` na propriedade `image`, ela às vezes chegava ainda
+  carregando numa página que roda no servidor, sem as propriedades dela, e
+  o avatar usava o `name` no lugar do `alt`. Um avatar com a foto marcada
+  como enfeite (`alt=""`) passava então a ser lido pelo nome no leitor de
+  tela, conforme a ordem em que as partes do site carregavam. Agora o
+  avatar espera o componente da foto chegar e só então lê o `alt`. Enquanto
+  o arquivo da foto baixa, as iniciais continuam no lugar, como sempre. O
+  código de quem usa continua igual.
+
 ## 0.9.1
 
 Esta versão traz só o leia-me novo, o texto que abre o pacote no npm e no

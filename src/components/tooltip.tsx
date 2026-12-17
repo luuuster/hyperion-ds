@@ -11,6 +11,7 @@ import {
 } from "react";
 import { cn } from "../lib/cn.ts";
 import { useInheritTheme } from "../lib/inherit-theme.ts";
+import { useLoadedElement } from "../lib/loaded-element.ts";
 import {
   inAreaFloating,
   inAreaPortal,
@@ -101,6 +102,11 @@ export function Tooltip({
   popupClassName,
   className,
 }: TooltipProps) {
+  // A dica lê as props do elemento (o nome e a descrição dele). Vindo de uma
+  // página do servidor, ele pode chegar como peça lazy, sem props, e o
+  // prerender do Next parava (2026-12-02 e 2026-12-13): primeiro, o elemento
+  // carregado.
+  const element = useLoadedElement(children);
   const anchor = useRef<HTMLSpanElement>(null);
   // o tema da âncora e o ref de quem usa, numa função estável
   const themeRef = useInheritTheme(anchor);
@@ -114,18 +120,16 @@ export function Tooltip({
   const descriptionId = useId();
   // o nome do elemento: o aria-label ou, sem ele, o texto que ele mostra
   const asText = (value: unknown) => (typeof value === "string" ? value : undefined);
-  const name = asText(children.props["aria-label"]) ?? asText(children.props["children"]);
+  const name = asText(element.props["aria-label"]) ?? asText(element.props["children"]);
   const describes = text.trim() !== "" && name?.trim() !== text.trim();
   // a descrição que o elemento já tinha continua, e a da dica vem depois
-  const ownDescription = children.props["aria-describedby"];
+  const ownDescription = element.props["aria-describedby"];
   const describedBy = [typeof ownDescription === "string" ? ownDescription : "", descriptionId]
     .filter(Boolean)
     .join(" ");
   // a lista vai no próprio elemento: a Base UI deixa as props dele por cima
   // das do Trigger, e a descrição própria apagava a da dica
-  const trigger = describes
-    ? cloneElement(children, { "aria-describedby": describedBy })
-    : children;
+  const trigger = describes ? cloneElement(element, { "aria-describedby": describedBy }) : element;
   // só as opções que vieram (a Base UI recebe o controlado ou o de partida)
   const rootProps = {
     ...(open === undefined ? {} : { open }),

@@ -12,6 +12,7 @@ import {
   useContext,
 } from "react";
 import { cn } from "../lib/cn.ts";
+import { useLoadedElement } from "../lib/loaded-element.ts";
 import { avatarVariants, initialsOf } from "./avatar-styles.ts";
 
 /**
@@ -94,11 +95,14 @@ export function Avatar({
   ...props
 }: AvatarProps) {
   const group = useContext(GroupContext);
-  // o alt pode vir no próprio componente de imagem (next/image). A imagem
-  // pode chegar ainda "a caminho" (um elemento do servidor que o Next manda
-  // depois, como na conferência de navegação instantânea): sem as props dela,
-  // vale o nome, em vez de quebrar a página
-  const text = image && isValidElement(image) ? image.props.alt : alt;
+  // o alt pode vir no próprio componente de imagem (next/image). Vinda de uma
+  // página do servidor, a imagem pode chegar como peça lazy, sem props: antes
+  // valia o nome, e o avatar de uma foto de enfeite (alt="") passava a ser
+  // lido pelo nome no leitor de tela, conforme a ordem de carregamento. Agora
+  // o Avatar espera o elemento da imagem chegar (o componente, não o arquivo
+  // da foto) e lê o alt dele (2026-12-13)
+  const photoElement = useLoadedElement(image);
+  const text = photoElement ? photoElement.props.alt : alt;
   // nome das iniciais: o alt, ou o nome; vazio esconde dos leitores de tela
   const spoken = text ?? name;
   const photo = cn(
@@ -126,8 +130,10 @@ export function Avatar({
         <span aria-hidden="true">{initialsOf(name)}</span>
       </Base.Fallback>
       {/* keepMounted: a imagem já vem no HTML do servidor e carrega no lugar */}
-      {image ? <Base.Image keepMounted render={image} className={photo} /> : null}
-      {!image && src ? <Base.Image keepMounted src={src} alt={alt} className={photo} /> : null}
+      {photoElement ? <Base.Image keepMounted render={photoElement} className={photo} /> : null}
+      {!photoElement && src ? (
+        <Base.Image keepMounted src={src} alt={alt} className={photo} />
+      ) : null}
     </Base.Root>
   );
 }

@@ -23,7 +23,7 @@ _English version: [README.en.md](./README.en.md)._
 
 ## O que vem dentro
 
-- **58 componentes**, de botão e campo de formulário a janela, menu, abas e
+- **60 componentes**, de botão e campo de formulário a janela, menu, abas e
   calendário.
 - **4 marcas prontas**, Portfolio, Viagens, Pet e Finanças, cada uma com modo
   claro e escuro.
@@ -329,7 +329,9 @@ O seu `:root` e o tema pet têm a mesma força no CSS, e vale o que vem por
 <summary><strong>Movimento</strong></summary>
 
 O módulo de movimento (`hyperion-ds/motion`) faz as entradas ao rolar, a
-rolagem suave e os efeitos de cursor. Ele usa o GSAP e o Lenis, que você
+rolagem suave e os efeitos de cursor, e traz a conta do impulso de um
+arrasto (`createVelocityTracker` e `projectMomentum`). Ele usa o GSAP e o
+Lenis, que você
 instala à parte:
 
 ```
@@ -601,13 +603,13 @@ página abre, sem o `aberto &&` na frente, é baixado junto com a página.
 <details>
 <summary><strong>Instalar por um arquivo</strong></summary>
 
-O mesmo pacote também vem num arquivo, o `hyperion-ds-0.9.1.tgz`, que é o
+O mesmo pacote também vem num arquivo, o `hyperion-ds-0.11.0.tgz`, que é o
 pacote inteiro compactado num arquivo só
-(<https://franklindesigner.com/downloads/hyperion-ds-0.9.1.tgz>). Ponha o
+(<https://franklindesigner.com/downloads/hyperion-ds-0.11.0.tgz>). Ponha o
 arquivo na pasta do projeto e rode:
 
 ```
-npm install ./hyperion-ds-0.9.1.tgz lucide-react
+npm install ./hyperion-ds-0.11.0.tgz lucide-react
 ```
 
 O `./` no começo diz ao npm que o pacote é um arquivo desta pasta. Deixe o

@@ -420,8 +420,8 @@ export const opacity: Token[] = [
   t(
     "opacity-track",
     "0.25",
-    "trilho do Spinner, o círculo apagado por baixo do arco que gira, na mesma cor do arco",
-    "the Spinner's track, the faded circle under the spinning arc, in the same color as the arc",
+    "linha apagada na mesma cor da peça: o trilho do Spinner, por baixo do arco que gira, e a borda da tecla soft (Kbd)",
+    "faded line in the same color as the piece: the Spinner's track, under the spinning arc, and the soft key (Kbd) border",
   ),
 ];
 

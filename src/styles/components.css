@@ -19,6 +19,8 @@
   --ds-button-secondary-border: var(--ds-color-border-mid);
   /* borda do botão de contorno ao passar o mouse */
   --ds-button-secondary-border-hover: var(--ds-color-fg-soft);
+  /* texto e ícone do botão sem fundo (ghost), parado */
+  --ds-button-quiet-fg: var(--ds-color-fg-mid);
   /* fundo dos botões de contorno e sem fundo (ghost) ao passar o mouse */
   --ds-button-quiet-bg-hover: var(--ds-color-bg-surface-soft);
   /* fundo dos botões de contorno e sem fundo ao passar o mouse, numa área on-image */
@@ -64,12 +66,12 @@
   /* largura da caixa do número grande (208 px), o tamanho lg do NumberField */
   --ds-field-width-lg: 13rem;
 
-  /* control: ToggleChip, ToggleButton, Checkbox, Switch, RadioGroup, Pagination, Stepper, Carousel, Slider, Tabs, Select */
-  /* o escolhido: chip ligado, caixa marcada, página atual, passo feito, bolinha atual */
+  /* control: ToggleChip, ToggleButton, Checkbox, Switch, RadioGroup, Pagination, Stepper, Carousel, Slider, Tabs, Select, BottomNavigation */
+  /* o escolhido: chip ligado, caixa marcada, página atual, passo feito, bolinha atual, destino aberto da barra de baixo */
   --ds-control-selected-bg: var(--ds-color-bg-selected);
   /* o escolhido ao passar o mouse */
   --ds-control-selected-bg-hover: var(--ds-color-bg-selected-hover);
-  /* texto e sinal sobre o escolhido (o visto da caixa e do chip, o número da página) */
+  /* texto e sinal sobre o escolhido (o visto da caixa e do chip, o número da página, o ícone do destino aberto) */
   --ds-control-selected-fg: var(--ds-color-fg-on-selected);
 
   /* card: Card */

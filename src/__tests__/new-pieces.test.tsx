@@ -482,4 +482,46 @@ describe("ToggleChipChoice", () => {
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.getByRole("radio", { name: "Cães" })).toHaveAttribute("aria-checked", "true");
   });
+
+  it("com error, o grupo fica inválido, lê a mensagem e os chips ficam com a borda de sempre", () => {
+    render(
+      <ToggleChipChoice
+        label="Tamanho"
+        description="Do 35 ao 44."
+        options={options}
+        value={null}
+        onValueChange={() => {}}
+        error="Escolha um tamanho."
+      />,
+    );
+    const group = screen.getByRole("radiogroup", { name: "Tamanho" });
+    expect(group).toHaveAttribute("aria-invalid", "true");
+    // a ajuda e o erro, nessa ordem, como nos outros campos
+    expect(group).toHaveAccessibleDescription("Do 35 ao 44. Escolha um tamanho.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Escolha um tamanho.");
+    const chip = screen.getByRole("radio", { name: "Cães" });
+    // com a borda de erro em todos, os chips pareciam fora de uso
+    // (Franklin, Dia 11, 2026-12-17): a mensagem embaixo já diz o erro
+    expect(chip).toHaveClass("border-mid");
+    expect(chip).not.toHaveClass("border-field-border-invalid");
+  });
+
+  it("sem error, o grupo não fica inválido e os chips têm a borda de sempre", () => {
+    render(
+      <ToggleChipChoice label="Espécie" options={options} value="dog" onValueChange={() => {}} />,
+    );
+    expect(screen.getByRole("radiogroup")).not.toHaveAttribute("aria-invalid");
+    expect(screen.queryByRole("alert")).toBeNull();
+    const chip = screen.getByRole("radio", { name: "Gatos" });
+    expect(chip).not.toHaveClass("border-thick");
+    expect(chip).toHaveClass("border-mid");
+  });
+
+  it("cada chip separa as partes do texto com o mesmo espaço do ToggleChip", () => {
+    render(
+      <ToggleChipChoice label="Espécie" options={options} value="dog" onValueChange={() => {}} />,
+    );
+    // sem o gap, "Favoritos" e o número colavam ("Favoritos1")
+    expect(screen.getByRole("radio", { name: "Todos" })).toHaveClass("gap-2");
+  });
 });

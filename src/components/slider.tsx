@@ -23,13 +23,22 @@ import {
  *   default: a cor do escolhido (control-selected, a do botão da marca), como
  *     os outros controles; uma marca de botão claro demais troca o escolhido
  *     pela cor de destaque, e o Slider acompanha.
- *   brand-secondary: a cor de apoio da marca, na versão de controle (brand-secondary-strong,
+ *   accent-2: a cor de apoio da marca, na versão de controle (brand-secondary-strong,
  *     3:1), com a trilha mais grossa e a alça de borda larga, como a barra do
- *     Pulo nos 365 dias (decisões do Franklin, 2026-12-01).
+ *     Pulo nos 365 dias (decisões do Franklin, 2026-12-01). No tamanho sm, a
+ *     trilha e a alça são as mesmas dos dois tons; só a cor muda.
  */
 const sliderTrackVariants = cva("relative w-full rounded-pill bg-track forced-colors:outline", {
-  variants: { tone: { default: "h-1.5", "accent-2": "h-2" } },
-  defaultVariants: { tone: "default" },
+  variants: {
+    tone: { default: "", "accent-2": "" },
+    size: { sm: "h-1", md: "" },
+  },
+  // no tamanho de sempre, a trilha do tom accent-2 é mais grossa
+  compoundVariants: [
+    { size: "md", tone: "default", className: "h-1.5" },
+    { size: "md", tone: "accent-2", className: "h-2" },
+  ],
+  defaultVariants: { tone: "default", size: "md" },
 });
 
 const sliderIndicatorVariants = cva("rounded-pill forced-mark", {
@@ -39,20 +48,51 @@ const sliderIndicatorVariants = cva("rounded-pill forced-mark", {
 
 const sliderThumbVariants = cva(
   [
-    "size-7 rounded-pill bg-surface shadow-sm",
-    "data-dragging:scale-grab transition-[scale] duration-fast ease-out",
+    "rounded-pill bg-surface shadow-sm",
+    "transition-[scale] duration-fast ease-out",
     "focus-ring-within",
   ],
   {
     variants: {
       tone: {
-        default: "border-thick border-control-selected",
-        "accent-2": "border-bar border-brand-secondary-strong",
+        default: "border-control-selected",
+        "accent-2": "border-brand-secondary-strong",
+      },
+      /*
+       * md: a alça de 28 px, que cresce um pouco ao arrastar.
+       * sm: a alça de 16 px, como a de um player de música, que cresce 25%
+       *   com o mouse em cima e ao arrastar, para mostrar onde pegar (desativada,
+       *   não cresce: não há o que pegar). A área de toque continua com 44 px
+       *   de altura nos dois (o Control).
+       */
+      size: {
+        sm: "border-thick group-not-data-disabled/slider:group-hover/slider:scale-hint data-dragging:scale-hint size-4",
+        md: "data-dragging:scale-grab size-7",
       },
     },
-    defaultVariants: { tone: "default" },
+    // a borda larga do tom accent-2 só cabe na alça grande
+    compoundVariants: [
+      { size: "md", tone: "default", className: "border-thick" },
+      { size: "md", tone: "accent-2", className: "border-bar" },
+    ],
+    defaultVariants: { tone: "default", size: "md" },
   },
 );
+
+/** O recuo de meia alça em cada ponta, para a alça nunca passar da barra. */
+const sliderControlVariants = cva(
+  [
+    "group/slider flex h-target w-full touch-pan-y items-center select-none",
+    "data-disabled:opacity-disabled data-disabled:cursor-not-allowed",
+  ],
+  {
+    variants: { size: { sm: "px-2", md: "px-3.5" } },
+    defaultVariants: { size: "md" },
+  },
+);
+
+/** O tamanho do Slider: md (o de sempre) ou sm (a barra fina, de player de música). */
+export type SliderSize = "sm" | "md";
 
 /** O tom do Slider: o mesmo vocabulário dos outros controles (ControlTone). */
 export type SliderTone = ControlTone;
@@ -71,8 +111,14 @@ export type SliderProps<Value extends number | readonly number[]> = Omit<
   label?: ReactNode | undefined;
   /** Chamado quando o foco sai da barra (e não ao passar de uma alça para a outra). */
   onBlur?: FocusEventHandler<HTMLElement> | undefined;
-  /** A cor e o desenho da barra: default (a marca) ou brand-secondary. */
+  /** A cor e o desenho da barra: default (a marca) ou accent-2 (a segunda cor da marca). */
   tone?: SliderTone | undefined;
+  /**
+   * O tamanho: md, o padrão, para um campo de formulário; sm, a barra fina
+   * com a alça pequena, para um controle que fica junto de outros (o volume
+   * e o tempo de um player). Os dois têm 44 px de toque.
+   */
+  size?: SliderSize | undefined;
   /**
    * O valor agora: um número (uma alça) ou uma lista de dois (o intervalo).
    * Controlado, com onValueChange. null ou a lista vazia: quem usa limpou, e
@@ -131,7 +177,9 @@ export type SliderProps<Value extends number | readonly number[]> = Omit<
  * Page Up e Page Down), o toque na trilha e o que o leitor de tela ouve: cada
  * alça é um controle com nome ("Idade mínima") e valor em texto ("3 anos").
  * A alça tem 28 px desenhados dentro de uma área de toque de 44 px, e a barra
- * recua meia alça em cada ponta, para a alça nunca passar dela.
+ * recua meia alça em cada ponta, para a alça nunca passar dela. O tamanho sm
+ * (size="sm") afina a trilha para 4 px e a alça para 16 px, com os mesmos
+ * 44 px de toque, como o volume de um player de música.
  *
  * A trilha deixa a página rolar na vertical (touch-pan-y): no celular, quem
  * passa o dedo para cima e para baixo por cima dela continua rolando a página.
@@ -163,6 +211,7 @@ export function Slider<Value extends number | readonly number[]>({
   thumbLabels,
   valueText,
   tone = "default",
+  size = "md",
   disabled,
   name,
   form,
@@ -268,14 +317,9 @@ export function Slider<Value extends number | readonly number[]>({
        * a barra descontando o recuo do Control, então o toque cai no mesmo
        * ponto de antes, quando o recuo estava no Root.
        */}
-      <Base.Control
-        className={cn(
-          "flex h-target w-full touch-pan-y items-center px-3.5 select-none",
-          "data-disabled:opacity-disabled data-disabled:cursor-not-allowed",
-        )}
-      >
+      <Base.Control className={sliderControlVariants({ size })}>
         {/* no alto contraste do Windows o fundo some: o contorno marca a trilha */}
-        <Base.Track className={sliderTrackVariants({ tone })}>
+        <Base.Track className={sliderTrackVariants({ tone, size })}>
           <Base.Indicator className={sliderIndicatorVariants({ tone })} />
           {names.map((name, index) => (
             <Base.Thumb
@@ -290,7 +334,7 @@ export function Slider<Value extends number | readonly number[]>({
               // type="range"> de dentro (o controle anunciado), e não na <div>
               aria-describedby={ids.describedBy}
               inputRef={markInvalid}
-              className={sliderThumbVariants({ tone })}
+              className={sliderThumbVariants({ tone, size })}
             />
           ))}
         </Base.Track>

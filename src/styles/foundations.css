@@ -98,7 +98,7 @@
   --ds-opacity-disabled: 0.5;
   /* véu na cor da página em volta de um destaque, que deixa o resto à vista, apagado */
   --ds-opacity-veil: 0.72;
-  /* trilho do Spinner, o círculo apagado por baixo do arco que gira, na mesma cor do arco */
+  /* linha apagada na mesma cor da peça: o trilho do Spinner, por baixo do arco que gira, e a borda da tecla soft (Kbd) */
   --ds-opacity-track: 0.25;
 
   /* Acessibilidade */

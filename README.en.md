@@ -23,7 +23,7 @@ _Versão em português: [README.md](./README.md)._
 
 ## What's inside
 
-- **58 components**, from button and form field to dialog, menu, tabs and
+- **60 components**, from button and form field to dialog, menu, tabs and
   calendar.
 - **4 ready-made brands**, Portfolio, Travel, Pet and Finance, each with light
   and dark mode.
@@ -333,7 +333,9 @@ other two lines in `:root:not([data-theme="pet"])`.
 <summary><strong>Motion</strong></summary>
 
 The motion module (`hyperion-ds/motion`) does the reveals on scroll, the
-smooth scrolling and the cursor effects. It uses GSAP and Lenis, which you
+smooth scrolling and the cursor effects, and has the momentum math of a
+drag (`createVelocityTracker` and `projectMomentum`). It uses GSAP and
+Lenis, which you
 install separately:
 
 ```
@@ -606,13 +608,13 @@ the page opens, without the `open &&` in front, downloads with the page.
 <details>
 <summary><strong>Installing from a file</strong></summary>
 
-The same package also comes as a file, `hyperion-ds-0.9.1.tgz`, the whole
+The same package also comes as a file, `hyperion-ds-0.11.0.tgz`, the whole
 package compressed into a single file
-(<https://franklindesigner.com/downloads/hyperion-ds-0.9.1.tgz>). Put the file
+(<https://franklindesigner.com/downloads/hyperion-ds-0.11.0.tgz>). Put the file
 in the project folder and run:
 
 ```
-npm install ./hyperion-ds-0.9.1.tgz lucide-react
+npm install ./hyperion-ds-0.11.0.tgz lucide-react
 ```
 
 The `./` at the start tells npm the package is a file in this folder. Keep
