@@ -70,8 +70,15 @@ describe("Header", () => {
       "page",
     );
     expect(within(menu).getByRole("button", { name: "Modo escuro" })).toBeInTheDocument();
+    // o jsdom só avisa a troca de endereço (#sobre) depois do clique. O teste
+    // espera o aviso: sem isso, ele chegava no teste seguinte e fechava o menu
+    // de lá, às vezes (auditoria de 2026-12-16)
+    const addressChanged = new Promise((done) => {
+      window.addEventListener("popstate", done, { once: true });
+    });
     fireEvent.click(within(nav).getByRole("link", { name: "Sobre" }));
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await act(() => addressChanged);
   });
 
   it("o menu fecha sozinho quando o cabeçalho fica largo (64rem no padrão)", async () => {

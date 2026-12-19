@@ -608,13 +608,13 @@ the page opens, without the `open &&` in front, downloads with the page.
 <details>
 <summary><strong>Installing from a file</strong></summary>
 
-The same package also comes as a file, `hyperion-ds-0.11.0.tgz`, the whole
+The same package also comes as a file, `hyperion-ds-0.11.1.tgz`, the whole
 package compressed into a single file
-(<https://franklindesigner.com/downloads/hyperion-ds-0.11.0.tgz>). Put the file
+(<https://franklindesigner.com/downloads/hyperion-ds-0.11.1.tgz>). Put the file
 in the project folder and run:
 
 ```
-npm install ./hyperion-ds-0.11.0.tgz lucide-react
+npm install ./hyperion-ds-0.11.1.tgz lucide-react
 ```
 
 The `./` at the start tells npm the package is a file in this folder. Keep

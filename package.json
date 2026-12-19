@@ -1,6 +1,6 @@
 {
   "name": "hyperion-ds",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "private": true,
   "description": "Design system em React 19 e Tailwind CSS 4, com marcas trocáveis por tema e WCAG 2.2 AA (React 19 and Tailwind CSS 4 design system, with theme-swappable brands and WCAG 2.2 AA).",
   "license": "MIT",

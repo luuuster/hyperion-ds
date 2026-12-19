@@ -603,13 +603,13 @@ página abre, sem o `aberto &&` na frente, é baixado junto com a página.
 <details>
 <summary><strong>Instalar por um arquivo</strong></summary>
 
-O mesmo pacote também vem num arquivo, o `hyperion-ds-0.11.0.tgz`, que é o
+O mesmo pacote também vem num arquivo, o `hyperion-ds-0.11.1.tgz`, que é o
 pacote inteiro compactado num arquivo só
-(<https://franklindesigner.com/downloads/hyperion-ds-0.11.0.tgz>). Ponha o
+(<https://franklindesigner.com/downloads/hyperion-ds-0.11.1.tgz>). Ponha o
 arquivo na pasta do projeto e rode:
 
 ```
-npm install ./hyperion-ds-0.11.0.tgz lucide-react
+npm install ./hyperion-ds-0.11.1.tgz lucide-react
 ```
 
 O `./` no começo diz ao npm que o pacote é um arquivo desta pasta. Deixe o

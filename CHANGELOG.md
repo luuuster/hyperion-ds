@@ -7,6 +7,16 @@ Como os números contam: correção sobe o terceiro número; componente, token o
 tema novo sobe o segundo; mudança que exige ajuste de quem usa sobe o primeiro.
 Enquanto o primeiro número for zero, nomes e propriedades ainda podem mudar.
 
+## 0.11.1
+
+Uma correção no `Reel`, achada na faixa de celulares dos 365 dias de
+interface. Quem usa a 0.11 não precisa ajustar nada.
+
+- **Correção:** no `Reel`, o selo "Arraste" que acompanha o mouse muda de
+  lado perto da borda de baixo ou da direita da faixa. Antes ele ficava
+  sempre abaixo e à direita do cursor, e a faixa cortava o selo embaixo
+  dos cartões.
+
 ## 0.11.0
 
 A loja de corrida do Dia 11 dos 365 dias de interface precisou de peças

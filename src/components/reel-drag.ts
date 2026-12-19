@@ -29,8 +29,18 @@ export function useReelDrag(engine: ReelEngine, enhanced: boolean) {
     const moveHint = (event: PointerEvent) => {
       if (!hint.current || event.pointerType !== "mouse") return;
       const box = root.getBoundingClientRect();
-      // Ao lado do cursor, e não por cima: não cobre o ponto que a pessoa olha
-      hint.current.style.transform = `translate3d(${event.clientX - box.left}px, ${event.clientY - box.top}px, 0) translate(1rem, 1rem)`;
+      const x = event.clientX - box.left;
+      const y = event.clientY - box.top;
+      // Ao lado do cursor, e não por cima: não cobre o ponto que a pessoa olha.
+      // Abaixo e à direita dele; perto da borda de baixo ou da direita, do
+      // outro lado do cursor. A faixa recorta o que passa dela, e o selo
+      // aparecia cortado embaixo dos cartões (Franklin, 2026-12-19)
+      const { offsetWidth: width, offsetHeight: height } = hint.current;
+      // 1rem de distância do cursor, lido da página (cresce com a letra dela)
+      const gap = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const left = x + gap + width > box.width ? x - gap - width : x + gap;
+      const top = y + gap + height > box.height ? y - gap - height : y + gap;
+      hint.current.style.transform = `translate3d(${left}px, ${top}px, 0)`;
     };
     // Esc tira o selo até o mouse sair da faixa (WCAG 1.4.13)
     const onKey = (event: KeyboardEvent) => {
